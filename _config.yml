@@ -1,0 +1,17 @@
+title: "Dokumentazioa - Erronka 2"
+description: "Proiektuko dokumentazio ofiziala"
+theme: minima
+
+header_pages:
+  - index.md
+  - Dokumentazioa.md
+  - Datu Baseak kudeatzeko administrazioa.md
+  - Hardware oinarriak.md
+  - Hacking etikoa.md
+  - Sareko zerbitzuak eta internet.md
+  - Web aplikazioak ezartzea.md
+  - Produkzio-sistemari aplikatutako iraunkortasuna.md
+  - Kontingentzia-plana eta aktiboen azterketa.md
+  - Segurtasun logikoa eta fisikoa.md
+  - Sistema banatuak.md
+  - Sistema eragileak administratzea.md
