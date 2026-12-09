@@ -235,6 +235,47 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![langileak_historikoa auditoretza-taularen trazabilitatea](./img/DBKS40.png)
 
+### `biltegia@localhost` (`talde_oinarrizkoa`) saioa: `SHOW TABLES` eta `v_langileak_oinarrizkoa`
+
+**biltegia@localhost** (*talde_oinarrizkoa* rolarekin) erabiltzailearekin saioa hasi eta baimenak egiaztatu ditugu: **SHOW TABLES** bidez **v_langileak_oinarrizkoa** ikuspegia soilik ikusten duela egiaztatu dugu, eta ikuspegi hori kontsultatuta (**SELECT * FROM v_langileak_oinarrizkoa**) oinarrizko langileen zerrenda lortu dugu.
+
+![biltegia saioa SHOW TABLES eta v_langileak_oinarrizkoa kontsulta](./img/DBKS41.png)
+
+### `CALL sp_langilea_ezabatu(5)` exekuzioa eta `langileak_historikoa` auditoretza
+
+**CALL sp_langilea_ezabatu(5);** prozedura exekutatu dugu eta ondoren **langileak_historikoa** auditoretza-taula kontsultatu dugu, erregistro horren **INSERT**, **UPDATE** eta **DELETE** mugimenduak erregistratuta daudela egiaztatzeko.
+
+![CALL sp_langilea_ezabatu 5 eta langileak_historikoa auditoretza-taularen egiaztapena](./img/DBKS42.png)
+
+### `finantzak@localhost` (`talde_finantzak`) saioa: `fn_urteko_soldata` eta `fn_soldata_kategoria`
+
+**finantzak@localhost** (*talde_finantzak* rolarekin) erabiltzailearekin konektatu eta **fn_urteko_soldata(1)** (*28800.00*) eta **fn_soldata_kategoria(2400.00)** (**Ertaina**) funtzioak exekutatu ditugu, baimenak eta kalkuluak ondo dabiltzala egiaztatzeko.
+
+![finantzak saioa fn_urteko_soldata eta fn_soldata_kategoria funtzioen egiaztapena](./img/DBKS43.png)
+
+### `informatika@localhost` (`talde_administratzaileak`) saioa: `SHOW TABLES` eta `SELECT * FROM langileak`
+
+**informatika@localhost** (*talde_administratzaileak* rolarekin) erabiltzailearekin saioa hasi, **SHOW TABLES** bidez datu-baseko objektu guztiak ikusten dituela egiaztatu eta **SELECT * FROM langileak** kontsultatu dugu.
+
+![informatika saioa SHOW TABLES eta SELECT FROM langileak](./img/DBKS44.png)
+
+### `marketing@localhost` (`talde_oinarrizkoa`) saioa: `SELECT USER(), CURRENT_ROLE();`
+
+**marketing@localhost** (*talde_oinarrizkoa* rolarekin) erabiltzailearekin konektatu eta **SELECT USER(), CURRENT_ROLE();** exekutatu dugu, erabiltzailea eta esleitutako rola ondo aktibatuta daudela egiaztatzeko.
+
+![marketing saioa SELECT USER eta CURRENT_ROLE egiaztapena](./img/DBKS45.png)
+
+### `langileak` taulako `AFTER` trigger-en egiaztapena (`information_schema.triggers`)
+
+**information_schema.triggers** kontsultatu dugu **orbis_db** eskeman, **langileak** taulan sortutako hiru **AFTER** trigger-ak (**tr_langileak_insert**, **tr_langileak_update** eta **tr_langileak_delete**) aktibo eta ondo definituta daudela egiaztatzeko.
+
+![langileak taulako AFTER trigger-en egiaztapena information_schema.triggers bidez](./img/DBKS46.png)
+
+### `arduino_db.lecturas` bildumaren egiaztapena (`countDocuments` eta `aggregate`)
+**mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
+
+![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
+
 ### Serie-irakurketa zuzena Python (`pyserial`) bidez Windows kontsolatik (`COM3`)
 
 Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez Arduinoaren serie-irteera zuzenean irakurtzeko egindako proba ageri da.
@@ -251,10 +292,6 @@ Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez A
 
 **mongosh** bezeroaren bidez **arduino** erabiltzailearekin (**--authenticationDatabase arduino_db**, *127.0.0.1:27017*) **arduino_db** datu-basera konektatzeko eta dokumentu-kopurua egiaztatzeko terminal-saioa ageri da.
 
-![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
-
-### `arduino_db.lecturas` bildumaren egiaztapena (`countDocuments` eta `aggregate`)
-**mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
 
 ![mongosh bidez countDocuments eta aggregate kontsulten egiaztapena](./img/AD6.png)
 
