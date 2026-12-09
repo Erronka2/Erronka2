@@ -49,3 +49,9 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 **SHOW TABLES;** komandoaren bidez **orbis_db** datu-baseko taulak (**langilea**, **langileak_historikoa**, **sailak**) eta ikuspegiak (**v_langileak_oinarrizkoa**, **v_langileak_osoa**, **v_sailen_laburpena**) ageri dira.
 
 ![SHOW TABLES kontsulta](./img/DBKS8.png)
+
+### Auditoretza-taularen egitura (`DESCRIBE langileak_historikoa`)
+
+**DESCRIBE langileak_historikoa;** komandoak auditoretza-taularen zutabeak, motak, gakoak (**id** **AUTO_INCREMENT**) eta lehenetsitako balioak (**current_timestamp()**) erakusten ditu.
+
+![DESCRIBE langileak_historikoa egiaztapena](./img/DBKS9.png)
