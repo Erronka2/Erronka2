@@ -2,3 +2,82 @@
 layout: page
 title: "Datu Baseak kudeatzeko administrazioa"
 ---
+
+# Erronka 2 — Datu-baseen Administrazioa (DBKS) eta Arduino–MongoDB Integrazioa
+
+Dokumentazio tekniko honek **2. Erronkan** egindako lanak biltzen ditu, **DBKSA (RA3 eta RA4)** kalifikazio-errubrikaren irizpideei jarraituz eta **Arduino Mega** sentsore-sarearen **MongoDB** datu-baserako integrazioaren ebidentziekin osatuz[cite: 1, 2, 44, 45, 46, 47, 48, 49, 50, 51].
+
+---
+
+## 1. Testuinguru teknikoa eta errubrikaren trazabilitatea
+
+* **MariaDB zerbitzaria (`orbis_db`):** Linux zerbitzarian exekutatzen ari den MariaDB 11.8.6 instantzia (`jitsi.orbis.eus` / `192.168.10.123`)[cite: 24, 25].
+* **RA3 — Sarbide-kontrola eta urruneko atzipena (% 17,50):**
+  * *Ikuspegi pertsonalizatuak (% 7,5):* `v_sailen_laburpena`, `v_langileak_oinarrizkoa` eta `v_langileak_osoa`[cite: 1, 32].
+  * *Erabiltzaileak eta baimenak (% 6,5):* `talde_administratzaileak`, `talde_finantzak` eta `talde_oinarrizkoa` rolak, eta `informatika`, `finantzak`, `marketing` eta `biltegia` erabiltzaileak[cite: 1, 19].
+  * *Zerbitzariari atzipena (% 3,5):* `bind-address` konfigurazioa, `3306` ataka eta `'urrunekoa'@'192.168.10.124'` urruneko erabiltzailearen bidezko sarbide- eta segurtasun-probak[cite: 1, 24, 26, 27, 28, 30].
+* **RA4 — Zeregin administratiboen automatizazioa (% 30,00):**
+  * *Funtzioak (% 10,0):* `fn_sailaren_langile_kopurua`, `fn_soldata_kategoria` eta `fn_urteko_soldata`[cite: 2, 31, 37].
+  * *Prozedurak (% 10,0):* `sp_langilea_sortu`, `sp_langilea_irakurri`, `sp_langilea_eguneratu` eta `sp_langilea_ezabatu`[cite: 2, 13, 31].
+  * *Trigger-ak (% 10,0):* `tr_langileak_insert`, `tr_langileak_update` eta `tr_langileak_delete` (`AFTER` motakoak `langileak` taulan, `langileak_historikoa` auditoretza-taula elikatzeko)[cite: 2, 12, 14].
+* **Arduino eta MongoDB (`arduino_db`):** Sentsoreen irakurketak (`movimiento`, `sonido`, `agua`) Python bidez jasotzea eta `127.0.0.1:27017` helbideko `arduino_db.lecturas` bilduman gordetzea[cite: 44, 45, 46, 47, 48, 49, 50, 51].
+
+---
+
+## 2. MariaDB (`orbis_db`): Egitura, ikuspegiak, errutinak eta trigger-ak
+
+### 2.1. Taulak eta ikuspegiak (`DBKS1`, `DBKS5`, `DBKS8`, `DBKS9`, `DBKS29`)
+
+* **`DBKS8.png`:** `orbis_db` datu-baseko objektu nagusien zerrenda (`SHOW TABLES`): `langileak`, `langileak_historikoa`, `sailak` eta hiru ikuspegiak (`v_langileak_oinarrizkoa`, `v_langileak_osoa`, `v_sailen_laburpena`)[cite: 11].
+* **`DBKS1.png`:** `v_sailen_laburpena` ikuspegiaren kontsulta (`SELECT * FROM v_sailen_laburpena`). Sail bakoitzeko (`Informatika`, `Finantzak`, `Marketing`, `Biltegia`) langile-kopurua eta batez besteko soldata erakusten ditu[cite: 4].
+* **`DBKS5.png`:** `v_langileak_oinarrizkoa` ikuspegiaren emaitza (`id`, `izena`, `abizenak`, `emaila`, `saila`). Soldata-datu sentikorrak ezkutatzen ditu[cite: 8].
+* **`DBKS9.png`:** `langileak_historikoa` auditoretza-taularen egitura (`DESCRIBE langileak_historikoa`). `id` (`AUTO_INCREMENT`, lehen gakoa), `langile_id`, langilearen eremuak (`izena`, `abizenak`, `emaila`, `soldata`, `saila_id`), `ekintza` (`INSERT`/`UPDATE`/`DELETE`), `erabiltzailea` eta `data_ordua` (`CURRENT_TIMESTAMP`) biltzen ditu[cite: 12].
+* **`DBKS29.png`:** `information_schema.views` kontsulta, hiru ikuspegien `DEFINER` (`root@localhost`), `SECURITY_TYPE` (`DEFINER`) eta azpiko `SELECT` / `JOIN` / `GROUP BY` definizio zehatzekin[cite: 32].
+
+### 2.2. Prozedurak eta funtzioak (`DBKS6`, `DBKS10`, `DBKS28`)
+
+* **`DBKS10.png`:** Datu-baseko lau biltegiratutako prozeduren zerrenda (`sp_langilea_eguneratu`, `sp_langilea_ezabatu`, `sp_langilea_irakurri`, `sp_langilea_sortu`), `root@localhost` definitzailearekin[cite: 13].
+* **`DBKS6.png`:** `CALL sp_langilea_irakurri(NULL);` exekuzioa, langile guztien erregistroak (`1`etik `5`era) kontsultatzeko[cite: 9].
+* **`DBKS28.png`:** `information_schema.routines` kontsulta, `orbis_db` eskeman sortutako **3 funtzioak** (`fn_sailaren_langile_kopurua`, `fn_soldata_kategoria`, `fn_urteko_soldata`) eta **4 prozedurak** erakutsiz[cite: 31].
+
+### 2.3. Trigger-ak eta auditoretza (`DBKS7`, `DBKS11`, `DBKS13`, `DBKS15`, `DBKS40`)
+
+* **`DBKS11.png`:** `information_schema.triggers` kontsulta, `langileak` taulari lotutako **hiru `AFTER` trigger** erakutsiz: `tr_langileak_insert` (`INSERT`), `tr_langileak_update` (`UPDATE`) eta `tr_langileak_delete` (`DELETE`)[cite: 14].
+* **`DBKS7.jpg`, `DBKS13.png` eta `DBKS15.jpg`:** `langileak_historikoa` taularen kontsultak (`SELECT * FROM langileak_historikoa`), eragiketa bakoitza (`INSERT`, `UPDATE`, `DELETE`), erabiltzailea (`root@localhost`, `finantzak@localhost`) eta ordua nola erregistratzen diren frogatzeko[cite: 10, 16, 18].
+* **`DBKS40.png`:** `langile_id IN (9,10)` (`Test4`) erregistroen trazabilitate zehatza `langileak_historikoa` taulan (`INSERT`, `UPDATE` eta `DELETE` mugimenduak erabiltzaile eta ordu-zigiluarekin)[cite: 43].
+
+---
+
+## 3. Sarbide-kontrola: Rolak, erabiltzaileak eta baimen-probak
+
+### 3.1. Rolen eta erabiltzaileen esleipena (`DBKS2`, `DBKS3`, `DBKS12`, `DBKS14`, `DBKS16`, `DBKS17`, `DBKS18`, `DBKS30`)
+
+* **`DBKS16.png`:** `mysql.roles_mapping` kontsulta, erabiltzaileen eta rolen arteko lotura erakutsiz (`biltegia` eta `marketing` -> `talde_oinarrizkoa`; `finantzak` -> `talde_finantzak`; `informatika` -> `talde_administratzaileak`; `root` hiru roletan)[cite: 19].
+* **`DBKS2.png` eta `DBKS14.png`:** `talde_administratzaileak` rolak `orbis_db.*` gaineko `ALL PRIVILEGES` dituela eta `'informatika'@'localhost'` erabiltzaileak rol hori lehenetsita (`SET DEFAULT ROLE`) duela egiaztatzen da[cite: 5, 17].
+* **`DBKS3.png`, `DBKS12.png`, `DBKS17.png` eta `DBKS30.png`:** `talde_finantzak` rolaren eta `'finantzak'@'localhost'` erabiltzailearen baimenak: ikuspegietan (`v_sailen_laburpena`, `v_langileak_osoa`, `v_langileak_oinarrizkoa`) `SELECT`, `sp_langilea_irakurri` eta `sp_langilea_eguneratu` prozeduretan `EXECUTE`, eta `fn_soldata_kategoria`, `fn_urteko_soldata` eta `fn_sailaren_langile_kopurua` funtzioetan `EXECUTE`[cite: 6, 15, 20, 33].
+* **`DBKS14.png`, `DBKS18.png` eta `DBKS30.png`:** `talde_oinarrizkoa` rolaren eta `'marketing'@'localhost'` / `'biltegia'@'localhost'` erabiltzaileen baimenak: `v_langileak_oinarrizkoa` ikuspegian `SELECT` eta `fn_sailaren_langile_kopurua` funtzioan `EXECUTE`[cite: 6, 17, 21, 33].
+
+### 3.2. Funtzionalitate- eta segurtasun-probak saio bakoitzean (`DBKS19`, `DBKS20`, `DBKS31`–`DBKS39`)
+
+* **`DBKS19.png`, `DBKS36.png` eta `DBKS37.png` (`marketing` / `talde_oinarrizkoa`):** `SHOW TABLES` exekutatzean `v_langileak_oinarrizkoa` soilik ageri da; `fn_sailaren_langile_kopurua(1)` funtzionatzen du, baina `langileak` eta `v_langileak_osoa` taula/ikuspegietan `ERROR 1142` (`SELECT` ukatuta) eta `fn_urteko_soldata(1)` funtzioan `ERROR 1370` (`EXECUTE` ukatuta) lortzen dira[cite: 22, 39, 40].
+* **`DBKS38.jpg` (`biltegia` / `talde_oinarrizkoa`):** `langileak` eta `v_langileak_osoa` kontsultak `ERROR 1142` errorearekin baztertzen dira, eta `sp_langilea_ezabatu(999)` exekutatzean `ERROR 1370` agertzen da[cite: 41].
+* **`DBKS20.png`, `DBKS33.jpg`, `DBKS34.png` eta `DBKS35.png` (`finantzak` / `talde_finantzak`):** `v_langileak_osoa` eta `v_sailen_laburpena` kontsultatu ditzake; `fn_urteko_soldata`, `fn_soldata_kategoria` (`Baxua`, `Ertaina`, `Altua`) eta `fn_sailaren_langile_kopurua` funtzioak erabiltzen ditu; `sp_langilea_eguneratu` exekutatu dezake (`Query OK`), baina `langileak` taulan `ERROR 1142` eta `sp_langilea_ezabatu` prozeduran `ERROR 1370` jasotzen ditu[cite: 23, 36, 37, 38].
+* **`DBKS31.png`, `DBKS32.png` eta `DBKS39.png` (`informatika` / `talde_administratzaileak`):** `CREATE DATABASE proba_db` debekatuta du (`ERROR 1044`, baimenak `orbis_db` datu-basera mugatuta baitaude), baina `sp_langilea_sortu` (`Test4` erregistroak sortuz) eta `sp_langilea_ezabatu(10)` prozedurak behar bezala exekutatzen ditu[cite: 34, 35, 42].
+
+---
+
+## 4. Zerbitzariari urruneko atzipena (`DBKS4`, `DBKS21`–`DBKS27`)
+
+* **`DBKS4.png`, `DBKS21.png` eta `DBKS26.png`:** Hasierako egoeran, zerbitzariaren IPa `192.168.10.123` da, baina `/etc/mysql/mariadb.conf.d/50-server.cnf` fitxategian `bind-address = 127.0.0.1` dago eta `3306` ataka loopback helbidean bakarrik dago entzuten (`127.0.0.1:3306`). Urruneko ekipoko (`192.168.10.124`) probetan `ERROR 2002 (HY000): Can't connect to server on '192.168.10.123'` gertatzen da[cite: 7, 24, 29].
+* **`DBKS22.png` eta `DBKS27.png`:** `bind-address = 0.0.0.0` ezarri eta `sudo systemctl restart mariadb` egin ondoren, `ss -tlnp | grep 3306` komandoak `0.0.0.0:3306` entzuten ari dela egiaztatzen du (`ufw status`: `inactive`)[cite: 25, 30].
+* **`DBKS23.png`, `DBKS24.png` eta `DBKS25.png`:** `'urrunekoa'@'192.168.10.124'` erabiltzailea sortu eta `talde_oinarrizkoa` rolarekin lotu da. Urruneko makinatxoan (`192.168.10.124`) saioa hasita (`SELECT USER(), CURRENT_ROLE()`), `v_langileak_oinarrizkoa` ikuspegia kontsultatu daiteke, baina `langileak` taulan `ERROR 1142` ematen du eta `'marketing'` erabiltzaileak `ERROR 1045` (`Access denied` urruneko IP-tik) jasotzen du[cite: 26, 27, 28].
+
+---
+
+## 5. Arduino sentsoreak eta MongoDB (`arduino_db`) (`AD1`–`AD7`, `Montajea`)
+
+* **`Montajea.jpg` eta `AD3.png`:** Arduino Mega plaka, protoboard-a eta sentsoreak (`PIRPIN 7`, `SONIDOPIN A0`, `AGUAPIN A1`, `AGUA_ALIMENTACION 8`) konektatuta daude. `Arduino_sketch.ino` kodeak soinu-anplitudea (`leerAmplitud`, `UMBRAL_SONIDO 30`), ur-maila (`leerAgua`, `UMBRAL_AGUA 100`) eta mugimendu-sentsorea (`PIR`) neurtzen ditu[cite: 46, 51].
+* **`AD2.png` eta `AD4.png`:** Serial Monitor-ean eta Python bidezko serie-ataka (`COM3`, `9600` baud) irakurketetan `Movimiento detectado` / `Sin movimiento`, `Sonido detectado, amplitud: ...` eta `Agua detectada, nivel: ...` mezuak jasotzen dira[cite: 45, 47].
+* **`AD5.png`:** `arduino_a_mongodb.py` script-aren exekuzioa (`Guardando datos...`), sentsoreen irakurketak (`agua`, `movimiento`, `sonido`) MongoDBra bidaliz eta `Listo` / `Sin agua` lerroak iragaziz[cite: 48].
+* **`AD1.png`, `AD6.png` eta `AD7.png`:** `mongosh` bidez `arduino` erabiltzailearekin (`--authenticationDatabase arduino_db`, `127.0.0.1:27017`) `arduino_db` datu-basean egindako egiaztapenak:
+  * `db.lecturas.countDocuments()` komandoak `64` dokumentu erakusten ditu (`AD6.png`)
