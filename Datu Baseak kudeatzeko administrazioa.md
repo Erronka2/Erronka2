@@ -43,3 +43,9 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 **langileak_historikoa** auditoretza-taulari **SELECT***kontsulta egin diogu, egindako **INSERT**, **UPDATE** eta **DELETE** eragiketak, erabiltzaileak eta data zein orduak ikusteko.
 
 ![langileak_historikoa auditoretza-kontsulta](./img/DBKS7.png)
+
+### Taulen eta ikuspegien zerrenda (`SHOW TABLES`)
+
+**SHOW TABLES;** komandoaren bidez **orbis_db** datu-baseko taulak (**langilea**, **langileak_historikoa**, **sailak**) eta ikuspegiak (**v_langileak_oinarrizkoa**, **v_langileak_osoa**, **v_sailen_laburpena**) ageri dira.
+
+![SHOW TABLES kontsulta](./img/DBKS8.png)
