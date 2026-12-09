@@ -79,3 +79,9 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 **'informatika'@'localhost'** (**ALL PRIVILEGES** **orbis_db.** gain) eta **'marketing'@'localhost'** (**SELECT** **v_langileak_oinarrizkoa** ikuspegian) erabiltzaileen **SHOW GRANTS** emaitzak ageri dira.
 
 ![SHOW GRANTS baimenen egiaztapena](./img/DBKS14.png)
+
+### Aldaketen historikoaren kontsulta (1–12 erregistroak)
+
+**langileak_historikoa** taularen kontsulta ageri da (1etik 12rako erregistroak), **langileak** taulan izandako aldaketen historikoa erakutsiz.
+
+![langileak_historikoa 1-12 erregistroak](./img/DBKS15.jpg)
