@@ -109,3 +109,9 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 **talde_oinarrizkoa** rol aktiboarekin egindako froga: **SHOW TABLES** komandoak **v_langileak_oinarrizkoa** soilik erakusten du, eta **SELECT * FROM langileak** kontsultak baimen-errorea (**error 1142**) ematen du.
 
 ![talde_oinarrizkoa rolaren sarbide-froga](./img/DBKS19.png)
+
+### `finantzak` saioaren ikuspegi eta prozedura froga
+
+**finantzak** saioan **v_langileak_osoa** ikuspegia kontsultatzeko eta **CALL sp_langilea_irakurri(NULL);** prozedura exekutatzeko froga ageri da.
+
+![finantzak saioaren froga](./img/DBKS20.png)
