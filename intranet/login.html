@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbis Intranet - Saioa hasi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+<div class="login-box">
+<h1>Orbis Intranet</h1>
+<p class="sub">Saioa hasi sartzeko</p>
+<div class="error" id="errorea" style="display:none">Erabiltzailea edo pasahitza okerrak dira.</div>
+<form action="login.php" method="post">
+<label for="erabiltzailea">Erabiltzailea</label>
+<input type="text" id="erabiltzailea" name="erabiltzailea" required>
+<label for="pasahitza">Pasahitza</label>
+<input type="password" id="pasahitza" name="pasahitza" required>
+<button type="submit">Sartu</button>
+</form>
+</div>
+<script>
+if (location.search.indexOf('errorea') !== -1) { document.getElementById('errorea').style.display = 'block'; }
+</script>
+</body>
+</html>
