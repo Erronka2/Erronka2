@@ -108,9 +108,7 @@ Bost fitxategiak igota zeudenean, *Restore* botoiari eman eta osagai guztiak mar
 
 ![Leheneratu aurreko migrazio-abisua](./img/09-wp-restauracion-aviso-migracion.png)
 
-Leheneratzea bukatutakoan, `http://192.168.30.1` helbidean jatorrizko webgune osoa kargatuta ikusi dugu:
-
-![WordPress migratuta funtzionatzen](./img/22-wp-migrado-funcionando.png)
+Leheneratzea bukatutakoan, `http://192.168.30.1` helbidean jatorrizko webgune osoa kargatuta ikusi dugu.
 
 #### Leheneratu ondorengo pausoak
 
