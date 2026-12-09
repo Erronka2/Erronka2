@@ -42,4 +42,4 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 
 **langileak_historikoa** auditoretza-taulari **SELECT***kontsulta egin diogu, egindako **INSERT**, **UPDATE** eta **DELETE** eragiketak, erabiltzaileak eta data zein orduak ikusteko.
 
-![langileak_historikoa auditoretza-kontsulta](./img/DBKS7.jpg)
+![langileak_historikoa auditoretza-kontsulta](./img/DBKS7.png)
