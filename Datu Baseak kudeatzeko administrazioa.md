@@ -61,3 +61,9 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**, **sp_langilea_ezabatu**, **sp_langilea_irakurri**, **sp_langilea_sortu**) eta haien sortze/aldatze datuak ageri dira.
 
 ![Biltegiratutako prozeduren zerrenda](./img/DBKS10.png)
+
+### Taularen trigger-en kontsulta (`information_schema.triggers`)
+
+**information_schema.triggers** kontsultak **langileak** taulari lotutako hiru **AFTER** trigger-ak (**tr_langileak_insert**, **tr_langileak_update**, **tr_langileak_delete**) erakusten ditu.
+
+![langileak taularen AFTER trigger-ak](./img/DBKS11.png)
