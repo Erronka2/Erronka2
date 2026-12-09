@@ -234,3 +234,21 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 **langileak_historikoa** auditoretza-taulan **langile_id IN (9,10)** (*Test4*) erregistroen trazabilitatea ikusten da: zein erabiltzailek egin duen **INSERT**, **UPDATE** edo **DELETE** bakoitza eta zein ordutan.
 
 ![langileak_historikoa auditoretza-taularen trazabilitatea](./img/DBKS40.png)
+
+### `Arduino_sketch.ino` hasiera: pinak, atalaseak eta irakurketa-funtzioak
+
+Arduino IDEko **Arduino_sketch.ino** kodearen hasiera ikusten da: pinen definizioak (**PIRPIN 7**, **SONIDOPIN A0**, **AGUAPIN A1**, **AGUA_ALIMENTACION 8**), atalaseak (**UMBRAL_SONIDO 30**, **UMBRAL_AGUA 100**) eta **leerAmplitud()** zein **leerAgua()** funtzioak.
+
+![Arduino_sketch.ino kodearen pinak, atalaseak eta funtzioak](./img/AD3.png)
+
+### Serie-irakurketa zuzena Python (`pyserial`) bidez Windows kontsolatik (`COM3`)
+
+Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez Arduinoaren serie-irteera zuzenean irakurtzeko egindako proba ageri da.
+
+![Python pyserial bidez COM3 atakatik serie-irteera irakurtzeko proba](./img/AD4.png)
+
+### `arduino_a_mongodb.py` script-aren exekuzioa eta sentsoreen biltegiratzea
+
+**arduino_a_mongodb.py** script-aren exekuzioa ikusten da: sentsoreen balioak (**agua**, **movimiento**, **sonido**) irakurri eta MongoDBn gordetzen ditu (**Guardando datos...**), **Listo** eta **Sin agua**  mezuak baztertuz.
+
+![arduino_a_mongodb.py script-aren exekuzioa eta MongoDBn gordetzea](./img/AD5.png)
