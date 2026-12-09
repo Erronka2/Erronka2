@@ -20,3 +20,9 @@ Arduino IDEko Serial Monitor leihoan (*9600 baud*) sentsoreen irakurketak ageri 
 
 ![Arduino IDEko Serial Monitor sentsoreen irakurketak](./img/AD2.png)
 
+### `Arduino_sketch.ino` hasiera: pinak, atalaseak eta irakurketa-funtzioak
+
+Arduino IDEko **Arduino_sketch.ino** kodearen hasiera ikusten da: pinen definizioak (**PIRPIN 7**, **SONIDOPIN A0**, **AGUAPIN A1**, **AGUA_ALIMENTACION 8**), atalaseak (**UMBRAL_SONIDO 30**, **UMBRAL_AGUA 100**) eta **leerAmplitud()** zein **leerAgua()** funtzioak.
+
+![Arduino_sketch.ino kodearen pinak, atalaseak eta funtzioak](./img/AD3.png)
+
