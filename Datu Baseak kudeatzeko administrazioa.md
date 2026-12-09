@@ -13,3 +13,9 @@ title: "Datu Baseak kudeatzeko administrazioa"
 **talde_administratzaileak** rola sortu eta **orbis_db.** guztietarako **ALL PRIVILEGES** baimenak eman dizkiogu; gero, **'informatika'@'localhost'** erabiltzaileari esleitu eta lehenetsita (`SET DEFAULT ROLE`) jarri dugu.
 
 ![talde_administratzaileak rolaren konfigurazioa](./img/DBKS2.png)
+
+### Rolen esleipenaren egiaztapena (`SHOW GRANTS`)
+
+**SHOW GRANTS** komandoaren bidez egiaztatu dugu **'finantzak'@'localhost'** erabiltzaileak **talde_finantzak** rola duela lehenetsita, eta **'biltegia'@'localhost'** erabiltzaileak, berriz, **talde_oinarrizkoa** rola.
+
+![SHOW GRANTS egiaztapena](./img/DBKS3.png)
