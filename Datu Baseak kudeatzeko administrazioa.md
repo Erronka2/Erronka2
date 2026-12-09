@@ -19,3 +19,9 @@ title: "Datu Baseak kudeatzeko administrazioa"
 **SHOW GRANTS** komandoaren bidez egiaztatu dugu **'finantzak'@'localhost'** erabiltzaileak **talde_finantzak** rola duela lehenetsita, eta **'biltegia'@'localhost'** erabiltzaileak, berriz, **talde_oinarrizkoa** rola.
 
 ![SHOW GRANTS egiaztapena](./img/DBKS3.png)
+
+### Sarearen eta suebakiaren egiaztapena (`userver24`)
+
+Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/etc/mysql/mariadb.conf.d/` karpetan) eta **ufw** suebakiaren egoera egiaztatzeko terminal-komandoak ageri dira.
+
+![Sarearen eta suebakiaren egiaztapena](./img/DBKS4.png)
