@@ -97,3 +97,9 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 **talde_finantzak** rolaren baimenak (**SHOW GRANTS**) ageri dira: hiru ikuspegietan **SELECT** eta **sp_langilea_irakurri** / **sp_langilea_eguneratu** prozeduretan **EXECUTE**.
 
 ![talde_finantzak rolaren baimenak](./img/DBKS17.png)
+
+### `talde_oinarrizkoa` rolaren baimenak eta esleipena
+
+**talde_oinarrizkoa** rolaren baimenak (**SELECT** **v_langileak_oinarrizkoa** ikuspegian) eta **'marketing'@'localhost'** erabiltzaileari nola esleitu zaion ikusten da.
+
+![talde_oinarrizkoa rolaren baimenak eta esleipena](./img/DBKS18.png)
