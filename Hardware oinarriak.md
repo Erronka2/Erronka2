@@ -6,7 +6,7 @@ title: "Hardware oinarriak"
 
 Arduino Mega plaka, protoboard-a, kableatuak eta sentsoreak (mugimendu-sentsorea, soinu-sentsorea eta ur-sentsorea) fisikoki nola muntatuta dauden erakusten duen argazkia da.
 
-![Arduino Mega, protoboard-a eta sentsoreen muntaia fisikoa](./img/Montajea.jpg)
+![Arduino Mega, protoboard-a eta sentsoreen muntaia fisikoa](./img/Montajea.png)
 
 ### `mongosh` konexioa (`arduino_db`) eta dokumentu-kopuruaren egiaztapena
 
