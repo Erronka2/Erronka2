@@ -84,4 +84,4 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 **langileak_historikoa** taularen kontsulta ageri da (1etik 12rako erregistroak), **langileak** taulan izandako aldaketen historikoa erakutsiz.
 
-![langileak_historikoa 1-12 erregistroak](./img/DBKS15.jpg)
+![langileak_historikoa 1-12 erregistroak](./img/DBKS15.png)
