@@ -128,4 +128,109 @@ Zerbitzariaren IPa (*192.168.10.123*) eta hasierako sarea/konfigurazioa ikusten 
 
 ![MariaDB zerbitzuaren egoera egiaztatzea](./img/DBKS22.png)
 
+### `'urrunekoa'@'192.168.10.124'` urruneko erabiltzailearen baimenak eta rola
 
+**'urrunekoa'@'192.168.10.124'** urruneko erabiltzailearen baimenak ageri dira, **talde_oinarrizkoa** rolarekin lotuta.
+
+![urrunekoa erabiltzailearen baimenak eta rola](./img/DBKS23.png)
+
+### Urruneko konexio-froga (`192.168.10.124`) eta rolaren egiaztapena
+
+*192.168.10.124* urruneko ekipoko konexio-froga: **SELECT USER(), CURRENT_ROLE()** bidez **urrunekoa@192.168.10.124** eta **talde_oinarrizkoa** egiaztatzen dira, eta **v_langileak_oinarrizkoa** ikuspegia kontsultatzen da.
+
+![192.168.10.124 urruneko konexio-froga](./img/DBKS24.png)
+
+### Urruneko sarbidearen segurtasun-probak (`ERROR 1142` eta `ERROR 1045`)
+
+Urruneko sarbidearen segurtasun-probak: **urrunekoa** erabiltzaileari **langileak** taula ukatuta (**ERROR 1142**), eta **marketing** erabiltzailearekin urrunetik konektatzean sarbidea ukatuta (**ERROR 1045**).
+
+![Urruneko sarbidearen segurtasun-probak](./img/DBKS25.png)
+
+### `bind-address = 0.0.0.0` ezarri aurreko konexio-errorea (`ERROR 2002`)
+
+**bind-address = 0.0.0.0** ezarri aurretik urruneko makinatxotik (*192.168.10.124*) *192.168.10.123* zerbitzarira konektatzean sortutako **ERROR 2002** konexio-errorea ageri da.
+
+![ERROR 2002 konexio-errorea bind-address 0.0.0.0 ezarri aurretik](./img/DBKS26.png)
+
+### Aldaketaren osteko egiaztapena zerbitzarian (`bind-address = 0.0.0.0`)
+
+Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita dago, **3306** ataka **0.0.0.0:3306** helbidean entzuten ari da eta **ufw status** egoera **inactive** da.
+
+![Aldaketaren osteko sare eta UFW egiaztapena](./img/DBKS27.png)
+
+### Datu-baseko errutinak (`information_schema.routines`)
+
+**information_schema.routines** kontsultak **orbis_db** datu-baseko 3 funtzioak (**fn_sailaren_langile_kopurua**, **fn_soldata_kategoria**, **fn_urteko_soldata**) eta 4 prozedurak zerrendatzen ditu.
+
+![orbis_db datu-baseko funtzio eta prozeduren zerrenda](./img/DBKS28.png)
+
+### Ikuspegien definizioak eta `DEFINER` (`information_schema.views`)
+**information_schema.views** kontsultak (*\G* formatuan) hiru ikuspegien (**v_sailen_laburpena**, **v_langileak_oinarrizkoa**, **v_langileak_osoa**) SQL definizio osoa eta **DEFINER** (**root@localhost**) erakusten ditu.
+
+![information_schema.views ikuspegien definizioak](./img/DBKS29.png)
+
+### `talde_finantzak` eta `talde_oinarrizkoa` rolen baimen eguneratuak
+
+**talde_finantzak** eta **talde_oinarrizkoa** rolen baimen eguneratuak ikusten dira, sortutako funtzioen **EXECUTE** baimenak barne.
+
+![talde_finantzak eta talde_oinarrizkoa rolen baimen eguneratuak](./img/DBKS30.png)
+
+### `informatika@localhost` (`talde_administratzaileak`) saioaren sarbide- eta prozedura-froga
+
+**informatika@localhost** (*talde_administratzaileak*) saioan **CREATE DATABASE proba_db** ukatzen da (**ERROR 1044**, baimenak **orbis_db**-ra mugatuta baitaude), eta **CALL sp_langilea_sortu(...)** prozedura exekutatzen da.
+
+![informatika saioaren froga eta sp_langilea_sortu exekuzioa](./img/DBKS31.png)
+
+### `Test4` erregistro berrien egiaztapena (`SELECT * FROM langileak`)
+
+**SELECT * FROM langileak** kontsulta, **sp_langilea_sortu** bidez txertatutako *Test4* erregistro berriak (**9** eta **10** IDak) taulan daudela egiaztatzeko.
+
+![SELECT * FROM langileak Test4 erregistro berrien egiaztapena](./img/DBKS32.png)
+
+### `finantzak@localhost` (`talde_finantzak`) saioaren froga `v_langileak_osoa` ikuspegian
+
+**finantzak@localhost** (*talde_finantzak*) erabiltzailearekin konektatu eta **v_langileak_osoa** ikuspegia (soldatak barne) kontsultatzeko froga ageri da.
+
+![finantzak saioa eta v_langileak_osoa ikuspegiaren kontsulta](./img/DBKS33.jpg)
+
+### `finantzak` saioaren froga: `v_sailen_laburpena`, `ERROR 1142` eta funtzioak
+
+**finantzak** erabiltzailearen bidez **v_sailen_laburpena** kontsultatzen da, **langileak** taula zuzenean irakurtzea ukatzen da (**ERROR 1142**), eta **fn_urteko_soldata**, **fn_soldata_kategoria** (**Baxua**, **Ertaina**, **Altua**) eta **fn_sailaren_langile_kopurua** funtzioak probatzen dira.
+
+![finantzak saioaren froga ikuspegi, baimen ukapen eta funtzioekin](./img/DBKS34.png)
+
+### `finantzak` saioaren froga: `sp_langilea_eguneratu` eta `sp_langilea_ezabatu` (`ERROR 1370`)
+
+**finantzak** erabiltzaileak **sp_langilea_eguneratu** exekutatu dezakeela (*Query OK*) eta **sp_langilea_ezabatu(999)** exekutatzean baimen-errorea (**ERROR 1370**) ematen diola ageri da.
+
+![finantzak saioaren prozedura froga eta ERROR 1370](./img/DBKS35.png)
+
+### `marketing@localhost` (`talde_oinarrizkoa`) saioaren froga eta `SHOW TABLES`
+
+**marketing@localhost** (*talde_oinarrizkoa*) erabiltzailearekin saioa hasi eta **SHOW TABLES** exekutatzen da; **v_langileak_oinarrizkoa** ikuspegia bakarrik agertzen da.
+
+![marketing saioa eta SHOW TABLES emaitza](./img/DBKS36.png)
+
+### `marketing` erabiltzailearen baimenen eta mugen froga (`ERROR 1142` eta `ERROR 1370`)
+
+**marketing** erabiltzailearen baimenen eta mugen froga: **v_langileak_oinarrizkoa** eta **fn_sailaren_langile_kopurua(1)** onartzen ditu, baina **langileak** eta **v_langileak_osoa** (**ERROR 1142**) zein **fn_urteko_soldata(1)** (**ERROR 1370**) blokeatuta ditu.
+
+![marketing erabiltzailearen baimen eta muga froga](./img/DBKS37.png)
+
+### `biltegia@localhost` (`talde_oinarrizkoa`) saioaren froga (`ERROR 1142` eta `ERROR 1370`)
+
+**biltegia@localhost** (*talde_oinarrizkoa*) erabiltzailearekin egindako froga: **langileak** eta **v_langileak_osoa** taula/ikuspegietan **ERROR 1142** eta **sp_langilea_ezabatu(999)** prozeduran **ERROR 1370** lortzen ditu.
+
+![biltegia erabiltzailearen baimen eta muga froga](./img/DBKS38.jpg)
+
+### `informatika@localhost` saioaren froga: `sp_langilea_ezabatu(10)` eta ezabaketaren egiaztapena
+
+**informatika@localhost** (*talde_administratzaileak*) erabiltzaileak **CALL sp_langilea_ezabatu(10); exekutatzen du eta **SELECT * FROM langileak** bidez **10** IDa ezabatu dela egiaztatzen da.
+
+![sp_langilea_ezabatu 10 exekuzioa eta langileak taularen egiaztapena](./img/DBKS39.png)
+
+### `langileak_historikoa` auditoretza-taularen trazabilitatea (`9` eta `10` IDak)
+
+**langileak_historikoa** auditoretza-taulan **langile_id IN (9,10)** (*Test4*) erregistroen trazabilitatea ikusten da: zein erabiltzailek egin duen **INSERT**, **UPDATE** edo **DELETE** bakoitza eta zein ordutan.
+
+![langileak_historikoa auditoretza-taularen trazabilitatea](./img/DBKS40.png)
