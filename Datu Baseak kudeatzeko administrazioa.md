@@ -103,3 +103,9 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 **talde_oinarrizkoa** rolaren baimenak (**SELECT** **v_langileak_oinarrizkoa** ikuspegian) eta **'marketing'@'localhost'** erabiltzaileari nola esleitu zaion ikusten da.
 
 ![talde_oinarrizkoa rolaren baimenak eta esleipena](./img/DBKS18.png)
+
+### `talde_oinarrizkoa` rol aktiboarekin egindako sarbide-froga
+
+**talde_oinarrizkoa** rol aktiboarekin egindako froga: **SHOW TABLES** komandoak **v_langileak_oinarrizkoa** soilik erakusten du, eta **SELECT * FROM langileak** kontsultak baimen-errorea (**error 1142**) ematen du.
+
+![talde_oinarrizkoa rolaren sarbide-froga](./img/DBKS19.png)
