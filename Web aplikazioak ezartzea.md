@@ -80,7 +80,7 @@ Erabiltzaile berriak ondo funtzionatzen zuela probatzeko komando hau bota dugu (
 mysql -u wordpress -p wordpress -e "SHOW TABLES;"
 ```
 
-![Konexio zuzena wordpress erabiltzailearekin](docs/img/04-wp-mysql-usuario-correcto.png)
+![Konexio zuzena wordpress erabiltzailearekin](./img/04-wp-mysql-usuario-correcto.png)
 
 Gero, nabigatzailetik WordPressen instalazioa osatu dugu datu hauekin: `wordpress` datu-basea, `wordpress` erabiltzailea, jarritako `<PASAHITZA>`, `localhost` zerbitzaria eta `wp_` aurrizkia. Hemen sortzen den administratzaile-kontua behin-behinekoa da, gero kopia leheneratzean jatorrizko erabiltzaileek zapaltzen baitute.
 
@@ -88,15 +88,15 @@ Gero, nabigatzailetik WordPressen instalazioa osatu dugu datu hauekin: `wordpres
 
 Helburuko WordPressean **UpdraftPlus** plugina instalatu eta aktibatu dugu (*Plugins → Añadir nuevo*), jatorrizkoan jada jarrita geneukan bezala:
 
-![UpdraftPlus instalatuta](docs/img/06-wp-updraftplus-instalado.png)
+![UpdraftPlus instalatuta](./img/06-wp-updraftplus-instalado.png)
 
 `cupsubuntu` makinako WordPressean *UpdraftPlus → Hacer copia ahora* aukerara joan gara, datu-basea eta fitxategi guztiak markatuta. Kopia osoak bost zati sortzen ditu: **Datu-basea, Pluginak, Gaiak (Temas), Igoerak (Subidas) eta Bestelakoak (Otros)**:
 
-![Kopia osoa bost osagaiekin](docs/img/07-wp-copia-completa.png)
+![Kopia osoa bost osagaiekin](./img/07-wp-copia-completa.png)
 
 Hasieran kopia Google Drivera igotzen saiatu ginen, baina fitxategirik txikiena bakarrik igo zen (*Others*, 3,7 MB), beraz beste makinan kopia erdizka agertzen zen:
 
-![Drivetik jasotako kopia osatugabea](docs/img/08-wp-copia-incompleta-drive.png)
+![Drivetik jasotako kopia osatugabea](./img/08-wp-copia-incompleta-drive.png)
 
 Bi makinek sarerik partekatzen ez dutenez, eskuz egitea erabaki genuen:
 1. Jatorrizko WordPressean, *Copias existentes* ataletik bost fitxategiak gure ordenagailura deskargatu ditugu.
@@ -106,11 +106,11 @@ Bi makinek sarerik partekatzen ez dutenez, eskuz egitea erabaki genuen:
 
 Bost fitxategiak igota zeudenean, *Restore* botoiari eman eta osagai guztiak markatu ditugu. UpdraftPlusek **migrazio** bat dela abisatzen du, jatorrizko helbidea (`http://192.168.10.54:8080`) eta berria desberdinak direlako. Horregatik, *Search and replace site location in the database (migrate)* laukia markatuta utzi dugu, datu-baseko esteka guztiak IP berrira egokitzeko:
 
-![Leheneratu aurreko migrazio-abisua](docs/img/09-wp-restauracion-aviso-migracion.png)
+![Leheneratu aurreko migrazio-abisua](./img/09-wp-restauracion-aviso-migracion.png)
 
 Leheneratzea bukatutakoan, `http://192.168.30.1` helbidean jatorrizko webgune osoa kargatuta ikusi dugu:
 
-![WordPress migratuta funtzionatzen](docs/img/22-wp-migrado-funcionando.png)
+![WordPress migratuta funtzionatzen](./img/22-wp-migrado-funcionando.png)
 
 #### Leheneratu ondorengo pausoak
 
@@ -137,15 +137,15 @@ sudo mysqldump --single-transaction wordpress > /backups/wordpress/wp_db_$(date 
 sudo tar -czf /backups/wordpress/wp_files_$(date +%F).tar.gz -C /var/www/html .
 ```
 
-![Eskuzko kopia mysqldump eta tar bidez](docs/img/28-wp-backup-manual.png)
+![Eskuzko kopia mysqldump eta tar bidez](./img/28-wp-backup-manual.png)
 
 Ondoren, prozesu hori egunero automatikoki egiteko `/usr/local/bin/wp-backup.sh` script-a sortu dugu (7 egun baino zaharragoak diren kopiak automatikoki ezabatzen dituena lekua ez betetzeko):
 
-![wp-backup.sh script-a sortzen eta probatzen](docs/img/29-wp-backup-script.png)
+![wp-backup.sh script-a sortzen eta probatzen](./img/29-wp-backup-script.png)
 
 Azkenik, `crontab` bidez programatu dugu script hori egunero goizeko 02:00etan exekuta dadin:
 
-![Crontab programazioa](docs/img/30-wp-backup-cron.png)
+![Crontab programazioa](./img/30-wp-backup-cron.png)
 
 Kopia horrekin zerbitzaria berreskuratzeko, fitxategiak `/var/www/html` karpetan deskonprimitu (`tar -xzf`) eta SQL fitxategia datu-basean inportatzea (`mysql wordpress < wp_db_...sql`) nahikoa izango litzateke.
 
@@ -154,12 +154,12 @@ Kopia horrekin zerbitzaria berreskuratzeko, fitxategiak `/var/www/html` karpetan
 | Arazoa | Zergatik gertatu den | Nola konpondu dugun | Froga |
 |---|---|---|---|
 | `mysql ... < wp_db.sql`: *No such file or directory* | Fitxategia ez zegoen helburuko makinan sare desberdinetan daudelako | Kopia nabigatzailetik deskargatu eta igoz (§2.1) | – |
-| `ERROR 1045 Access denied for user 'wordpress'@'localhost'` | Erabiltzailea ez zegoen sortuta edo pasahitza gaizki zegoen | `CREATE USER`, `ALTER USER` eta `GRANT` exekutatuz (§2.1) | [pantaila-argazkia](docs/img/03-wp-mysql-acceso-denegado.png) |
-| *Error establishing a database connection* | Instalatzailean datu-baseko datuak gaizki jarri genituen | Instalazioa berriro eginez `wordpress` datuekin | [pantaila-argazkia](docs/img/02-wp-error-conexion-bd.png) |
-| WordPressek FTP datuak eskatzen zituen plugina jartzean | Karpeten jabea ez zen `www-data` | `chown -R www-data:www-data /var/www/html` eginez | [pantaila-argazkia](docs/img/05-wp-aviso-ftp.png) |
-| Driveko kopia erdizka igotzen zen (*Others* bakarrik) | Fitxategi handiek huts egiten zuten igotzean | Eskuz deskargatu eta igoz (§2.1) | [pantaila-argazkia](docs/img/08-wp-copia-incompleta-drive.png) |
-| *Restore failed*: ezin zen `wp-content/languages` mugitu | Aurreko saiakera batetik karpeta hori sortuta geratu zen | `languages` eta `upgrade` garbitu, baimenak eman eta berriro leheneratuz | [pantaila-argazkia](docs/img/10-wp-error-restauracion-languages.png), [baimenak](docs/img/11-wp-correccion-permisos.png) |
-| Saioa itxi egiten zen leheneratzea bukatzean | Datu-baseak jatorrizko erabiltzaileak berreskuratzen ditu | Jatorrizko WordPressaren kontuarekin sartuz | [pantaila-argazkia](docs/img/12-wp-sesion-expirada.png) |
+| `ERROR 1045 Access denied for user 'wordpress'@'localhost'` | Erabiltzailea ez zegoen sortuta edo pasahitza gaizki zegoen | `CREATE USER`, `ALTER USER` eta `GRANT` exekutatuz (§2.1) | [pantaila-argazkia](./img/03-wp-mysql-acceso-denegado.png) |
+| *Error establishing a database connection* | Instalatzailean datu-baseko datuak gaizki jarri genituen | Instalazioa berriro eginez `wordpress` datuekin | [pantaila-argazkia](./img/02-wp-error-conexion-bd.png) |
+| WordPressek FTP datuak eskatzen zituen plugina jartzean | Karpeten jabea ez zen `www-data` | `chown -R www-data:www-data /var/www/html` eginez | [pantaila-argazkia](./img/05-wp-aviso-ftp.png) |
+| Driveko kopia erdizka igotzen zen (*Others* bakarrik) | Fitxategi handiek huts egiten zuten igotzean | Eskuz deskargatu eta igoz (§2.1) | [pantaila-argazkia](./img/08-wp-copia-incompleta-drive.png) |
+| *Restore failed*: ezin zen `wp-content/languages` mugitu | Aurreko saiakera batetik karpeta hori sortuta geratu zen | `languages` eta `upgrade` garbitu, baimenak eman eta berriro leheneratuz | [pantaila-argazkia](./img/10-wp-error-restauracion-languages.png), [baimenak](./img/11-wp-correccion-permisos.png) |
+| Saioa itxi egiten zen leheneratzea bukatzean | Datu-baseak jatorrizko erabiltzaileak berreskuratzen ditu | Jatorrizko WordPressaren kontuarekin sartuz | [pantaila-argazkia](./img/12-wp-sesion-expirada.png) |
 
 `languages` karpeta garbitzeko erabili genituen komandoak:
 
@@ -219,7 +219,7 @@ Kolore korporatiboak CSS aldagaietan definitu ditugu:
 | `--gris` | `#f3f4f8` | Atzeko planoan |
 | `--texto` | `#1d2433` | Testu orokorrean |
 
-![Hasierako orria intraneteko menuarekin](docs/img/15-intranet-hasiera-menu-glpi.png)
+![Hasierako orria intraneteko menuarekin](./img/15-intranet-hasiera-menu-glpi.png)
 
 ### 3.4 Saio-hasiera (Login) eta segurtasuna
 
@@ -236,11 +236,11 @@ $stmt = $db->prepare('SELECT pasahitza, izena FROM erabiltzaileak WHERE erabiltz
 if ($stmt->fetch() && password_verify($pasahitza, $hash)) {
 ```
 
-![login.php fitxategiak password_verify bidez egiaztatzen du pasahitza](docs/img/19-intranet-login-password-verify.png)
+![login.php fitxategiak password_verify bidez egiaztatzen du pasahitza](./img/19-intranet-login-password-verify.png)
 
 Datu-basean begiratuta, pasahitz guztiak `$2y$12$`-rekin hasten dira (bcrypt, 12ko kostuarekin) eta 60 karaktere dituzte:
 
-![erabiltzaileak taulan gordetako bcrypt hash-a](docs/img/20-intranet-hash-bcrypt.png)
+![erabiltzaileak taulan gordetako bcrypt hash-a](./img/20-intranet-hash-bcrypt.png)
 
 **Beste saio-hasiera sistema batzuen azterketa:** Sistema hau aukeratu aurretik, beste autentifikazio-metodo batzuk ere aztertu genituen, hala nola Apacheren oinarrizko autentifikazioa (`.htaccess` eta `.htpasswd` fitxategien bidez). Metodo hori azkarra den arren, nabigatzailearen leiho lehenetsi bat erakusten du (diseinu korporatiboa hautsiz) eta ez du aukerarik ematen saioa botoi batekin ixteko edo erabiltzailearen izena (`izena`) datu-basetik hartzeko. Horregatik erabaki genuen PHPko saioak (`$_SESSION`) eta MySQL datu-basea erabiltzea.
 
@@ -254,7 +254,7 @@ grep -rnE "https?://|//cdn|@import" --include=*.html --include=*.php --include=*
 grep -rnE "https?://|//cdn" --include=*.js .
 ```
 
-![Kanpo-mendekotasunen bilaketa emaitzarik gabe](docs/img/13-intranet-sin-dependencias-externas.png)
+![Kanpo-mendekotasunen bilaketa emaitzarik gabe](./img/13-intranet-sin-dependencias-externas.png)
 
 Era berean, jQuery edo AJAX liburutegirik erabiltzen ez dela egiaztatzeko bilaketa egin dugu:
 
@@ -262,7 +262,7 @@ Era berean, jQuery edo AJAX liburutegirik erabiltzen ez dela egiaztatzeko bilake
 grep -rniE "jquery|ajax|fetch\(|XMLHttpRequest|<script" --include=*.html --include=*.php --include=*.js /var/www/html/intranet
 ```
 
-![jQuery eta AJAX bilaketaren emaitza](docs/img/27-intranet-sin-jquery-ajax.png)
+![jQuery eta AJAX bilaketaren emaitza](./img/27-intranet-sin-jquery-ajax.png)
 
 Ikusten den bezala, ez dago ez jQuery ez AJAX deirik: `login.php:19` lerroan agertzen den `fetch()` PHPren MySQLi objektuaren metodoa da (`$stmt->fetch()`), eta `login.html:22` lerroko `<script>` blokea JavaScript natibo txiki bat da (kanpoko liburutegirik gabe, URL parametroetan errorerik badago mezua erakusteko). Formulario guztiak `POST` bidez bidaltzen dira zuzenean orria kargatuz, eta letra-tipoak sistemako bertakoak dira (`Arial, Helvetica, sans-serif`). Horri esker, intranetak Internetik gabeko sare isolatu batean ere arazorik gabe funtzionatzen du.
 
@@ -310,7 +310,7 @@ $stmt->execute();
 
 * **Segurtasuna:** kontsulta prestatuek SQL injekzioa eragozten dute eta `htmlspecialchars()` funtzioak HTML/JS kode maltzurra blokeatzen du.
 
-![Iruzkinen orria funtzionatzen](docs/img/23-intranet-iruzkinak-final.png)
+![Iruzkinen orria funtzionatzen](./img/23-intranet-iruzkinak-final.png)
 
 ### 3.8 Kudeaketa-panela (`kudeaketa.php`)
 
@@ -323,25 +323,25 @@ $stmt->execute();
 
 Iruzkina ezabatu aurretik:
 
-![Kudeaketa panela ezabatu aurretik](docs/img/24-intranet-kudeaketa-antes.png)
+![Kudeaketa panela ezabatu aurretik](./img/24-intranet-kudeaketa-antes.png)
 
 Iruzkina ezabatu ondoren:
 
-![Kudeaketa panela ezabatu ondoren](docs/img/25-intranet-kudeaketa-despues.png)
+![Kudeaketa panela ezabatu ondoren](./img/25-intranet-kudeaketa-despues.png)
 
 ### 3.9 GLPIrako sarbidea
 
 GLPI `jitsi` makinan dago instalatuta (`/var/www/html/glpi`), eta Apachek **8081** portutik zerbitzatzen du (makina horretan Jitsiren Nginx zerbitzariak hartzen baititu 80 eta 443 portuak).
 
-![GLPI jitsi makinan instalatuta](docs/img/16-glpi-instalacion-en-jitsi.png)
+![GLPI jitsi makinan instalatuta](./img/16-glpi-instalacion-en-jitsi.png)
 
-![Apache 8081 portuan entzuten](docs/img/17-glpi-apache-puerto-8081.png)
+![Apache 8081 portuan entzuten](./img/17-glpi-apache-puerto-8081.png)
 
 Intraneteko menu nagusian **GLPI** esteka jarri dugu, baita hasierako orriko txartel batean ere. `http://192.168.10.70:8081/` helbidera doa eta fitxa berri batean irekitzen da (`target="_blank"`).
 
 Hasieran `/glpi/public/` bidea jarri genuen estekan, baina *403 Forbidden* errorea ematen zigun. Zuzenean 8081 portuaren errora apuntatuz konpondu genuen:
 
-![403 errorea /glpi/public/ bidearekin](docs/img/18-glpi-error-403.png)
+![403 errorea /glpi/public/ bidearekin](./img/18-glpi-error-403.png)
 
 ### 3.10 Datuen ibilbidea
 
@@ -382,8 +382,8 @@ sequenceDiagram
 
 | Arazoa | Zergatik gertatu den | Nola konpondu dugun | Froga |
 |---|---|---|---|
-| 500 errorea `iruzkinak.php` irekitzean | `intranet_user` erabiltzaileak ez zuen `SELECT` baimenik taula berrian | `GRANT SELECT, INSERT ON intranet.iruzkinak ...` emanez (eta gero `DELETE`) | [pantaila-argazkia](docs/img/14-intranet-error-permisos-bd.png) |
-| *403 Forbidden* GLPI irekitzean | `/glpi/public/` helbidea jarri genuen | Zuzenean `http://192.168.10.70:8081/` jarriz (§3.9) | [pantaila-argazkia](docs/img/18-glpi-error-403.png) |
+| 500 errorea `iruzkinak.php` irekitzean | `intranet_user` erabiltzaileak ez zuen `SELECT` baimenik taula berrian | `GRANT SELECT, INSERT ON intranet.iruzkinak ...` emanez (eta gero `DELETE`) | [pantaila-argazkia](./img/14-intranet-error-permisos-bd.png) |
+| *403 Forbidden* GLPI irekitzean | `/glpi/public/` helbidea jarri genuen | Zuzenean `http://192.168.10.70:8081/` jarriz (§3.9) | [pantaila-argazkia](./img/18-glpi-error-403.png) |
 | Datu-baseko pasahitza `login.php` barruan zegoen | Orri bakoitzean konexioa eskuz idatzita zegoen | `konexioa.php` fitxategira pasatuz eta `.gitignore`-n sartuz | – |
 
 Erroreak aurkitzeko Apacheren log-a begiratu genuen:
@@ -447,9 +447,9 @@ git push
 * GitHubera HTTPS bidez igotzeko **Personal Access Token** bat erabili dugu.
 * Lanaren banaketa eta jarraipena **GitHub Projects** taulan daramagu (*To do / In progress / Done*).
 
-![GitHubeko biltegiko intranet karpeta](docs/img/21-github-carpeta-intranet.png)
+![GitHubeko biltegiko intranet karpeta](./img/21-github-carpeta-intranet.png)
 
-![GitHub Projects plangintza taula](docs/img/26-github-projects.png)
+![GitHub Projects plangintza taula](./img/26-github-projects.png)
 
 ---
 
