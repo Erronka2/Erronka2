@@ -67,3 +67,9 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 **information_schema.triggers** kontsultak **langileak** taulari lotutako hiru **AFTER** trigger-ak (**tr_langileak_insert**, **tr_langileak_update**, **tr_langileak_delete**) erakusten ditu.
 
 ![langileak taularen AFTER trigger-ak](./img/DBKS11.png)
+
+### Auditoretza-taularen lehen 7 erregistroak (`langileak_historikoa`)
+
+**langileak_historikoa** taularen lehen 7 erregistroak ageri dira, eragiketa mota (**INSERT**, **UPDATE**, **DELETE**), erabiltzailea (**root@localhost**, **finantzak@localhost**) eta orduarekin.
+
+![langileak_historikoa taularen lehen 7 erregistroak](./img/DBKS13.png)
