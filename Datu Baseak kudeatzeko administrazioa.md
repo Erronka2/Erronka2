@@ -37,3 +37,9 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 **CALL sp_langilea_irakurri(NULL);** prozedura biltegiratuaren exekuzioa ageri da, dauden langile guztien (1etik 5era) erregistroak zerrendatzeko.
 
 ![sp_langilea_irakurri exekuzioa](./img/DBKS6.png)
+
+### Auditoretza-taularen kontsulta (`langileak_historikoa`)
+
+**langileak_historikoa** auditoretza-taulari **SELECT***kontsulta egin diogu, egindako **INSERT**, **UPDATE** eta **DELETE** eragiketak, erabiltzaileak eta data zein orduak ikusteko.
+
+![langileak_historikoa auditoretza-kontsulta](./img/DBKS7.jpg)
