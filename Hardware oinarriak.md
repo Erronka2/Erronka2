@@ -5,9 +5,9 @@ title: "Hardware oinarriak"
 
 ## Aurkibidea
 
-* [Muntaia fisikoa: Arduino Mega, protoboard-a eta sentsoreak](#muntaia-fisikoa-arduino-mega-protoboard-a-eta-sentsoreak)
-* [Sentsoreen irakurketak Arduino IDEko Serial Monitor-ean (`9600 baud`)](#sentsoreen-irakurketak-arduino-ideko-serial-monitor-ean-9600-baud)
-* [`Arduino_sketch.ino` hasiera: pinak, atalaseak eta irakurketa-funtzioak](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
+* [Muntaia fisikoa](#muntaia-fisikoa-arduino-mega-protoboard-a-eta-sentsoreak)
+* [Sentsoreen irakurketak](#sentsoreen-irakurketak-arduino-ideko-serial-monitor-ean-9600-baud)
+* [Arduino_sketch.ino](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
 
 ### Muntaia fisikoa: Arduino Mega, protoboard-a eta sentsoreak
 
