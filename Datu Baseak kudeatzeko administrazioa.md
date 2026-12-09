@@ -56,7 +56,7 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 
 ![DESCRIBE langileak_historikoa egiaztapena](./img/DBKS9.png)
 
-### Biltegiratutako prozeduren zerrenda (`sp_langilea_*`)
+### Biltegiratutako prozeduren zerrenda (`sp_langilea_`)
 
 Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**, **sp_langilea_ezabatu**, **sp_langilea_irakurri**, **sp_langilea_sortu**) eta haien sortze/aldatze datuak ageri dira.
 
