@@ -115,3 +115,17 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 **finantzak** saioan **v_langileak_osoa** ikuspegia kontsultatzeko eta **CALL sp_langilea_irakurri(NULL);** prozedura exekutatzeko froga ageri da.
 
 ![finantzak saioaren froga](./img/DBKS20.png)
+
+### Zerbitzariaren hasierako sare-konfigurazioa (`192.168.10.123`)
+
+Zerbitzariaren IPa (*192.168.10.123*) eta hasierako sarea/konfigurazioa ikusten dira: **50-server.cnf** fitxategian **bind-address = 127.0.0.1** dago eta **3306** ataka *127.0.0.1* helbidean bakarrik dago entzuten.
+
+![Zerbitzariaren hasierako sare-konfigurazioa](./img/DBKS21.png)
+
+### MariaDB zerbitzua berrabiaraztea eta egoera egiaztatzea
+
+**sudo systemctl restart mariadb** eta **sudo systemctl status mariadb** komandoen bidez MariaDB zerbitzua berrabiarazi eta aktibo (**active (running)**) dagoela egiaztatzen da.
+
+![MariaDB zerbitzuaren egoera egiaztatzea](./img/DBKS22.png)
+
+
