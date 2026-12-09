@@ -91,3 +91,9 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 **mysql.roles_mapping** taularen kontsulta, erabiltzaile bakoitzari (**biltegia**, **finantzak**, **informatika**, **marketing**, **root**) zein rol esleitu zaion erakusteko.
 
 ![mysql.roles_mapping rol esleipenak](./img/DBKS16.png)
+
+### `talde_finantzak` rolaren baimenak (`SHOW GRANTS`)
+
+**talde_finantzak** rolaren baimenak (**SHOW GRANTS**) ageri dira: hiru ikuspegietan **SELECT** eta **sp_langilea_irakurri** / **sp_langilea_eguneratu** prozeduretan **EXECUTE**.
+
+![talde_finantzak rolaren baimenak](./img/DBKS17.png)
