@@ -2,6 +2,13 @@
 layout: page
 title: "Hardware oinarriak"
 ---
+
+## Aurkibidea
+
+* [Muntaia fisikoa: Arduino Mega, protoboard-a eta sentsoreak](#muntaia-fisikoa-arduino-mega-protoboard-a-eta-sentsoreak)
+* [Sentsoreen irakurketak Arduino IDEko Serial Monitor-ean (`9600 baud`)](#sentsoreen-irakurketak-arduino-ideko-serial-monitor-ean-9600-baud)
+* [`Arduino_sketch.ino` hasiera: pinak, atalaseak eta irakurketa-funtzioak](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
+
 ### Muntaia fisikoa: Arduino Mega, protoboard-a eta sentsoreak
 
 Arduino Mega plaka, protoboard-a, kableatuak eta sentsoreak (mugimendu-sentsorea, soinu-sentsorea eta ur-sentsorea) fisikoki nola muntatuta dauden erakusten duen argazkia da.
