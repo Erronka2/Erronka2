@@ -191,7 +191,7 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 **finantzak@localhost** (*talde_finantzak*) erabiltzailearekin konektatu eta **v_langileak_osoa** ikuspegia (soldatak barne) kontsultatzeko froga ageri da.
 
-![finantzak saioa eta v_langileak_osoa ikuspegiaren kontsulta](./img/DBKS33.jpg)
+![finantzak saioa eta v_langileak_osoa ikuspegiaren kontsulta](./img/DBKS33.png)
 
 ### `finantzak` saioaren froga: `v_sailen_laburpena`, `ERROR 1142` eta funtzioak
 
