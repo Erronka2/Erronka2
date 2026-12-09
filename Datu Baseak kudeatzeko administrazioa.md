@@ -31,3 +31,9 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 **v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzita dago oinarrizko informazioa soilik erakusteko.
 
 ![v_langileak_oinarrizkoa kontsulta](./img/DBKS5.png)
+
+### Langile guztien zerrenda (`sp_langilea_irakurri`)
+
+**CALL sp_langilea_irakurri(NULL);** prozedura biltegiratuaren exekuzioa ageri da, dauden langile guztien (1etik 5era) erregistroak zerrendatzeko.
+
+![sp_langilea_irakurri exekuzioa](./img/DBKS6.png)
