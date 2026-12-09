@@ -2,3 +2,21 @@
 layout: page
 title: "Hardware oinarriak"
 ---
+### Muntaia fisikoa: Arduino Mega, protoboard-a eta sentsoreak
+
+Arduino Mega plaka, protoboard-a, kableatuak eta sentsoreak (mugimendu-sentsorea, soinu-sentsorea eta ur-sentsorea) fisikoki nola muntatuta dauden erakusten duen argazkia da.
+
+![Arduino Mega, protoboard-a eta sentsoreen muntaia fisikoa](./img/Montajea.jpg)
+
+### `mongosh` konexioa (`arduino_db`) eta dokumentu-kopuruaren egiaztapena
+
+**mongosh** bezeroaren bidez **arduino** erabiltzailearekin (**--authenticationDatabase arduino_db**, *127.0.0.1:27017*) **arduino_db** datu-basera konektatzeko eta dokumentu-kopurua egiaztatzeko terminal-saioa ageri da.
+
+![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
+
+### Sentsoreen irakurketak Arduino IDEko Serial Monitor-ean (`9600 baud`)
+
+Arduino IDEko Serial Monitor leihoan (*9600 baud*) sentsoreen irakurketak ageri dira: **Movimiento detectado** / **Sin movimiento**, **Sonido detectado, amplitud: ...** eta **Agua detectada, nivel: ...**.
+
+![Arduino IDEko Serial Monitor sentsoreen irakurketak](./img/AD2.png)
+
