@@ -246,3 +246,10 @@ Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez A
 **arduino_a_mongodb.py** script-aren exekuzioa ikusten da: sentsoreen balioak (**agua**, **movimiento**, **sonido**) irakurri eta MongoDBn gordetzen ditu (**Guardando datos...**), **Listo** eta **Sin agua**  mezuak baztertuz.
 
 ![arduino_a_mongodb.py script-aren exekuzioa eta MongoDBn gordetzea](./img/AD5.png)
+
+### `mongosh` konexioa (`arduino_db`) eta dokumentu-kopuruaren egiaztapena
+
+**mongosh** bezeroaren bidez **arduino** erabiltzailearekin (**--authenticationDatabase arduino_db**, *127.0.0.1:27017*) **arduino_db** datu-basera konektatzeko eta dokumentu-kopurua egiaztatzeko terminal-saioa ageri da.
+
+![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
+
