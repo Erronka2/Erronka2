@@ -28,6 +28,6 @@ Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/
 
 ### Oinarrizko informazioaren ikuspegia (`v_langileak_oinarrizkoa`)
 
-**v_langileak_oinarrizkoa** ikuspegiaren kontsulta (`id`, `izena`, `abizenak`, `emaila`, `saila`). Soldata-zutabea kanpo utzita dago oinarrizko informazioa soilik erakusteko.
+**v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzita dago oinarrizko informazioa soilik erakusteko.
 
 ![v_langileak_oinarrizkoa kontsulta](./img/DBKS5.png)
