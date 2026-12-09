@@ -62,7 +62,7 @@ sudo systemctl restart apache2
 
 Nabigatzailean `http://192.168.30.1` sartzean, hasieran Apacheren orri lehenetsia ateratzen zen, zerbitzaria martxan zegoela baina WordPress oraindik konfiguratu gabe zegoela ikusteko:
 
-![Apacheren orri lehenetsia](docs/img/01-wp-apache-por-defecto.png)
+![Apacheren orri lehenetsia](./img/01-wp-apache-por-defecto.png)
 
 Ondoren, MySQLn datu-basea eta erabiltzailea sortu ditugu (`sudo mysql` komandoarekin sartuta):
 
