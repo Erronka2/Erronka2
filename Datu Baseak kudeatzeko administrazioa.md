@@ -253,3 +253,16 @@ Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez A
 
 ![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
 
+### `arduino_db.lecturas` bildumaren egiaztapena (`countDocuments` eta `aggregate`)
+**mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
+
+![mongosh bidez countDocuments eta aggregate kontsulten egiaztapena](./img/AD6.png)
+
+### Azken `10` dokumentuen egiaztapena (`db.lecturas.find().sort({ fecha: -1 }).limit(10)`)
+
+**db.lecturas.find().sort({ fecha: -1 }).limit(10)** kontsultarekin bildumako azken dokumentuak (**fecha** **ISODate** formatuan, **sensor**, **valor**, **texto**) ondo gorde direla egiaztatu dugu.
+
+![db.lecturas bildumako azken 10 dokumentuen egiaztapena](./img/AD7.png)
+
+
+
