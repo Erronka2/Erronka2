@@ -2,7 +2,6 @@
 layout: page
 title: "Produkzio-sistemari aplikatutako iraunkortasuna"
 ---
-
 <div align="center">
 
 # 🌍 ORBIS – Jasangarritasun Plana
@@ -15,7 +14,7 @@ title: "Produkzio-sistemari aplikatutako iraunkortasuna"
 </div>
 
 > [!NOTE]
-> **Dokumentuaren helburua:** Orbis *marketplace* plataformaren (Amazon estiloko erosketa- eta salmenta-gunea) jasangarritasun-eredua definitzea, **JASAN IE1** (ESG + nazioarteko esparruak) eta **JASAN IE4** (ekonomia zirkularra + ekipoen kutsadura-aztarna) irizpideak betez.
+> **Dokumentuaren helburua:** Orbis *marketplace* plataformaren (Amazon estiloko erosketa- eta salmenta-gunea) jasangarritasun-eredua definitzea, **JASAN IE1** (ESG + nazioarteko esparruak) eta **JASAN IE4** (ekonomia zirkularra + ekipoen kutsadura-aztarna eta berrerabilera) irizpideak betez.
 
 ---
 
@@ -89,7 +88,7 @@ flowchart LR
 
 ---
 
-## 💻 3. Ekipamendu Informatikoen Kutsadura-Aztarna (IE4)
+## 💻 3. Ekipamendu Informatikoen Kutsadura-Aztarna eta Berrerabilera (IE4)
 
 > [!IMPORTANT]
 > **Azpiegitura digitalaren inpaktua:** Orbis bezalako plataforma batek zerbitzariak, sare-ekipoak eta lan-estazioak behar ditu. Osagai bakoitzak ingurumen-aztarna desberdina sortzen du **meatzaritzan/fabrikazioan**, **erabileran** eta **hondakin bihurtzean (*e-waste*)**.
@@ -102,7 +101,7 @@ pie showData
     "Garraioa eta Bizitza-Amaiera (RAEE)" : 5
 ```
 
-### 🔬 Osagai Bakoitzaren Kutsadura-Aztarna eta Kudeaketa
+### 🔬 3.1. Osagai Bakoitzaren Kutsadura-Aztarna eta Kudeaketa
 
 ```mermaid
 flowchart TD
@@ -129,6 +128,31 @@ flowchart TD
 | **🔋 Bateriak (SAI / UPS)** | Litioa, kobaltoa, nikela, manganesoa, azido sulfurikoa | • **Fabrikazioa/Amaiera:** meatze-ustiapen intentsiboa, sute-arriskua zabortegietan eta isurketa kimiko oso toxikoak. | SAI sistemetako karga-zikloak optimizatzea eta garbigune espezifikoetara eramatea. |
 | **🖥️ Pantailak eta Karkasak** | ABS/PVC plastikoa, aluminioa, kristala, indioa, merkurioa | • **Amaiera:** plastikoak mendeak behar dituzte desegiteko; monitore zaharrek merkurio neurotoxikoa dute; indioa mineral urria da. | *Energy Star* eta *EPEAT* ziurtagiridun ekipoak erostea eta itzaltze automatikoa konfiguratzea. |
 
+### ♻️ 3.2. Ekipoen Berrerabilera eta Bizi-Zikloaren Kudeaketa Orbisen
+
+> [!TIP]
+> **Erosketa berritik birziklapenera:** Ordenagailu edo zerbitzari baten kutsadura-aztarnaren **% 70 fabrikazioan** sortzen denez, ekipoen bizitza erabilgarria luzatzea da ingurumen-inpaktua murrizteko neurririk eraginkorrena.
+
+```mermaid
+flowchart LR
+    E1["🛒 Erosketa Berdea<br/>(Energy Star / EPEAT)"] --> E2["🔧 Zabalkuntza<br/>(RAM / SSD berritzea)"]
+    E2 --> E3["🐧 Berrerabilera<br/>(Linux arina biltegietan)"]
+    E3 --> E4["🎁 Dohaintza Soziala<br/>(Eskolak / Elkarteak)"]
+    E4 --> E5["🏭 RAEE Ziurtatua<br/>(Osagaiak berreskuratu)"]
+
+    style E1 fill:#0b1f5c,color:#fff
+    style E2 fill:#3d0066,color:#fff
+    style E3 fill:#0b1f5c,color:#fff
+    style E4 fill:#3d0066,color:#fff
+    style E5 fill:#ffc933,color:#000
+```
+
+* **🛒 Erosketa berdea (*Green Procurement*):** *Energy Star* eta *EPEAT* ziurtagiriak dituzten eta piezak erraz ordezkatzeko diseinatuta dauden (*modularrak*) ekipoak soilik erosten dira.
+* **🔧 Osagaien zabalkuntza eta konponketa:** Ekipo bat motel doanean ez da oso-osorik botatzen; lehenik RAM memoria handitzen da edo disko mekanikoa (HDD) SSD batekin ordezkatzen da.
+* **🐧 Barne-berrerabilera (Linux sistema arinak):** Bulegoetako lan-estazio zaharrak biltegiko terminal, inprimaketa-zerbitzari (CUPS) edo intraneterako kontsulta-postu bihurtzen dira, kontsumo txikiko **Linux** banaketak instalatuta.
+* **🎁 Bigarren bizitza eta dohaintza:** Orbisen beharretarako balio ez duten baina funtzionatzen duten ordenagailuak garbitu, diskoak modu seguruan ezabatu eta inguruko ikastetxe edo elkarte sozialei ematen zaizkie.
+* **🏭 Birziklapen ziurtatua (RAEE):** Konponezinak diren ekipoak eta hondatutako osagaiak baimendutako **RAEE** kudeatzaileei entregatzen zaizkie, metal preziatuak berreskuratzeko eta hondakin arriskutsuak behar bezala tratatzeko.
+
 ---
 
 <details>
@@ -140,6 +164,6 @@ flowchart TD
 | **JASAN IE1** | ESG hiru alderdiak (Ingurumena, Gizartea, Gobernantza) identifikatuta eta aplikatuta. | [1. Atala](#1-esg-zutabeak-eta-nazioarteko-esparruak-ie1) |
 | **JASAN IE1** | Nazioarteko esparruekin (2030 Agenda / GIH eta Europako Itun Berdea) erlazionatuta. | [1. Atala (Matrizea)](#-esg-ekintzen-eta-nazioarteko-esparruen-matrizea) |
 | **JASAN IE4** | Ekonomia zirkularreko produktu eta zerbitzu arduratsuak Jasangarritasun Planean jasota. | [2. Atala](#2-ekonomia-zirkularraren-zikloa-orbisen-ie4) |
-| **JASAN IE4** | Ekipo informatikoen osagai desberdinen kutsadura-aztarna azalduta. | [3. Atala](#3-ekipamendu-informatikoen-kutsadura-aztarna-ie4) |
+| **JASAN IE4** | Ekipo informatikoen osagai desberdinen kutsadura-aztarna eta berrerabilera azalduta. | [3. Atala](#3-ekipamendu-informatikoen-kutsadura-aztarna-eta-berrerabilera-ie4) |
 
 </details>
