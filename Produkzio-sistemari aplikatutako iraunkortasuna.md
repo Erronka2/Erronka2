@@ -1,3 +1,8 @@
+---
+layout: page
+title: "Produkzio-sistemari aplikatutako iraunkortasuna"
+---
+
 <div align="center">
 
 # 🌍 ORBIS – Jasangarritasun Plana
