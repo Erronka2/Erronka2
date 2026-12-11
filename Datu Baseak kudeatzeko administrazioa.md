@@ -6,7 +6,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 * **Egitura, ikuspegiak eta errutinak**
   * [Sailen laburpena](#sailen-laburpena)
-  * [Rolen eta baimenen kudeaketa](#Rolen-eta-baimenen-kudeaketa )
+  * [Rolen eta baimenen egiaztapena](#Rolen-eta-baimenen-egiaztapena )
   * [Langile guztien zerrenda](#langile-guztien-zerrenda)
   * [Biltegiratutako prozeduren zerrenda](#biltegiratutako-prozeduren-zerrenda)
   * [Datu-baseko errutinak](#datu-baseko-errutinak-information_schemaroutines)
@@ -46,17 +46,18 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![v_sailen_laburpena kontsulta](./img/DBKS1.png)
 
-### Rolen eta baimenen kudeaketa 
-
-**talde_administratzaileak** rola sortu dugu eta **ALL PRIVILEGES** baimenak eman dizkiogu; gero, **'informatika'@'localhost'** erabiltzaileari esleitu eta lehenetsita (SET DEFAULT ROLE) jarri diogu.
-
-![talde_administratzaileak rolaren konfigurazioa](./img/DBKS2.png)
-
 ### Rolen esleipenaren egiaztapena 
 
 **SHOW GRANTS** komandoaren bidez egiaztatu dugu **'finantzak'@'localhost'** erabiltzaileak **talde_finantzak** rola duela lehenetsita, eta **'biltegia'@'localhost'** erabiltzaileak, berriz, **talde_oinarrizkoa** rola.
 
 ![SHOW GRANTS egiaztapena](./img/DBKS3.png)
+
+
+*Rolen eta baimenen kudeaketa:*
+
+**talde_administratzaileak** rola sortu dugu eta **ALL PRIVILEGES** baimenak eman dizkiogu; gero, **'informatika'@'localhost'** erabiltzaileari esleitu eta lehenetsita (SET DEFAULT ROLE) jarri diogu.
+
+![talde_administratzaileak rolaren konfigurazioa](./img/DBKS2.png)
 
 
 ### Oinarrizko informazioaren ikuspegia
