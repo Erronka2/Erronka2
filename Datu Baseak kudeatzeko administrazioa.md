@@ -5,7 +5,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 ## Aurkibidea
 
 * **Egitura, ikuspegiak eta errutinak**
-  * [Sailen laburpena](#sailen_laburpena)
+  * [Sailen laburpena](#sailen-laburpena)
   * [Oinarrizko informazioaren ikuspegia](#oinarrizko-informazioaren-ikuspegia-v_langileak_oinarrizkoa)
   * [Langile guztien zerrenda](#langile-guztien-zerrenda-sp_langilea_irakurri)
   * [Biltegiratutako prozeduren zerrenda](#biltegiratutako-prozeduren-zerrenda-sp_langilea_)
