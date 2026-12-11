@@ -9,9 +9,8 @@ title: "Datu Baseak kudeatzeko administrazioa"
   * [Rolen esleipenaren egiaztaketa](#Rolen-esleipenaren-egiaztaketa )
   * [Langile guztien zerrenda](#langile-guztien-zerrenda)
   * [Auditoretza taularen kontsulta](#Auditoretza-taularen-kontsulta)
-  * [Datu-baseko errutinak](#datu-baseko-errutinak-information_schemaroutines)
+  * [Datu-baseko errutinak](#datu-baseko-errutinak)
 * **Auditoretza eta trigger-ak**
-  * [Auditoretza-taularen kontsulta](#auditoretza-taularen-kontsulta)
   * [Taularen trigger-en kontsulta](#taularen-trigger-en-kontsulta)
   * [Aldaketen historikoaren kontsulta](#aldaketen-historikoaren-kontsulta-1-12-erregistroak)
 * **Rolak, baimenak eta saio-probak**
