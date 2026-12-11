@@ -3,9 +3,9 @@ layout: page
 title: "Datu Baseak kudeatzeko administrazioa"
 ---
 
-### DATU BASEAK KUDEATZEKO ADMINISTRAZIOA
+## DATU BASEAK KUDEATZEKO ADMINISTRAZIOA
 
-## AURKIBIDEA
+### AURKIBIDEA
 
 ### Datu-basea eta baimenak
 1. [Sailen laburpena](#sailen-laburpena)
