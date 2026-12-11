@@ -7,8 +7,8 @@ title: "Datu Baseak kudeatzeko administrazioa"
 * **Egitura, ikuspegiak eta errutinak**
   * [Sailen laburpena](#sailen-laburpena)
   * [Rolen eta baimenen kudeaketa](#Rolen-eta-baimenen-kudeaketa )
-  * [Langile guztien zerrenda](#langile-guztien-zerrenda-sp_langilea_irakurri)
-  * [Biltegiratutako prozeduren zerrenda](#biltegiratutako-prozeduren-zerrenda-sp_langilea_)
+  * [Langile guztien zerrenda](#langile-guztien-zerrenda)
+  * [Biltegiratutako prozeduren zerrenda](#biltegiratutako-prozeduren-zerrenda)
   * [Datu-baseko errutinak](#datu-baseko-errutinak-information_schemaroutines)
 * **Auditoretza eta trigger-ak**
   * [Auditoretza-taularen kontsulta](#auditoretza-taularen-kontsulta-langileak_historikoa)
