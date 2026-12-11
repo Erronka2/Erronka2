@@ -2,6 +2,20 @@
 layout: page
 title: "Produkzio-sistemari aplikatutako iraunkortasuna"
 ---
+
+<details>
+<summary><strong>📋 Ebaluazio-Irizpideekiko Korrespondentzia (Klik egin ikusteko)</strong></summary>
+<br>
+
+| Irizpidea | Betetako Eskakizuna | Dokumentuko Atala |
+| :--- | :--- | :--- |
+| **JASAN IE1** | ESG hiru alderdiak (Ingurumena, Gizartea, Gobernantza) identifikatuta eta aplikatuta. | [1. Atala](#1-esg-zutabeak-eta-nazioarteko-esparruak-ie1) |
+| **JASAN IE1** | Nazioarteko esparruekin (2030 Agenda / GIH eta Europako Itun Berdea) erlazionatuta. | [1. Atala (Matrizea)](#-esg-ekintzen-eta-nazioarteko-esparruen-matrizea) |
+| **JASAN IE4** | Ekonomia zirkularreko produktu eta zerbitzu arduratsuak Jasangarritasun Planean jasota. | [2. Atala](#2-ekonomia-zirkularraren-zikloa-orbisen-ie4) |
+| **JASAN IE4** | Ekipo informatikoen osagai desberdinen kutsadura-aztarna eta berrerabilera azalduta. | [3. Atala](#3-ekipamendu-informatikoen-kutsadura-aztarna-eta-berrerabilera-ie4) |
+
+</details>
+
 <div align="center">
 
 # 🌍 ORBIS – Jasangarritasun Plana
@@ -155,15 +169,4 @@ flowchart LR
 
 ---
 
-<details>
-<summary><strong>📋 Ebaluazio-Irizpideekiko Korrespondentzia (Klik egin ikusteko)</strong></summary>
-<br>
 
-| Irizpidea | Betetako Eskakizuna | Dokumentuko Atala |
-| :--- | :--- | :--- |
-| **JASAN IE1** | ESG hiru alderdiak (Ingurumena, Gizartea, Gobernantza) identifikatuta eta aplikatuta. | [1. Atala](#1-esg-zutabeak-eta-nazioarteko-esparruak-ie1) |
-| **JASAN IE1** | Nazioarteko esparruekin (2030 Agenda / GIH eta Europako Itun Berdea) erlazionatuta. | [1. Atala (Matrizea)](#-esg-ekintzen-eta-nazioarteko-esparruen-matrizea) |
-| **JASAN IE4** | Ekonomia zirkularreko produktu eta zerbitzu arduratsuak Jasangarritasun Planean jasota. | [2. Atala](#2-ekonomia-zirkularraren-zikloa-orbisen-ie4) |
-| **JASAN IE4** | Ekipo informatikoen osagai desberdinen kutsadura-aztarna eta berrerabilera azalduta. | [3. Atala](#3-ekipamendu-informatikoen-kutsadura-aztarna-eta-berrerabilera-ie4) |
-
-</details>
