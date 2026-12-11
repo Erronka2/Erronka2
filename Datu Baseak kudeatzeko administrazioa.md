@@ -44,7 +44,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![v_sailen_laburpena kontsulta](./img/DBKS1.png)
 
-**Oinarrizko informazioaren ikuspegia**
+*Oinarrizko informazioaren ikuspegia*
 
 **v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzi dugu oinarrizko informazioa soilik erakusteko.
 
@@ -87,7 +87,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![DESCRIBE langileak_historikoa egiaztapena](./img/DBKS9.png)
 
-### Biltegiratutako prozeduren zerrenda 
+*Biltegiratutako prozeduren zerrenda*
 
 Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**, **sp_langilea_ezabatu**, **sp_langilea_irakurri**, **sp_langilea_sortu**) eta haien sortze/aldatze datuak ageri dira.
 
