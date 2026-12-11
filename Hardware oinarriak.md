@@ -8,6 +8,12 @@ title: "Hardware oinarriak"
 * [Muntaia fisikoa](#muntaia-fisikoa-arduino-mega-protoboard-a-eta-sentsoreak)
 * [Sentsoreen irakurketak](#sentsoreen-irakurketak-arduino-ideko-serial-monitor-ean-9600-baud)
 * [Kodea](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
+* [Diskoak eta LVM bolumenak prestatzea](#1-diskoak-eta-lvm-bolumenak-prestatzea)
+* [RAID 5 sortzea, muntatzea eta iraunkortasuna](#2-raid-5-sortzea-muntatzea-eta-iraunkortasuna)
+* [Akats-simulazioa eta RAID 5-aren berreskurapena](#3-akats-simulazioa-eta-raid-5-aren-berreskurapena)
+* [NAS direktorioa eta Samba (smbd) zerbitzua](#4-nas-direktorioa-eta-samba-smbd-zerbitzua)
+* [Segurtasun-kopiak Borg Backup eta Cron bidez](#5-segurtasun-kopiak-borg-backup-eta-cron-bidez)
+* [GLPI Agent instalatzea eta inbentarioa bidaltzea](#6-glpi-agent-instalatzea-eta-inbentarioa-bidaltzea)
 
 ### Muntaia fisikoa
 
@@ -127,4 +133,12 @@ Azkenik, biltegiko kopiak zerrendatu ditugu **borg list** komandoarekin eta */tm
 
 ![HW28](./img/HW28.png)
 ![HW29](./img/HW29.png)
+
+---
+
+## 6. GLPI Agent instalatzea eta inbentarioa bidaltzea
+
+Hemen `glpi-agent` (`v1.21`) instalatu dugu `glpi-agent-$VER-linux-installer.pl` scriptaren bidez `http://192.168.10.123:8081` zerbitzarira lotuta, zerbitzua aktibatu dugu eta berehala inbentarioa exekutatzeko (`--runnow`) eskatu dugu[cite: 39].
+
+![HW30](./img/HW30.png)
 
