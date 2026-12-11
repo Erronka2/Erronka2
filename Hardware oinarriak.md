@@ -2,8 +2,9 @@
 layout: page
 title: "Hardware oinarriak"
 ---
+## HARDWARE OINARRIAK
 
-## Aurkibidea
+### AURKIBIDEA
 
 ### Arduinoa
 * [Muntaia fisikoa](#muntaia-fisikoa-arduino-mega-protoboard-a-eta-sentsoreak)
