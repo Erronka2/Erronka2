@@ -122,7 +122,7 @@ Ondoren, `sudo nmap -sV -O 192.168.56.20 192.168.56.30` exekutatu dugu bi makine
 
 * **Metasploitable 2 (`192.168.56.20`):** 23 portu irekita aurkitu ditugu, besteak beste `vsftpd 2.3.4` (21), `OpenSSH 4.7p1` (22), `Telnet` (23), `Apache httpd 2.2.8` (80), `Samba 3.X` (139/445), `Metasploitable root shell` (1524), `MySQL 5.0.51a` (3306) eta `VNC` (5900).
 
-![10. captura - Metasploitable 2 zerbitzu eta bertsioak](./img/HACKING2-10.jpg)
+![10. captura - Metasploitable 2 zerbitzu eta bertsioak](./img/HACKING2-10.png)
 
 * **Windows 7 (`192.168.56.30`):** `Microsoft IIS httpd 7.5` (80), `msrpc` (135 eta 49152-49157), `netbios-ssn` (139) eta `microsoft-ds` (445) irekita agertzen dira.
 
@@ -136,11 +136,11 @@ Informazioa bildu ondoren, `nmap -sV --script vuln 192.168.56.20 192.168.56.30` 
 
 * **Metasploitable 2 (`192.168.56.20`) ahultasunen emaitza:**
 
-![12. captura - Metasploitable 2 ahultasunen analisia](./img/HACKING2-12.jpg)
+![12. captura - Metasploitable 2 ahultasunen analisia](./img/HACKING2-12.png)
 
 * **Windows 7 (`192.168.56.30`) ahultasunen emaitza:**
 
-![13. captura - Windows 7 ahultasunen analisia](./img/HACKING2-13.jpg)
+![13. captura - Windows 7 ahultasunen analisia](./img/HACKING2-13.png)
 
 #### Detektatutako ahultasunen sailkapena (Larritasunaren arabera)
 
