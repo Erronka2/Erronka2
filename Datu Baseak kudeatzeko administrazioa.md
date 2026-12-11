@@ -2,40 +2,35 @@
 layout: page
 title: "Datu Baseak kudeatzeko administrazioa"
 ---
-## Aurkibidea
 
-* **Egitura, ikuspegiak eta errutinak**
-  * [Sailen laburpena](#sailen-laburpena)
-  * [Rolen esleipenaren egiaztapena](#Rolen-esleipenaren-egiaztapena )
-  * [Langile guztien zerrenda](#langile-guztien-zerrenda)
-  * [Auditoretza taularen kontsulta](#Auditoretza-taularen-kontsulta)
-* **Auditoretza eta trigger-ak**
-  * [Taularen trigger-en kontsulta](#taularen-trigger-en-kontsulta)
-  * [Aldaketen historikoaren kontsulta](#aldaketen-historikoaren-kontsulta-1-12-erregistroak)
-* **Rolak, baimenak eta saio-probak**
-  * [Rolen eta baimenen kudeaketa](#rolen-eta-baimenen-kudeaketa-talde_administratzaileak)
-  * [Erabiltzaileen rolen esleipena](#erabiltzaileen-rolen-esleipena-mysqlroles_mapping)
-  * [*talde_finantzak* rolaren baimenak](#talde_finantzak-rolaren-baimenak-show-grants)
-  * [*talde_oinarrizkoa* rolaren baimenak eta esleipena](#talde_oinarrizkoa-rolaren-baimenak-eta-esleipena)
-  * [*talde_oinarrizkoa* rol aktiboarekin egindako sarbide-froga](#talde_oinarrizkoa-rol-aktiboarekin-egindako-sarbide-froga)
-  * [*finantzak* saioaren ikuspegi eta prozedura froga](#finantzak-saioaren-ikuspegi-eta-prozedura-froga)
-  * [*Test4* erregistro berrien egiaztapena](#test4-erregistro-berrien-egiaztapena-select--from-langileak)
-  * [*finantzak* saioaren froga: *sp_langilea_eguneratu* eta *sp_langilea_ezabatu* (*ERROR 1370*)](#finantzak-saioaren-froga-sp_langilea_eguneratu-eta-sp_langilea_ezabatu-error-1370)
-  * [*marketing@localhost* (*talde_oinarrizkoa*) saioaren froga eta **SHOW TABLES**](#marketinglocalhost-talde_oinarrizkoa-saioaren-froga-eta-show-tables)
-  * [*biltegia@localhost* (*talde_oinarrizkoa*) saioaren froga (*ERROR 1142* eta *ERROR 1370*)](#biltegialocalhost-talde_oinarrizkoa-saioaren-froga-error-1142-eta-error-1370)
-  * [*biltegia@localhost* (*talde_oinarrizkoa*) saioa: **SHOW TABLES** eta **v_langileak_oinarrizkoa**](#biltegialocalhost-talde_oinarrizkoa-saioa-show-tables-eta-v_langileak_oinarrizkoa)
-  * [*finantzak@localhost* (*talde_finantzak*) saioa: *fn_urteko_soldata* eta *fn_soldata_kategoria*](#finantzaklocalhost-talde_finantzak-saioa-fn_urteko_soldata-eta-fn_soldata_kategoria)
-  * [*informatika@localhost* (*talde_administratzaileak*) saioa: **SHOW TABLES** eta **SELECT * FROM langileak**](#informatikalocalhost-talde_administratzaileak-saioa-show-tables-eta-select--from-langileak)
-  * [*marketing@localhost* (*talde_oinarrizkoa*) saioa: **SELECT USER(), CURRENT_ROLE();**](#marketinglocalhost-talde_oinarrizkoa-saioa-select-user-current_role)
-* **Sarea, suebakia eta urruneko sarbidea**
-  * [Sarearen eta suebakiaren egiaztapena](#sarearen-eta-suebakiaren-egiaztapena-userver24)
-  * [Zerbitzariaren hasierako sare-konfigurazioa](#zerbitzariaren-hasierako-sare-konfigurazioa-19216810123)
-  * [Urruneko konexio-froga (*192.168.10.124*) eta rolaren egiaztapena](#urruneko-konexio-froga-19216810124-eta-rolaren-egiaztapena)
-  * [Urruneko sarbidearen segurtasun-probak](#urruneko-sarbidearen-segurtasun-probak-error-1142-eta-error-1045)
-  * [Aldaketaren osteko egiaztapena zerbitzarian](#aldaketaren-osteko-egiaztapena-zerbitzarian-bind-address--0000)
-* **Arduino eta MongoDB (*arduino_db*)**
-  * [*arduino_db.lecturas* bildumaren egiaztapena](#arduino_dblecturas-bildumaren-egiaztapena-countdocuments-eta-aggregate)
-  * [*arduino_a_mongodb.py* script-aren exekuzioa eta sentsoreen biltegiratzea](#arduino_a_mongodbpy-script-aren-exekuzioa-eta-sentsoreen-biltegiratzea)
+## AURKIBIDEA
+
+### Datu-basea eta baimenak
+1. [Sailen laburpena](#sailen-laburpena)
+2. [Rolen esleipenaren egiaztapena](#rolen-esleipenaren-egiaztapena)
+3. [Langile guztien zerrenda](#langile-guztien-zerrenda)
+4. [Langileak historikoa](#langileak-historikoa)
+5. [Auditoretza-taularen egitura](#auditoretza-taularen-egitura)
+6. [Taularen trigger-en kontsulta](#taularen-trigger-en-kontsulta)
+7. [Erabiltzaileen baimenen egiaztapena](#erabiltzaileen-baimenen-egiaztapena)
+8. [talde_oinarrizkoa sarbide-froga](#talde_oinarrizkoa-sarbide-froga)
+9. [MariaDB zerbitzua berrabiaraztea eta egoera egiaztatzea](#mariadb-zerbitzua-berrabiaraztea-eta-egoera-egiaztatzea)
+10. ['urrunekoa'@'192.168.10.124' urruneko erabiltzailearen baimenak eta rola](#urrunekoa19216810124-urruneko-erabiltzailearen-baimenak-eta-rola)
+11. [bind-address = 0.0.0.0 ezarri aurreko konexio-errorea](#bind-address--0000-ezarri-aurreko-konexio-errorea)
+12. [Datu-baseko errutinak](#datu-baseko-errutinak)
+13. [Eguneratuak](#eguneratuak)
+14. [informatika@localhost (talde_administratzaileak) saioaren sarbide eta prozedura-froga](#informatikalocalhost-talde_administratzaileak-saioaren-sarbide-eta-prozedura-froga)
+15. [Test4 erregistro berrien egiaztapena](#test4-erregistro-berrien-egiaztapena)
+16. [finantzak saioaren froga](#finantzak-saioaren-froga)
+17. [marketing erabiltzailearen froga](#marketing-erabiltzailearen-froga)
+18. [langileak_historikoa auditoretza-taularen trazabilitatea (9 eta 10 IDak)](#langileak_historikoa-auditoretza-taularen-trazabilitatea-9-eta-10-idak)
+19. [CALL sp_langilea_ezabatu exekuzioa](#call-sp_langilea_ezabatu-exekuzioa)
+20. [finantzak@localhost (talde_finantzak) saioa](#finantzaklocalhost-talde_finantzak-saioa)
+21. [langileak taulako AFTER trigger-en egiaztapena](#langileak-taulako-after-trigger-en-egiaztapena)
+
+### Arduino
+22. [arduino_db.lecturas bildumaren egiaztapena](#arduino_dblecturas-bildumaren-egiaztapena)
+23. [mongosh konexioa](#mongosh-konexioa)
 
 
 ### Sailen laburpena
@@ -69,7 +64,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![sp_langilea_irakurri exekuzioa](./img/DBKS6.png)
 
-### Auditoretza-taularen kontsulta 
+### Langileak historikoa 
 
 **langileak_historikoa** auditoretza-taulari **SELECT***kontsulta egin diogu, egindako **INSERT**, **UPDATE** eta **DELETE** eragiketak, erabiltzaileak eta data zein orduak ikusteko.
 
@@ -111,222 +106,197 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![SHOW GRANTS baimenen egiaztapena](./img/DBKS14.png)
 
-### Aldaketen historikoaren kontsulta (1–12 erregistroak)
-
-**langileak_historikoa** taularen kontsulta ageri da (1etik 12rako erregistroak), **langileak** taulan izandako aldaketen historikoa erakutsiz.
-
-![langileak_historikoa 1-12 erregistroak](./img/DBKS15.png)
-
-### Erabiltzaileen rolen esleipena (`mysql.roles_mapping`)
+*Erabiltzaileen rolen esleipena*
 
 **mysql.roles_mapping** taularen kontsulta, erabiltzaile bakoitzari (**biltegia**, **finantzak**, **informatika**, **marketing**, **root**) zein rol esleitu zaion erakusteko.
 
 ![mysql.roles_mapping rol esleipenak](./img/DBKS16.png)
 
-### `talde_finantzak` rolaren baimenak (`SHOW GRANTS`)
+*talde_finantzak rolaren baimenak*
 
-**talde_finantzak** rolaren baimenak (**SHOW GRANTS**) ageri dira: hiru ikuspegietan **SELECT** eta **sp_langilea_irakurri** / **sp_langilea_eguneratu** prozeduretan **EXECUTE**.
+**talde_finantzak** rolaren baimenak ezarri ditugu. 
 
 ![talde_finantzak rolaren baimenak](./img/DBKS17.png)
 
-### `talde_oinarrizkoa` rolaren baimenak eta esleipena
-
-**talde_oinarrizkoa** rolaren baimenak (**SELECT** **v_langileak_oinarrizkoa** ikuspegian) eta **'marketing'@'localhost'** erabiltzaileari nola esleitu zaion ikusten da.
+*talde_oinarrizkoa rolaren baimenak*
 
 ![talde_oinarrizkoa rolaren baimenak eta esleipena](./img/DBKS18.png)
 
-### `talde_oinarrizkoa` rol aktiboarekin egindako sarbide-froga
+### talde_oinarrizkoa sarbide-froga
 
-**talde_oinarrizkoa** rol aktiboarekin egindako froga: **SHOW TABLES** komandoak **v_langileak_oinarrizkoa** soilik erakusten du, eta **SELECT * FROM langileak** kontsultak baimen-errorea (**error 1142**) ematen du.
+**talde_oinarrizkoa** rol-arekin egindako froga.
 
 ![talde_oinarrizkoa rolaren sarbide-froga](./img/DBKS19.png)
 
-### `finantzak` saioaren ikuspegi eta prozedura froga
+*finantzak saioaren froga*
 
-**finantzak** saioan **v_langileak_osoa** ikuspegia kontsultatzeko eta **CALL sp_langilea_irakurri(NULL);** prozedura exekutatzeko froga ageri da.
+**finantzak** saioan **v_langileak_osoa** ikuspegia kontsultatzeko eta **CALL sp_langilea_irakurri(NULL);** prozedura exekutatzeko froga egin dugu.
 
 ![finantzak saioaren froga](./img/DBKS20.png)
 
-### Zerbitzariaren hasierako sare-konfigurazioa (`192.168.10.123`)
-
-Zerbitzariaren IPa (*192.168.10.123*) eta hasierako sarea/konfigurazioa ikusten dira: **50-server.cnf** fitxategian **bind-address = 127.0.0.1** dago eta **3306** ataka *127.0.0.1* helbidean bakarrik dago entzuten.
-
-![Zerbitzariaren hasierako sare-konfigurazioa](./img/DBKS21.png)
-
 ### MariaDB zerbitzua berrabiaraztea eta egoera egiaztatzea
 
-**sudo systemctl restart mariadb** eta **sudo systemctl status mariadb** komandoen bidez MariaDB zerbitzua berrabiarazi eta aktibo (**active (running)**) dagoela egiaztatzen da.
+**sudo systemctl restart mariadb** eta **sudo systemctl status mariadb** komandoen bidez MariaDB zerbitzua berrabiarazi dugu eta aktibo (**active (running)**) dagoela egiaztatzen da.
 
 ![MariaDB zerbitzuaren egoera egiaztatzea](./img/DBKS22.png)
 
-### `'urrunekoa'@'192.168.10.124'` urruneko erabiltzailearen baimenak eta rola
+### 'urrunekoa'@'192.168.10.124' urruneko erabiltzailearen baimenak eta rola
 
 **'urrunekoa'@'192.168.10.124'** urruneko erabiltzailearen baimenak ageri dira, **talde_oinarrizkoa** rolarekin lotuta.
 
 ![urrunekoa erabiltzailearen baimenak eta rola](./img/DBKS23.png)
 
-### Urruneko konexio-froga (`192.168.10.124`) eta rolaren egiaztapena
+*Urruneko konexio-froga (192.168.10.124) eta rolaren egiaztapena*
 
-*192.168.10.124* urruneko ekipoko konexio-froga: **SELECT USER(), CURRENT_ROLE()** bidez **urrunekoa@192.168.10.124** eta **talde_oinarrizkoa** egiaztatzen dira, eta **v_langileak_oinarrizkoa** ikuspegia kontsultatzen da.
+*192.168.10.124* urruneko ekipoko konexio-froga egin dugu.
 
 ![192.168.10.124 urruneko konexio-froga](./img/DBKS24.png)
 
-### Urruneko sarbidearen segurtasun-probak (`ERROR 1142` eta `ERROR 1045`)
+*Urruneko sarbidearen segurtasun-probak*
 
-Urruneko sarbidearen segurtasun-probak: **urrunekoa** erabiltzaileari **langileak** taula ukatuta (**ERROR 1142**), eta **marketing** erabiltzailearekin urrunetik konektatzean sarbidea ukatuta (**ERROR 1045**).
+Ondoren, urruneko sarbidearen segurtasun-probak egin ditugu.
 
 ![Urruneko sarbidearen segurtasun-probak](./img/DBKS25.png)
 
-### `bind-address = 0.0.0.0` ezarri aurreko konexio-errorea (`ERROR 2002`)
+### bind-address = 0.0.0.0 ezarri aurreko konexio-errorea 
 
 **bind-address = 0.0.0.0** ezarri aurretik urruneko makinatxotik (*192.168.10.124*) *192.168.10.123* zerbitzarira konektatzean sortutako **ERROR 2002** konexio-errorea ageri da.
 
 ![ERROR 2002 konexio-errorea bind-address 0.0.0.0 ezarri aurretik](./img/DBKS26.png)
 
-### Aldaketaren osteko egiaztapena zerbitzarian (`bind-address = 0.0.0.0`)
+*Aldaketaren osteko egiaztapena zerbitzarian*
 
 Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita dago, **3306** ataka **0.0.0.0:3306** helbidean entzuten ari da eta **ufw status** egoera **inactive** da.
 
 ![Aldaketaren osteko sare eta UFW egiaztapena](./img/DBKS27.png)
 
-### Datu-baseko errutinak (`information_schema.routines`)
+### Datu-baseko errutinak 
 
-**information_schema.routines** kontsultak **orbis_db** datu-baseko 3 funtzioak (**fn_sailaren_langile_kopurua**, **fn_soldata_kategoria**, **fn_urteko_soldata**) eta 4 prozedurak zerrendatzen ditu.
+**information_schema.routines** kontsultak **orbis_db** datu-baseko 3 funtzioak (**fn_sailaren_langile_kopurua**, **fn_soldata_kategoria**, **fn_urteko_soldata**) eta 4 prozedurak zerrendatu ditugu.
 
 ![orbis_db datu-baseko funtzio eta prozeduren zerrenda](./img/DBKS28.png)
 
-### Ikuspegien definizioak eta `DEFINER` (`information_schema.views`)
-**information_schema.views** kontsultak (*\G* formatuan) hiru ikuspegien (**v_sailen_laburpena**, **v_langileak_oinarrizkoa**, **v_langileak_osoa**) SQL definizio osoa eta **DEFINER** (**root@localhost**) erakusten ditu.
+### Eguneratuak
 
-![information_schema.views ikuspegien definizioak](./img/DBKS29.png)
-
-### `talde_finantzak` eta `talde_oinarrizkoa` rolen baimen eguneratuak
-
-**talde_finantzak** eta **talde_oinarrizkoa** rolen baimen eguneratuak ikusten dira, sortutako funtzioen **EXECUTE** baimenak barne.
+**talde_finantzak** eta **talde_oinarrizkoa** rolen baimen eguneraketak egin ditugu, sortutako funtzioen **EXECUTE** baimenak barne.
 
 ![talde_finantzak eta talde_oinarrizkoa rolen baimen eguneratuak](./img/DBKS30.png)
 
-### `informatika@localhost` (`talde_administratzaileak`) saioaren sarbide- eta prozedura-froga
+### informatika@localhost (talde_administratzaileak) saioaren sarbide eta prozedura-froga
 
 **informatika@localhost** (*talde_administratzaileak*) saioan **CREATE DATABASE proba_db** ukatzen da (**ERROR 1044**, baimenak **orbis_db**-ra mugatuta baitaude), eta **CALL sp_langilea_sortu(...)** prozedura exekutatzen da.
 
 ![informatika saioaren froga eta sp_langilea_sortu exekuzioa](./img/DBKS31.png)
 
-### `Test4` erregistro berrien egiaztapena (`SELECT * FROM langileak`)
+### Test4 erregistro berrien egiaztapena 
 
-**SELECT * FROM langileak** kontsulta, **sp_langilea_sortu** bidez txertatutako *Test4* erregistro berriak (**9** eta **10** IDak) taulan daudela egiaztatzeko.
+**SELECT * FROM langileak** kontsulta, **sp_langilea_sortu** bidez txertatutako *Test4* erregistro berriak taulan daudela egiaztatu dugu.
 
 ![SELECT * FROM langileak Test4 erregistro berrien egiaztapena](./img/DBKS32.png)
 
-### `finantzak@localhost` (`talde_finantzak`) saioaren froga `v_langileak_osoa` ikuspegian
+### finantzak saioaren froga
 
-**finantzak@localhost** (*talde_finantzak*) erabiltzailearekin konektatu eta **v_langileak_osoa** ikuspegia (soldatak barne) kontsultatzeko froga ageri da.
-
-![finantzak saioa eta v_langileak_osoa ikuspegiaren kontsulta](./img/DBKS33.png)
-
-### `finantzak` saioaren froga: `v_sailen_laburpena`, `ERROR 1142` eta funtzioak
-
-**finantzak** erabiltzailearen bidez **v_sailen_laburpena** kontsultatzen da, **langileak** taula zuzenean irakurtzea ukatzen da (**ERROR 1142**), eta **fn_urteko_soldata**, **fn_soldata_kategoria** (**Baxua**, **Ertaina**, **Altua**) eta **fn_sailaren_langile_kopurua** funtzioak probatzen dira.
+**finantzak** erabiltzailearen bidez **v_sailen_laburpena** kontsultatzen da, **langileak** taula zuzenean irakurtzea ukatzen da (**ERROR 1142**), eta **fn_urteko_soldata**, **fn_soldata_kategoria** (**Baxua**, **Ertaina**, **Altua**) eta **fn_sailaren_langile_kopurua** funtzioak probatu ditugu.
 
 ![finantzak saioaren froga ikuspegi, baimen ukapen eta funtzioekin](./img/DBKS34.png)
 
-### `finantzak` saioaren froga: `sp_langilea_eguneratu` eta `sp_langilea_ezabatu` (`ERROR 1370`)
+*finantzak saioaren froga*
 
 **finantzak** erabiltzaileak **sp_langilea_eguneratu** exekutatu dezakeela (*Query OK*) eta **sp_langilea_ezabatu(999)** exekutatzean baimen-errorea (**ERROR 1370**) ematen diola ageri da.
 
 ![finantzak saioaren prozedura froga eta ERROR 1370](./img/DBKS35.png)
 
-### `marketing@localhost` (`talde_oinarrizkoa`) saioaren froga eta `SHOW TABLES`
+*marketing@localhost (talde_oinarrizkoa) saioaren froga*
 
 **marketing@localhost** (*talde_oinarrizkoa*) erabiltzailearekin saioa hasi eta **SHOW TABLES** exekutatzen da; **v_langileak_oinarrizkoa** ikuspegia bakarrik agertzen da.
 
 ![marketing saioa eta SHOW TABLES emaitza](./img/DBKS36.png)
 
-### `marketing` erabiltzailearen baimenen eta mugen froga (`ERROR 1142` eta `ERROR 1370`)
+### marketing erabiltzailearen froga 
 
 **marketing** erabiltzailearen baimenen eta mugen froga: **v_langileak_oinarrizkoa** eta **fn_sailaren_langile_kopurua(1)** onartzen ditu, baina **langileak** eta **v_langileak_osoa** (**ERROR 1142**) zein **fn_urteko_soldata(1)** (**ERROR 1370**) blokeatuta ditu.
 
 ![marketing erabiltzailearen baimen eta muga froga](./img/DBKS37.png)
 
-### `biltegia@localhost` (`talde_oinarrizkoa`) saioaren froga (`ERROR 1142` eta `ERROR 1370`)
+*biltegia@localhost (talde_oinarrizkoa) saioaren froga*
 
 **biltegia@localhost** (*talde_oinarrizkoa*) erabiltzailearekin egindako froga: **langileak** eta **v_langileak_osoa** taula/ikuspegietan **ERROR 1142** eta **sp_langilea_ezabatu(999)** prozeduran **ERROR 1370** lortzen ditu.
 
 ![biltegia erabiltzailearen baimen eta muga froga](./img/DBKS38.jpg)
 
-### `informatika@localhost` saioaren froga: `sp_langilea_ezabatu(10)` eta ezabaketaren egiaztapena
+*informatika@localhost saioaren froga*
 
 **informatika@localhost** (*talde_administratzaileak*) erabiltzaileak **CALL sp_langilea_ezabatu(10); exekutatzen du eta **SELECT * FROM langileak** bidez **10** IDa ezabatu dela egiaztatzen da.
 
 ![sp_langilea_ezabatu 10 exekuzioa eta langileak taularen egiaztapena](./img/DBKS39.png)
 
-### `langileak_historikoa` auditoretza-taularen trazabilitatea (`9` eta `10` IDak)
+### langileak_historikoa auditoretza-taularen trazabilitatea (9 eta 10 IDak)
 
 **langileak_historikoa** auditoretza-taulan **langile_id IN (9,10)** (*Test4*) erregistroen trazabilitatea ikusten da: zein erabiltzailek egin duen **INSERT**, **UPDATE** edo **DELETE** bakoitza eta zein ordutan.
 
 ![langileak_historikoa auditoretza-taularen trazabilitatea](./img/DBKS40.png)
 
-### `biltegia@localhost` (`talde_oinarrizkoa`) saioa: `SHOW TABLES` eta `v_langileak_oinarrizkoa`
+*biltegia@localhost (talde_oinarrizkoa) saioa*
 
 **biltegia@localhost** (*talde_oinarrizkoa* rolarekin) erabiltzailearekin saioa hasi eta baimenak egiaztatu ditugu: **SHOW TABLES** bidez **v_langileak_oinarrizkoa** ikuspegia soilik ikusten duela egiaztatu dugu, eta ikuspegi hori kontsultatuta (**SELECT * FROM v_langileak_oinarrizkoa**) oinarrizko langileen zerrenda lortu dugu.
 
 ![biltegia saioa SHOW TABLES eta v_langileak_oinarrizkoa kontsulta](./img/DBKS41.png)
 
-### `CALL sp_langilea_ezabatu(5)` exekuzioa eta `langileak_historikoa` auditoretza
+### CALL sp_langilea_ezabatu exekuzioa
 
 **CALL sp_langilea_ezabatu(5);** prozedura exekutatu dugu eta ondoren **langileak_historikoa** auditoretza-taula kontsultatu dugu, erregistro horren **INSERT**, **UPDATE** eta **DELETE** mugimenduak erregistratuta daudela egiaztatzeko.
 
 ![CALL sp_langilea_ezabatu 5 eta langileak_historikoa auditoretza-taularen egiaztapena](./img/DBKS42.png)
 
-### `finantzak@localhost` (`talde_finantzak`) saioa: `fn_urteko_soldata` eta `fn_soldata_kategoria`
+### finantzak@localhost (talde_finantzak) saioa
 
 **finantzak@localhost** (*talde_finantzak* rolarekin) erabiltzailearekin konektatu eta **fn_urteko_soldata(1)** (*28800.00*) eta **fn_soldata_kategoria(2400.00)** (**Ertaina**) funtzioak exekutatu ditugu, baimenak eta kalkuluak ondo dabiltzala egiaztatzeko.
 
 ![finantzak saioa fn_urteko_soldata eta fn_soldata_kategoria funtzioen egiaztapena](./img/DBKS43.png)
 
-### `informatika@localhost` (`talde_administratzaileak`) saioa: `SHOW TABLES` eta `SELECT * FROM langileak`
+*informatika@localhost (talde_administratzaileak) saioa*
 
 **informatika@localhost** (*talde_administratzaileak* rolarekin) erabiltzailearekin saioa hasi, **SHOW TABLES** bidez datu-baseko objektu guztiak ikusten dituela egiaztatu eta **SELECT * FROM langileak** kontsultatu dugu.
 
 ![informatika saioa SHOW TABLES eta SELECT FROM langileak](./img/DBKS44.png)
 
-### `marketing@localhost` (`talde_oinarrizkoa`) saioa: `SELECT USER(), CURRENT_ROLE();`
+*marketing@localhost (talde_oinarrizkoa) saioa*
 
 **marketing@localhost** (*talde_oinarrizkoa* rolarekin) erabiltzailearekin konektatu eta **SELECT USER(), CURRENT_ROLE();** exekutatu dugu, erabiltzailea eta esleitutako rola ondo aktibatuta daudela egiaztatzeko.
 
 ![marketing saioa SELECT USER eta CURRENT_ROLE egiaztapena](./img/DBKS45.png)
 
-### `langileak` taulako `AFTER` trigger-en egiaztapena (`information_schema.triggers`)
+### langileak taulako AFTER trigger-en egiaztapena 
 
 **information_schema.triggers** kontsultatu dugu **orbis_db** eskeman, **langileak** taulan sortutako hiru **AFTER** trigger-ak (**tr_langileak_insert**, **tr_langileak_update** eta **tr_langileak_delete**) aktibo eta ondo definituta daudela egiaztatzeko.
 
 ![langileak taulako AFTER trigger-en egiaztapena information_schema.triggers bidez](./img/DBKS46.png)
 
-### `arduino_db.lecturas` bildumaren egiaztapena (`countDocuments` eta `aggregate`)
+### arduino_db.lecturas bildumaren egiaztapena 
 **mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
 
 ![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
 
-### Serie-irakurketa zuzena Python (`pyserial`) bidez Windows kontsolatik (`COM3`)
+*Serie-irakurketa zuzena*
 
 Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez Arduinoaren serie-irteera zuzenean irakurtzeko egindako proba ageri da.
 
 ![Python pyserial bidez COM3 atakatik serie-irteera irakurtzeko proba](./img/AD4.png)
 
-### `arduino_a_mongodb.py` script-aren exekuzioa eta sentsoreen biltegiratzea
+*Script-aren exekuzioa eta sentsoreen biltegiratzea*
 
 **arduino_a_mongodb.py** script-aren exekuzioa ikusten da: sentsoreen balioak (**agua**, **movimiento**, **sonido**) irakurri eta MongoDBn gordetzen ditu (**Guardando datos...**), **Listo** eta **Sin agua**  mezuak baztertuz.
 
 ![arduino_a_mongodb.py script-aren exekuzioa eta MongoDBn gordetzea](./img/AD5.png)
 
-### `mongosh` konexioa (`arduino_db`) eta dokumentu-kopuruaren egiaztapena
+### mongosh konexioa
 
 **mongosh** bezeroaren bidez **arduino** erabiltzailearekin (**--authenticationDatabase arduino_db**, *127.0.0.1:27017*) **arduino_db** datu-basera konektatzeko eta dokumentu-kopurua egiaztatzeko terminal-saioa ageri da.
 
 
 ![mongosh bidez countDocuments eta aggregate kontsulten egiaztapena](./img/AD6.png)
 
-### Azken `10` dokumentuen egiaztapena (`db.lecturas.find().sort({ fecha: -1 }).limit(10)`)
+*Azken 10 dokumentuen egiaztapena*
 
 **db.lecturas.find().sort({ fecha: -1 }).limit(10)** kontsultarekin bildumako azken dokumentuak (**fecha** **ISODate** formatuan, **sensor**, **valor**, **texto**) ondo gorde direla egiaztatu dugu.
 
