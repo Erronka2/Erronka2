@@ -6,13 +6,13 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 * **Egitura, ikuspegiak eta errutinak**
   * [Sailen laburpena](#sailen-laburpena)
-  * [Rolen eta baimenen egiaztapena](#Rolen-eta-baimenen-egiaztapena )
+  * [Rolen esleipenaren egiaztaketa](#Rolen-esleipenaren-egiaztaketa )
   * [Langile guztien zerrenda](#langile-guztien-zerrenda)
-  * [Biltegiratutako prozeduren zerrenda](#biltegiratutako-prozeduren-zerrenda)
+  * [Auditoretza taularen kontsulta](#Auditoretza-taularen-kontsulta)
   * [Datu-baseko errutinak](#datu-baseko-errutinak-information_schemaroutines)
 * **Auditoretza eta trigger-ak**
-  * [Auditoretza-taularen kontsulta](#auditoretza-taularen-kontsulta-langileak_historikoa)
-  * [Taularen trigger-en kontsulta](#taularen-trigger-en-kontsulta-information_schematriggers)
+  * [Auditoretza-taularen kontsulta](#auditoretza-taularen-kontsulta)
+  * [Taularen trigger-en kontsulta](#taularen-trigger-en-kontsulta)
   * [Aldaketen historikoaren kontsulta](#aldaketen-historikoaren-kontsulta-1-12-erregistroak)
 * **Rolak, baimenak eta saio-probak**
   * [Rolen eta baimenen kudeaketa](#rolen-eta-baimenen-kudeaketa-talde_administratzaileak)
@@ -46,6 +46,12 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![v_sailen_laburpena kontsulta](./img/DBKS1.png)
 
+**Oinarrizko informazioaren ikuspegia**
+
+**v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzi dugu oinarrizko informazioa soilik erakusteko.
+
+![v_langileak_oinarrizkoa kontsulta](./img/DBKS5.png)
+
 ### Rolen esleipenaren egiaztapena 
 
 **SHOW GRANTS** komandoaren bidez egiaztatu dugu **'finantzak'@'localhost'** erabiltzaileak **talde_finantzak** rola duela lehenetsita, eta **'biltegia'@'localhost'** erabiltzaileak, berriz, **talde_oinarrizkoa** rola.
@@ -58,13 +64,6 @@ title: "Datu Baseak kudeatzeko administrazioa"
 **talde_administratzaileak** rola sortu dugu eta **ALL PRIVILEGES** baimenak eman dizkiogu; gero, **'informatika'@'localhost'** erabiltzaileari esleitu eta lehenetsita (SET DEFAULT ROLE) jarri diogu.
 
 ![talde_administratzaileak rolaren konfigurazioa](./img/DBKS2.png)
-
-
-### Oinarrizko informazioaren ikuspegia
-
-**v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzi dugu oinarrizko informazioa soilik erakusteko.
-
-![v_langileak_oinarrizkoa kontsulta](./img/DBKS5.png)
 
 ### Langile guztien zerrenda 
 
@@ -96,13 +95,13 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![Biltegiratutako prozeduren zerrenda](./img/DBKS10.png)
 
-### Taularen trigger-en kontsulta (`information_schema.triggers`)
+### Taularen trigger-en kontsulta 
 
-**information_schema.triggers** kontsultak **langileak** taulari lotutako hiru **AFTER** trigger-ak (**tr_langileak_insert**, **tr_langileak_update**, **tr_langileak_delete**) erakusten ditu.
+**information_schema.triggers** kontsulta erabili dugu **langileak** taulari lotutako hiru **AFTER** trigger-ak (**tr_langileak_insert**, **tr_langileak_update**, **tr_langileak_delete**) erakusteko.
 
 ![langileak taularen AFTER trigger-ak](./img/DBKS11.png)
 
-### Auditoretza-taularen lehen 7 erregistroak (`langileak_historikoa`)
+### Auditoretza-taularen lehen 7 erregistroak 
 
 **langileak_historikoa** taularen lehen 7 erregistroak ageri dira, eragiketa mota (**INSERT**, **UPDATE**, **DELETE**), erabiltzailea (**root@localhost**, **finantzak@localhost**) eta orduarekin.
 
