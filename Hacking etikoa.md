@@ -4,8 +4,6 @@ title: "Hacking etikoa"
 ---
 # HACK: IE2 - Makina Zaurgarriaren Prestaketa eta Erasoa (Windows 7)
 
-Dokumentu honetan **HACK: IE2** praktikarako prestatu dugun makina zaurgarriaren konfigurazio guztia, sare-isolamendua, aktibatutako zerbitzuak, ahultasunak eta Kali Linuxetik egindako erasoa pausoz pauso azalduko ditugu.
-
 ---
 
 ## 1. Ingurunearen Laburpena eta Parametroak
