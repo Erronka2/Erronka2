@@ -58,11 +58,6 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![SHOW GRANTS egiaztapena](./img/DBKS3.png)
 
-### Sarearen eta suebakiaren egiaztapena
-
-Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/etc/mysql/mariadb.conf.d/` karpetan) eta **ufw** suebakiaren egoera egiaztatzeko terminal-komandoak ageri dira.
-
-![Sarearen eta suebakiaren egiaztapena](./img/DBKS4.png)
 
 ### Oinarrizko informazioaren ikuspegia (`v_langileak_oinarrizkoa`)
 
