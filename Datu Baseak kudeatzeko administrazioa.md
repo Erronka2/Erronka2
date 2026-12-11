@@ -3,6 +3,8 @@ layout: page
 title: "Datu Baseak kudeatzeko administrazioa"
 ---
 
+### DATU BASEAK KUDEATZEKO ADMINISTRAZIOA
+
 ## AURKIBIDEA
 
 ### Datu-basea eta baimenak
