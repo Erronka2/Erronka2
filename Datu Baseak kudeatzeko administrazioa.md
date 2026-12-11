@@ -6,7 +6,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 * **Egitura, ikuspegiak eta errutinak**
   * [Sailen laburpena](#sailen-laburpena)
-  * [Rolen esleipenaren egiaztaketa](#Rolen-esleipenaren-egiaztaketa )
+  * [Rolen esleipenaren egiaztapena](#Rolen-esleipenaren-egiaztapena )
   * [Langile guztien zerrenda](#langile-guztien-zerrenda)
   * [Auditoretza taularen kontsulta](#Auditoretza-taularen-kontsulta)
 * **Auditoretza eta trigger-ak**
