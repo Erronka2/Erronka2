@@ -34,7 +34,7 @@ Windows 7 barruan IP finkoa jarri diogu (`192.168.56.30`) eta **atebide lehenets
 
 ![2. captura - IP Konfigurazioa eta Ping Egiaztapena](./img/HACKING2-6.png)
 
-*(Oharra: Kali Linuxetik ping egitean Windows 7k erantzuteko, Windowsen Suebakia desaktibatu dugu).*
+*(Kali Linuxetik ping egitean Windows 7k erantzuteko, Windowsen Suebakia desaktibatu dugu).*
 
 ---
 
