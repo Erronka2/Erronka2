@@ -142,7 +142,7 @@ Azkenik, biltegiko kopiak zerrendatu ditugu **borg list** komandoarekin eta */tm
 
 ## 6. GLPI Agent instalatzea eta inbentarioa bidaltzea
 
-Hemen `glpi-agent` (`v1.21`) instalatu dugu `glpi-agent-$VER-linux-installer.pl` scriptaren bidez `http://192.168.10.123:8081` zerbitzarira lotuta, zerbitzua aktibatu dugu eta berehala inbentarioa exekutatzeko (`--runnow`) eskatu dugu[cite: 39].
+Hemen **glpi-agent** (v1.21) instalatu dugu *glpi-agent-$VER-linux-installer.pl* scriptaren bidez *http://192.168.10.123:8081* zerbitzarira lotuta, zerbitzua aktibatu dugu eta berehala inbentarioa exekutatzeko (*--runnow*) eskatu dugu.
 
 ![HW30](./img/HW30.png)
 
