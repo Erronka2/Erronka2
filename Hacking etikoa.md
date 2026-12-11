@@ -56,7 +56,7 @@ Sare eta Partekatze Zentroan fitxategiak eta inprimagailuak partekatzeko aukera 
 ### 5. urratsa: Portuen eta zerbitzuen eskaneoa (`nmap -sV`)
 Kali Linuxetik (`192.168.56.10`) `nmap -sV -p 80,445 --script smb-vuln-ms17-010 192.168.56.30` exekutatu dugu. Bi portuak (`80/tcp` eta `445/tcp`) irekita daudela eta `ms17-010` ahultasuna daukala ikusten da:
 
-![4. captura - Nmap Zerbitzuen Eskaneoa](./img/HACKING2-2_2.png)
+![4. captura - Nmap Zerbitzuen Eskaneoa](./img/HACKING2-2-2.png)
 
 ### 6. urratsa: MS17-010 ahultasunaren egiaztapen zehatza
 `nmap -p 445 --script smb-vuln-ms17-010 192.168.56.30` komandoarekin ahultasunaren xehetasunak atera ditugu: `CVE-2017-0143` eta arrisku-maila altua (`Risk factor: HIGH`):
