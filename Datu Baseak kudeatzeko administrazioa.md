@@ -5,8 +5,8 @@ title: "Datu Baseak kudeatzeko administrazioa"
 ## Aurkibidea
 
 * **Egitura, ikuspegiak eta errutinak**
-  * [.](#sailen-laburpena)
-  * [.](#Rolen-eta-baimenen-kudeaketa )
+  * [Sailen laburpena](#sailen-laburpena)
+  * [Rolen eta baimenen kudeaketa](#Rolen-eta-baimenen-kudeaketa )
   * [Langile guztien zerrenda](#langile-guztien-zerrenda-sp_langilea_irakurri)
   * [Biltegiratutako prozeduren zerrenda](#biltegiratutako-prozeduren-zerrenda-sp_langilea_)
   * [Datu-baseko errutinak](#datu-baseko-errutinak-information_schemaroutines)
