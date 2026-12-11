@@ -59,37 +59,37 @@ title: "Datu Baseak kudeatzeko administrazioa"
 ![SHOW GRANTS egiaztapena](./img/DBKS3.png)
 
 
-### Oinarrizko informazioaren ikuspegia (`v_langileak_oinarrizkoa`)
+### Oinarrizko informazioaren ikuspegia
 
-**v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzita dago oinarrizko informazioa soilik erakusteko.
+**v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzi dugu oinarrizko informazioa soilik erakusteko.
 
 ![v_langileak_oinarrizkoa kontsulta](./img/DBKS5.png)
 
-### Langile guztien zerrenda (`sp_langilea_irakurri`)
+### Langile guztien zerrenda 
 
-**CALL sp_langilea_irakurri(NULL);** prozedura biltegiratuaren exekuzioa ageri da, dauden langile guztien (1etik 5era) erregistroak zerrendatzeko.
+**CALL sp_langilea_irakurri(NULL);** prozedura biltegiratuaren exekuzioa ageri da, dauden langile guztien (1etik 5era) erregistroak zerrendatu ditugu.
 
 ![sp_langilea_irakurri exekuzioa](./img/DBKS6.png)
 
-### Auditoretza-taularen kontsulta (`langileak_historikoa`)
+### Auditoretza-taularen kontsulta 
 
 **langileak_historikoa** auditoretza-taulari **SELECT***kontsulta egin diogu, egindako **INSERT**, **UPDATE** eta **DELETE** eragiketak, erabiltzaileak eta data zein orduak ikusteko.
 
 ![langileak_historikoa auditoretza-kontsulta](./img/DBKS7.png)
 
-### Taulen eta ikuspegien zerrenda (`SHOW TABLES`)
+### Taulen eta ikuspegien zerrenda
 
-**SHOW TABLES;** komandoaren bidez **orbis_db** datu-baseko taulak (**langilea**, **langileak_historikoa**, **sailak**) eta ikuspegiak (**v_langileak_oinarrizkoa**, **v_langileak_osoa**, **v_sailen_laburpena**) ageri dira.
+**SHOW TABLES;** komandoaren bidez **orbis_db** datu-baseko taulak (**langilea**, **langileak_historikoa**, **sailak**) eta ikuspegiak (**v_langileak_oinarrizkoa**, **v_langileak_osoa**, **v_sailen_laburpena**) ikusteko erabili dugu komando hau.
 
 ![SHOW TABLES kontsulta](./img/DBKS8.png)
 
-### Auditoretza-taularen egitura (`DESCRIBE langileak_historikoa`)
+### Auditoretza-taularen egitura
 
-**DESCRIBE langileak_historikoa;** komandoak auditoretza-taularen zutabeak, motak, gakoak (**id** **AUTO_INCREMENT**) eta lehenetsitako balioak (**current_timestamp()**) erakusten ditu.
+**DESCRIBE langileak_historikoa;** komandoak auditoretza-taularen *zutabeak*, *motak*, *gakoak* (**id** **AUTO_INCREMENT**) eta lehenetsitako balioak (**current_timestamp()**) erakusten ditu.
 
 ![DESCRIBE langileak_historikoa egiaztapena](./img/DBKS9.png)
 
-### Biltegiratutako prozeduren zerrenda (`sp_langilea_`)
+### Biltegiratutako prozeduren zerrenda 
 
 Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**, **sp_langilea_ezabatu**, **sp_langilea_irakurri**, **sp_langilea_sortu**) eta haien sortze/aldatze datuak ageri dira.
 
