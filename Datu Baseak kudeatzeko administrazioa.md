@@ -75,7 +75,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![langileak_historikoa auditoretza-kontsulta](./img/DBKS7.png)
 
-### Taulen eta ikuspegien zerrenda
+*Taulen eta ikuspegien zerrenda*
 
 **SHOW TABLES;** komandoaren bidez **orbis_db** datu-baseko taulak (**langilea**, **langileak_historikoa**, **sailak**) eta ikuspegiak (**v_langileak_oinarrizkoa**, **v_langileak_osoa**, **v_sailen_laburpena**) ikusteko erabili dugu komando hau.
 
@@ -99,13 +99,13 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![langileak taularen AFTER trigger-ak](./img/DBKS11.png)
 
-### Auditoretza-taularen lehen 7 erregistroak 
+*Auditoretza-taularen lehen 7 erregistroak*
 
 **langileak_historikoa** taularen lehen 7 erregistroak ageri dira, eragiketa mota (**INSERT**, **UPDATE**, **DELETE**), erabiltzailea (**root@localhost**, **finantzak@localhost**) eta orduarekin.
 
 ![langileak_historikoa taularen lehen 7 erregistroak](./img/DBKS13.png)
 
-### Erabiltzaileen baimenen egiaztapena (`SHOW GRANTS`)
+### Erabiltzaileen baimenen egiaztapena
 
 **'informatika'@'localhost'** (**ALL PRIVILEGES** **orbis_db.** gain) eta **'marketing'@'localhost'** (**SELECT** **v_langileak_oinarrizkoa** ikuspegian) erabiltzaileen **SHOW GRANTS** emaitzak ageri dira.
 
