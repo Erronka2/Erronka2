@@ -40,25 +40,25 @@ title: "Datu Baseak kudeatzeko administrazioa"
   * [*arduino_a_mongodb.py* script-aren exekuzioa eta sentsoreen biltegiratzea](#arduino_a_mongodbpy-script-aren-exekuzioa-eta-sentsoreen-biltegiratzea)
 
 
-### Sailen laburpena (`v_sailen_laburpena`)
+### Sailen laburpena
 
 **orbis_db** datu-baseko **v_sailen_laburpena** bistaren bidez, sail bakoitzak (**Informatika**, **Finantzak**, **Marketing** eta **Biltegia**) zenbat langile dituen eta horien batez besteko soldata zenbatekoa den egiaztatu dugu.
 
 ![v_sailen_laburpena kontsulta](./img/DBKS1.png)
 
-### Rolen eta baimenen kudeaketa (`talde_administratzaileak`)
+### Rolen eta baimenen kudeaketa 
 
-**talde_administratzaileak** rola sortu eta **orbis_db.** guztietarako **ALL PRIVILEGES** baimenak eman dizkiogu; gero, **'informatika'@'localhost'** erabiltzaileari esleitu eta lehenetsita (`SET DEFAULT ROLE`) jarri dugu.
+**talde_administratzaileak** rola sortu dugu eta **ALL PRIVILEGES** baimenak eman dizkiogu; gero, **'informatika'@'localhost'** erabiltzaileari esleitu eta lehenetsita (SET DEFAULT ROLE) jarri diogu.
 
 ![talde_administratzaileak rolaren konfigurazioa](./img/DBKS2.png)
 
-### Rolen esleipenaren egiaztapena (`SHOW GRANTS`)
+### Rolen esleipenaren egiaztapena 
 
 **SHOW GRANTS** komandoaren bidez egiaztatu dugu **'finantzak'@'localhost'** erabiltzaileak **talde_finantzak** rola duela lehenetsita, eta **'biltegia'@'localhost'** erabiltzaileak, berriz, **talde_oinarrizkoa** rola.
 
 ![SHOW GRANTS egiaztapena](./img/DBKS3.png)
 
-### Sarearen eta suebakiaren egiaztapena (`userver24`)
+### Sarearen eta suebakiaren egiaztapena
 
 Linux zerbitzarian (`userver24`) **3306** ataka, **bind-address** parametroa (`/etc/mysql/mariadb.conf.d/` karpetan) eta **ufw** suebakiaren egoera egiaztatzeko terminal-komandoak ageri dira.
 
