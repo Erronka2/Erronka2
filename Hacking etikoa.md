@@ -72,7 +72,7 @@ Ahultasuna baieztatuta, terminalean `msfconsole` komandoa exekutatu dugu Metaspl
 ### 8. urratsa: EternalBlue exploit-a konfiguratu eta jaurti
 `exploit/windows/smb/ms17_010_eternalblue` modulua hautatu dugu, biktimaren (`RHOSTS 192.168.56.30`) eta erasotzailearen (`LHOST 192.168.56.10`) IPak jarri ditugu eta `exploit` exekutatu dugu:
 
-![7. captura - Metasploit Exploit Konfigurazioa](./img/HACKING2-4.jpg)
+![7. captura - Metasploit Exploit Konfigurazioa](./img/HACKING2-4.png)
 
 ### 9. urratsa: Sistemaren kontrol osoa (`Meterpreter`)
 Exploit-a ondo atera ondoren (`WIN`), **Meterpreter** saioa ireki zaigu. Barruan `getuid` eta `sysinfo` exekutatu ditugu, eta Windows 7 makinan pribilegio gorenekin (`NT AUTHORITY\SYSTEM`) sartu garela frogatu dugu:
