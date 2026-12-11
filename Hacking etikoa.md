@@ -2,59 +2,64 @@
 layout: page
 title: "Hacking etikoa"
 ---
-# HACK: IE2 - Makina Zahurgarriaren Prestaketa eta Ustiapena (Windows 7)
+# HACK: IE2 - Makina Zaurgarriaren Prestaketa eta Erasoa (Windows 7)
 
-## 1. Sarrera eta Helburua
-Dokumentu honetan **HACK: IE2** ariketaren barruan prestatutako ingurunearen konfigurazio teknikoa, sare-isolamendua, gaitutako zerbitzuak, detektatutako ahultasunak eta erasotzailearen makinatik (Kali Linux) egindako ustiapen-probak jasotzen dira.
+Dokumentu honetan **HACK: IE2** praktikarako prestatu dugun makina zaurgarriaren konfigurazio guztia, sare-isolamendua, aktibatutako zerbitzuak, ahultasunak eta Kali Linuxetik egindako erasoa pausoz pauso azalduko ditugu.
 
 ---
 
-## 2. Ingurunearen Parametro Teknikoak
+## 1. Ingurunearen Laburpena eta Parametroak
 
-| Atala | Konfigurazioa eta Xehetasunak |
+Lehenik eta behin, praktikan erabili ditugun bi makinen datu tekniko nagusiak laburbildu ditugu taula honetan:
+
+| Parametroa | Konfigurazioa |
 | :--- | :--- |
-| **Sistema Eragilea (Biktima)** | Windows 7 Home Basic (Build 7601, Service Pack 1) x64 (`WINDOWS7`) |
-| **Sistema Eragilea (Erasotzailea)** | Kali Linux (`192.168.56.10`) |
+| **Makina Biktima** | Windows 7 Home Basic (Build 7601, Service Pack 1) x64 (`WINDOWS7`) |
+| **Makina Erasotzailea** | Kali Linux (`192.168.56.10`) |
 | **Sare Konexioa** | VirtualBox - **Barne-sarea (`intnet`)** |
-| **IP Helbideratzea (Biktima)** | IP estatikoa: `192.168.56.30` / Azpisare-maskara: `255.255.255.0` / Atebiderik gabe (kanpoko sarbiderik ez) |
-| **Suebakia (Firewall)** | Desaktibatuta sare pribatu eta publikoan, LAN barruko komunikazioa eta eskanerrak baimentzeko |
-| **Zerbitzu Aktiboak** | • **80/TCP (HTTP):** Microsoft IIS httpd 7.5<br>• **445/TCP (SMB):** Microsoft Windows 7 - 10 `microsoft-ds` (SMBv1 gaituta) |
-| **Ahultasun Nagusiak** | • **MS17-010 (CVE-2017-0143 / EternalBlue):** Urruneko kode-exekuzio kritikoa SMBv1 protokoloan (`Risk factor: HIGH`)<br>• **Informazio-zabalkundea (IIS 7.5):** HTTP 404.4 errore-mezu xehatuek zerbitzariaren bertsioa eta barne-bide fisikoak (`C:\inetpub\wwwroot`) erakusten dituzte |
+| **Biktimaren IPa** | `192.168.56.30` / Maskara: `255.255.255.0` / Atebiderik gabe |
+| **Suebakia (Firewall)** | Desaktibatuta sare pribatu eta publikoan |
+| **Zerbitzu Aktiboak** | • **80/TCP (HTTP):** Microsoft IIS httpd 7.5<br>• **445/TCP (SMB):** Microsoft Windows 7 - 10 `microsoft-ds` (SMBv1) |
+| **Ahultasunak** | • **MS17-010 (CVE-2017-0143 / EternalBlue):** Urruneko kode-exekuzioa SMBv1 protokoloan<br>• **Informazio-zabalkundea (IIS 7.5):** HTTP 404.4 errore-mezuek barne-bide fisikoak (`C:\inetpub\wwwroot`) erakusten dituzte |
 
 ---
 
-## 3. Sare Konfigurazioa eta Isolamendua
+## 2. Sare Konfigurazioa eta Isolamendua (Kanpora irteerarik gabe)
 
-Makina birtuala kanpora (Internetera) ateratzea ekiditeko, baina aldi berean sare lokalean (LAN) eskuragarri egoteko, bi neurri hartu dira:
-
-1. **VirtualBox Sare-egokitzailea:** Bai Windows 7 makinan bai Kali Linux makinan, sare-egokitzailea **Barne-sarea (`intnet`)** moduan konfiguratu da.
-2. **Atebide lehenetsirik gabe:** Windows 7 makinan IP finkoa (`192.168.56.30`) esleitu da **Default Gateway** eremua hutsik utzita.
+Praktikak eskatzen duen bezala, makina zaurgarriak ezin du Internetera irteerarik izan, baina gure sare lokalean (LAN) eskuragarri egon behar du. Horretarako, VirtualBoxen sartu gara eta Windows 7 makinaren sare-egokitzailea **Barne-sarea (`intnet`)** moduan jarri dugu (Kali Linuxen ere gauza bera eginda):
 
 ![VirtualBox Sare Konfigurazioa](img/HACKING2-7.png)
 
-### Isolamenduaren egiaztapena
-`ipconfig` komandoaren bidez IP esleipena egiaztatu da, eta `ping 8.8.8.8` exekutatuta paketeen % 100 galtzen dela ikusten da, kanpoko sarbiderik ez duela frogatuz:
+Ondoren, Windows 7 barruan IP helbide estatikoa jarri diogu (`192.168.56.30`) eta **atebide lehenetsia (Default Gateway) hutsik** utzi dugu kanpora ez ateratzeko. Hori ondo dagoela ziurtatzeko, `cmd` ireki dugu eta bi komando exekutatu ditugu:
+* `ipconfig`: IPa eta maskara ondo daudela eta atebiderik ez dagoela ikusteko.
+* `ping 8.8.8.8`: Kanpora konektatzen saiatzean errore orokorra ematen duela eta paketeen % 100 galtzen dela frogatzeko.
 
 ![IP Konfigurazioa eta Ping Egiaztapena](img/HACKING2-6.png)
 
+*(Oharra: Kali Linuxetik ping egitean Windows 7k erantzuteko, Windowsen Suebakia desaktibatu behar izan dugu).*
+
 ---
 
-## 4. Zerbitzuak eta Ahultasunak
+## 3. Zerbitzuak eta Ahultasunak Prestatzen
 
-### 4.1. Web Zerbitzaria (IIS 7.5 - 80/TCP)
-Windows eginbideetatik **Internet Information Services (IIS 7.5)** aktibatu da. Zerbitzariak errore-mezu xehatuak erakusten ditu lehenespenez, erasotzaile bati sistema barneko direktorioen egitura (`C:\inetpub\wwwroot`) eta zerbitzariaren bertsio zehatza ezagutzera emanez:
+Makina benetan zaurgarria izateko eta atakatzeko aukera emateko, bi zerbitzu jarri ditugu martxan Windows 7an:
+
+### 3.1. Web Zerbitzaria (IIS 7.5 - 80/TCP portua)
+Kontrol Paneletik (*Windowsen eginbideak aktibatu edo desaktibatu*) **Internet Information Services (IIS)** instalatu dugu. Nabigatzailetik `http://localhost/` sartzean, zerbitzariak **HTTP 404.4** errore-mezu xehatua erakusten du. Hau ahultasun bat da (*Information Disclosure*), edozein erasotzaileri zerbitzariaren bertsio zehatza (IIS 7.5) eta karpeten barne-bide fisikoa (`C:\inetpub\wwwroot`) erakusten dizkiolako:
 
 ![IIS 7.5 Errore Xehatua](img/HACKING2-8.png)
 
-### 4.2. SMBv1 Zerbitzua eta EternalBlue (445/TCP)
-Fitxategiak eta inprimagailuak partekatzeko aukera aktibatuta, **SMBv1** protokoloa entzuten geratzen da `445/TCP` portuan. Adabakirik gabeko Windows 7 sistema denez, **MS17-010 (CVE-2017-0143)** ahultasun kritikoa du.
+### 3.2. Fitxategiak Partekatzeko Zerbitzua (SMBv1 - 445/TCP portua)
+Sare eta Partekatze Zentroan fitxategiak eta inprimagailuak partekatzeko aukera aktibatu dugu. Honek `445/TCP` portua irekitzen du **SMBv1** protokoloarekin. Gure Windows 7ak segurtasun-adabakirik instalatuta ez duenez, **MS17-010 (EternalBlue)** ahultasun kritikoa dauka irekita.
 
 ---
 
-## 5. Auditoria eta Ustiapen Probak (Kali Linux)
+## 4. Auditoria eta Erasoa Kali Linuxetik
 
-### 5.1. Portuen eta Zerbitzuen Eskaneoa (`nmap`)
-Kali Linuxetik (`192.168.56.10`) `nmap` erabiliz egindako azterketan `80/tcp` eta `445/tcp` portuak irekita daudela eta makina `ms17-010` ahultasunaren aurrean zaurgarria dela egiaztatu da:
+Makina prest edukita, Kali Linuxera (`192.168.56.10`) pasa gara erasoa egitera eta dena funtzionatzen duela egiaztatzera.
+
+### 4.1. Portuen eta Zerbitzuen Eskaneoa (`nmap`)
+Lehenik, `nmap` erabili dugu biktimaren portuak eta zerbitzuen bertsioak ikusteko, eta aldi berean `smb-vuln-ms17-010` scripta pasa diogu:
 
 ```bash
 nmap -sV -p 80,445 --script smb-vuln-ms17-010 192.168.56.30
