@@ -14,8 +14,8 @@ title: "Datu Baseak kudeatzeko administrazioa"
 * [Erabiltzaileen sarbide- eta baimen-probak](#talde_oinarrizkoa-sarbide-froga)
 
 ### Arduino
-22. [arduino_db.lecturas bildumaren egiaztapena](#arduino_dblecturas-bildumaren-egiaztapena)
-23. [mongosh konexioa](#mongosh-konexioa)
+* [arduino_db.lecturas bildumaren egiaztapena](#arduino_dblecturas-bildumaren-egiaztapena)
+*  [mongosh konexioa](#mongosh-konexioa)
 
 ---
 
