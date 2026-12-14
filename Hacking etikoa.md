@@ -4,10 +4,6 @@ title: "Hacking etikoa"
 ---
 # HACK: IE2 - Makina Zaurgarriaren Prestaketa, Ustiapena eta Ahultasun Auditoria
 
-Dokumentu honetan **HACK: IE2** praktikarako prestatu dugun makina zaurgarriaren konfigurazio guztia, sare-isolamendua, aktibatutako zerbitzuak, Kali Linuxetik egindako erasoa eta sare lokaleko (LAN) zerbitzariei egindako **Kutxa Zuria (White Box)** ahultasun-auditoria eta pentesting probak pausoz pauso jasotzen dira.
-
----
-
 ## 1. Ingurunearen Laburpena eta Parametroak
 
 Lehenik eta behin, praktikan erabili ditugun makinen datu tekniko nagusiak laburbildu ditugu taula honetan:
