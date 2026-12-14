@@ -26,12 +26,7 @@ title: "Produkzio-sistemari aplikatutako iraunkortasuna"
 ![Ekonomia Zirkularra](https://img.shields.io/badge/Eredua-Ekonomia%20Zirkularra%20%26%20RAEE-ffc933?style=for-the-badge&logoColor=black)
 
 </div>
-
-> [!NOTE]
-> **Dokumentuaren helburua:** Orbis *marketplace* plataformaren (Amazon estiloko erosketa- eta salmenta-gunea) jasangarritasun-eredua definitzea, **JASAN IE1** (ESG + nazioarteko esparruak) eta **JASAN IE4** (ekonomia zirkularra + ekipoen kutsadura-aztarna eta berrerabilera) irizpideak betez.
-
 ---
-
 ## 🧭 1. ESG Zutabeak eta Nazioarteko Esparruak (IE1)
 
 Orbisek garapen jasangarriaren hiru dimentsioak (**ESG**) integratzen ditu bere negozio-ereduan, **Nazio Batuen 2030 Agendako Garapen Iraunkorreko Helburuekin (GIH / ODS)** eta **Europako Itun Berdearekin** zuzenean lotuta:
