@@ -45,6 +45,12 @@ Arduino IDEko kodea idatzi dugu, muntaiak bere erantzunak eman ahal izateko eta 
 
 ---
 
+### arduino_db.lecturas bildumaren egiaztapena 
+**mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
+
+![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
+
+
 # Zerbitzariaren biltegiratzea, RAID 5, NAS eta segurtasun-kopiak (Borg)
 
 ## 1. Diskoak eta LVM bolumenak prestatzea
