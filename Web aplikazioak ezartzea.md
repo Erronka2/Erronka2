@@ -4,8 +4,6 @@ title: "Web aplikazioak ezartzea"
 ---
 # Orbis Intranet – Dokumentazioa
 
-WAE unitateko (KP1-4ordu) lanaren dokumentazioa da hau. Bertan azaltzen da nola egin ditugun WordPressen segurtasun-kopiak (bi sistema desberdin erabiliz) eta migrazioa, nola garatu dugun enpresako intraneta (saio-hasiera eta iruzkinekin), nola lotu dugun GLPIrekin eta nola kudeatu dugun kode guztia GitHuben.
-
 ## Aurkibidea
 
 1. [Makinak eta sareko ingurunea](#1-makinak-eta-sareko-ingurunea)
