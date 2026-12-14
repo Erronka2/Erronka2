@@ -44,12 +44,23 @@ Arduino IDEko kodea idatzi dugu, muntaiak bere erantzunak eman ahal izateko eta 
 ![Arduino_sketch.ino kodearen pinak, atalaseak eta funtzioak](./img/AD3.png)
 
 ---
+
+*Serie-irakurketa zuzena*
+
+Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez Arduinoaren serie-irteera zuzenean irakurtzeko egindako proba ageri da.
+
+![Python pyserial bidez COM3 atakatik serie-irteera irakurtzeko proba](./img/AD4.png)
+
+---
+
 *Script-aren exekuzioa eta sentsoreen biltegiratzea*
 
 ### arduino_db.lecturas bildumaren egiaztapena 
 **mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
 
 ![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
+
+---
 
 ### mongosh konexioa
 
@@ -58,14 +69,15 @@ Arduino IDEko kodea idatzi dugu, muntaiak bere erantzunak eman ahal izateko eta 
 
 ![mongosh bidez countDocuments eta aggregate kontsulten egiaztapena](./img/AD6.png)
 
+---
+
 *Azken 10 dokumentuen egiaztapena*
 
 **db.lecturas.find().sort({ fecha: -1 }).limit(10)** kontsultarekin bildumako azken dokumentuak (**fecha** **ISODate** formatuan, **sensor**, **valor**, **texto**) ondo gorde direla egiaztatu dugu.
 
 ![db.lecturas bildumako azken 10 dokumentuen egiaztapena](./img/AD7.png)
 
-
-
+---
 
 # Zerbitzariaren biltegiratzea, RAID 5, NAS eta segurtasun-kopiak (Borg)
 
