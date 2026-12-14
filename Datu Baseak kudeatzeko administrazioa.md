@@ -185,7 +185,7 @@ Ondoren, urruneko sarbidearen segurtasun-probak egin ditugu.
 
 ---
 
-### bind-address = 0.0.0.0 ezarri aurreko konexio-errorea 
+### Bind-address = 0.0.0.0 ezarri aurreko konexio-errorea 
 
 **bind-address = 0.0.0.0** ezarri aurretik urruneko makinatxotik (*192.168.10.124*) *192.168.10.123* zerbitzarira konektatzean sortutako **ERROR 2002** konexio-errorea ageri da.
 
@@ -233,7 +233,7 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ---
 
-### finantzak saioaren froga
+### Finantzak saioaren froga
 
 **finantzak** erabiltzailearen bidez **v_sailen_laburpena** kontsultatzen da, **langileak** taula zuzenean irakurtzea ukatzen da (**ERROR 1142**), eta **fn_urteko_soldata**, **fn_soldata_kategoria** (**Baxua**, **Ertaina**, **Altua**) eta **fn_sailaren_langile_kopurua** funtzioak probatu ditugu.
 
@@ -257,7 +257,7 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ---
 
-### marketing erabiltzailearen froga 
+### Marketing erabiltzailearen froga 
 
 **marketing** erabiltzailearen baimenen eta mugen froga: **v_langileak_oinarrizkoa** eta **fn_sailaren_langile_kopurua(1)** onartzen ditu, baina **langileak** eta **v_langileak_osoa** (**ERROR 1142**) zein **fn_urteko_soldata(1)** (**ERROR 1370**) blokeatuta ditu.
 
@@ -329,7 +329,7 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ---
 
-### langileak taulako AFTER trigger-en egiaztapena 
+### Langileak taulako AFTER trigger-en egiaztapena 
 
 **information_schema.triggers** kontsultatu dugu **orbis_db** eskeman, **langileak** taulan sortutako hiru **AFTER** trigger-ak (**tr_langileak_insert**, **tr_langileak_update** eta **tr_langileak_delete**) aktibo eta ondo definituta daudela egiaztatzeko.
 
