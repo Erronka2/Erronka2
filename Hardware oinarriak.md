@@ -58,6 +58,13 @@ Arduino IDEko kodea idatzi dugu, muntaiak bere erantzunak eman ahal izateko eta 
 
 ![mongosh bidez countDocuments eta aggregate kontsulten egiaztapena](./img/AD6.png)
 
+*Azken 10 dokumentuen egiaztapena*
+
+**db.lecturas.find().sort({ fecha: -1 }).limit(10)** kontsultarekin bildumako azken dokumentuak (**fecha** **ISODate** formatuan, **sensor**, **valor**, **texto**) ondo gorde direla egiaztatu dugu.
+
+![db.lecturas bildumako azken 10 dokumentuen egiaztapena](./img/AD7.png)
+
+
 
 
 # Zerbitzariaren biltegiratzea, RAID 5, NAS eta segurtasun-kopiak (Borg)
