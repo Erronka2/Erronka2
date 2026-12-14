@@ -8,27 +8,10 @@ title: "Datu Baseak kudeatzeko administrazioa"
 ### AURKIBIDEA
 
 ### Datu-basea eta baimenak
-1. [Sailen laburpena](#sailen-laburpena)
-2. [Rolen esleipenaren egiaztapena](#rolen-esleipenaren-egiaztapena)
-3. [Langile guztien zerrenda](#langile-guztien-zerrenda)
-4. [Langileak historikoa](#langileak-historikoa)
-5. [Auditoretza-taularen egitura](#auditoretza-taularen-egitura)
-6. [Taularen trigger-en kontsulta](#taularen-trigger-en-kontsulta)
-7. [Erabiltzaileen baimenen egiaztapena](#erabiltzaileen-baimenen-egiaztapena)
-8. [talde_oinarrizkoa sarbide-froga](#talde_oinarrizkoa-sarbide-froga)
-9. [MariaDB zerbitzua berrabiaraztea eta egoera egiaztatzea](#mariadb-zerbitzua-berrabiaraztea-eta-egoera-egiaztatzea)
-10. ['urrunekoa'@'192.168.10.124' urruneko erabiltzailearen baimenak eta rola](#urrunekoa19216810124-urruneko-erabiltzailearen-baimenak-eta-rola)
-11. [bind-address = 0.0.0.0 ezarri aurreko konexio-errorea](#bind-address--0000-ezarri-aurreko-konexio-errorea)
-12. [Datu-baseko errutinak](#datu-baseko-errutinak)
-13. [Eguneratuak](#eguneratuak)
-14. [informatika@localhost (talde_administratzaileak) saioaren sarbide eta prozedura-froga](#informatikalocalhost-talde_administratzaileak-saioaren-sarbide-eta-prozedura-froga)
-15. [Test4 erregistro berrien egiaztapena](#test4-erregistro-berrien-egiaztapena)
-16. [finantzak saioaren froga](#finantzak-saioaren-froga)
-17. [marketing erabiltzailearen froga](#marketing-erabiltzailearen-froga)
-18. [langileak_historikoa auditoretza-taularen trazabilitatea (9 eta 10 IDak)](#langileak_historikoa-auditoretza-taularen-trazabilitatea-9-eta-10-idak)
-19. [CALL sp_langilea_ezabatu exekuzioa](#call-sp_langilea_ezabatu-exekuzioa)
-20. [finantzak@localhost (talde_finantzak) saioa](#finantzaklocalhost-talde_finantzak-saioa)
-21. [langileak taulako AFTER trigger-en egiaztapena](#langileak-taulako-after-trigger-en-egiaztapena)
+* [Bistak, kontsultak eta errutinak](#sailen-laburpena)
+* [Auditoretza, historikoa eta trigger-ak](#langileak-historikoa)
+* [Rolak, baimenak eta urruneko konexioa](#rolen-esleipenaren-egiaztapena)
+* [Erabiltzaileen sarbide- eta baimen-probak](#talde_oinarrizkoa-sarbide-froga)
 
 ### Arduino
 22. [arduino_db.lecturas bildumaren egiaztapena](#arduino_dblecturas-bildumaren-egiaztapena)
