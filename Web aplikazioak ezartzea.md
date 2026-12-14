@@ -387,23 +387,6 @@ Erroreak aurkitzeko Apacheren log-a begiratu genuen:
 ```bash
 sudo tail -n 5 /var/log/apache2/error.log
 ```
-
-### 3.12 Nola hobetu litekeen benetako ingurune batean
-
-Gure bertsioak eskatutako guztia betetzen du, baina enpresa erreal batean gauza hauek hobetuko genituzke:
-
-1. **Erabiltzaile-rolak:** Administratzaile eta erabiltzaile arrunt rolak bereiztea, iruzkinak administratzaileak bakarrik edo norberak bereak bakarrik ezabatu ahal izateko.
-2. **CSRF babesa eta saio seguruagoak:** Formularioetan CSRF tokenak jartzea, cookieetan `HttpOnly` eta `SameSite` aktibatzea eta saioa hastean `session_regenerate_id()` erabiltzea.
-3. **Pasahitzen politika:** Dagoeneko bcrypt (`password_hash` / `password_verify`) erabiltzen dugu, baina saiakera hutsak mugatzea (brute-force saihesteko) eta bi faktoreko autentifikazioa (2FA) gehitzea komeni da.
-4. **Kredentzialak web-karpetatik kanpo:** `konexioa.php` fitxategiko datuak ingurune-aldagaietan edo `/var/www/html` karpetatik kanpo gordetzea.
-5. **HTTPS aktibatzea:** Ziurtagiri digitala jarrita trafiko guztia zifratzeko, bai intranetean bai GLPIn.
-6. **Menua fitxategi bakar batean:** `menua.php` fitxategi bat sortu eta `require` bidez deitzea, orri guztietan HTML bera errepikatu beharrean.
-7. **Ezabatze logikoa:** Iruzkinak datu-basetik betiko ezabatu beharrean ezkutuan uztea eta nork ezabatu dituen erregistratzea.
-8. **Saio-hasiera bakarra (SSO / LDAP):** Erabiltzaile berberak balio izatea bai intraneterako bai GLPIrako.
-9. **Kopia eta hedapen automatikoak:** Segurtasun-kopiak `cron` bidez automatizatzea eta kodea `git pull` bidez eguneratzea.
-
----
-
 ## 4. GitHub eta lanaren plangintza
 
 Intraneteko kode guztia taldearen biltegira igo dugu (**https://github.com/Erronka2/Erronka2**), `intranet/` karpetaren barruan, taldekideen gainerako moduluekin ez nahasteko.
@@ -462,5 +445,4 @@ git push
 | Iruzkinak ezabatzeko *kudeaketa* panela | [3.8 atala](#38-kudeaketa-panela-kudeaketaphp) |
 | GLPIrako sarbidea | [3.9 atala](#39-glpirako-sarbidea) |
 | Datuen ibilbidearen diagrama | [3.10 atala](#310-datuen-ibilbidea) |
-| Modu egokiago batean nola egin zitekeen | [3.12 atala](#312-nola-hobetu-litekeen-benetako-ingurune-batean) |
 | Plangintza eta GitHub biltegia aktibo | [4. atala](#4-github-eta-lanaren-plangintza) |
