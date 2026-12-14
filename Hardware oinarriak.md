@@ -44,6 +44,7 @@ Arduino IDEko kodea idatzi dugu, muntaiak bere erantzunak eman ahal izateko eta 
 ![Arduino_sketch.ino kodearen pinak, atalaseak eta funtzioak](./img/AD3.png)
 
 ---
+*Script-aren exekuzioa eta sentsoreen biltegiratzea*
 
 ### arduino_db.lecturas bildumaren egiaztapena 
 **mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
