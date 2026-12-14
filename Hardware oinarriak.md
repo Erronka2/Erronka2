@@ -55,6 +55,12 @@ Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez A
 
 *Script-aren exekuzioa eta sentsoreen biltegiratzea*
 
+**arduino_a_mongodb.py** script-aren exekuzioa ikusten da: sentsoreen balioak (**agua**, **movimiento**, **sonido**) irakurri eta MongoDBn gordetzen ditu (**Guardando datos...**), **Listo** eta **Sin agua**  mezuak baztertuz.
+
+![arduino_a_mongodb.py script-aren exekuzioa eta MongoDBn gordetzea](./img/AD5.png)
+
+---
+
 ### arduino_db.lecturas bildumaren egiaztapena 
 **mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
 
