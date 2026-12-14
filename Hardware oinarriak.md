@@ -13,7 +13,7 @@ title: "Hardware oinarriak"
   
 ## Erbitzaria eta biltegiratzea
 * [Diskoak eta LVM bolumenak prestatzea](#1-diskoak-eta-lvm-bolumenak-prestatzea)
-* [RAID 5 sortzea, muntatzea eta iraunkortasuna](#2-raid-5-sortzea-muntatzea-eta-iraunkortasuna)
+* [RAID 5 sortzea](#2-raid-5-sortzea-muntatzea-eta-iraunkortasuna)
 * [Akats-simulazioa eta RAID 5-aren berreskurapena](#3-akats-simulazioa-eta-raid-5-aren-berreskurapena)
 * [NAS direktorioa eta Samba (smbd) zerbitzua](#4-nas-direktorioa-eta-samba-smbd-zerbitzua)
 * [Segurtasun-kopiak Borg Backup eta Cron bidez](#5-segurtasun-kopiak-borg-backup-eta-cron-bidez)
