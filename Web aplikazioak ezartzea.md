@@ -2,7 +2,7 @@
 layout: page
 title: "Web aplikazioak ezartzea"
 ---
-# Orbis Intranet – Dokumentazioa
+# Web aplikazioak ezartzea – Dokumentazioa
 
 ## Aurkibidea
 
