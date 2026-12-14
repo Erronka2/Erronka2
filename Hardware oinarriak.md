@@ -8,7 +8,7 @@ title: "Hardware oinarriak"
 
 ### Arduinoa
 * [Muntaia fisikoa](#muntaia-fisikoa-arduino-mega-protoboard-a-eta-sentsoreak)
-* [Sentsoreen irakurketak](#sentsoreen-irakurketak-arduino-ideko-serial-monitor-ean-9600-baud)
+* [Sentsoreen irakurketak](#sentsoreen-irakurketak)
 * [Kodea](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
   
 ## Erbitzaria eta biltegiratzea
