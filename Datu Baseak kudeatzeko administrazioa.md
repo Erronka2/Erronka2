@@ -34,6 +34,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 22. [arduino_db.lecturas bildumaren egiaztapena](#arduino_dblecturas-bildumaren-egiaztapena)
 23. [mongosh konexioa](#mongosh-konexioa)
 
+---
 
 ### Sailen laburpena
 
@@ -41,11 +42,15 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![v_sailen_laburpena kontsulta](./img/DBKS1.png)
 
+---
+
 *Oinarrizko informazioaren ikuspegia*
 
 **v_langileak_oinarrizkoa** ikuspegiaren kontsulta (**id**, **izena**, **abizenak**, **emaila**, **saila**). Soldata-zutabea kanpo utzi dugu oinarrizko informazioa soilik erakusteko.
 
 ![v_langileak_oinarrizkoa kontsulta](./img/DBKS5.png)
+
+---
 
 ### Rolen esleipenaren egiaztapena 
 
@@ -53,6 +58,7 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![SHOW GRANTS egiaztapena](./img/DBKS3.png)
 
+---
 
 *Rolen eta baimenen kudeaketa:*
 
@@ -60,11 +66,15 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![talde_administratzaileak rolaren konfigurazioa](./img/DBKS2.png)
 
+---
+
 ### Langile guztien zerrenda 
 
 **CALL sp_langilea_irakurri(NULL);** prozedura biltegiratuaren exekuzioa ageri da, dauden langile guztien (1etik 5era) erregistroak zerrendatu ditugu.
 
 ![sp_langilea_irakurri exekuzioa](./img/DBKS6.png)
+
+---
 
 ### Langileak historikoa 
 
@@ -72,11 +82,15 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![langileak_historikoa auditoretza-kontsulta](./img/DBKS7.png)
 
+---
+
 *Taulen eta ikuspegien zerrenda*
 
 **SHOW TABLES;** komandoaren bidez **orbis_db** datu-baseko taulak (**langilea**, **langileak_historikoa**, **sailak**) eta ikuspegiak (**v_langileak_oinarrizkoa**, **v_langileak_osoa**, **v_sailen_laburpena**) ikusteko erabili dugu komando hau.
 
 ![SHOW TABLES kontsulta](./img/DBKS8.png)
+
+---
 
 ### Auditoretza-taularen egitura
 
@@ -84,11 +98,15 @@ title: "Datu Baseak kudeatzeko administrazioa"
 
 ![DESCRIBE langileak_historikoa egiaztapena](./img/DBKS9.png)
 
+---
+
 *Biltegiratutako prozeduren zerrenda*
 
 Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**, **sp_langilea_ezabatu**, **sp_langilea_irakurri**, **sp_langilea_sortu**) eta haien sortze/aldatze datuak ageri dira.
 
 ![Biltegiratutako prozeduren zerrenda](./img/DBKS10.png)
+
+---
 
 ### Taularen trigger-en kontsulta 
 
@@ -96,11 +114,15 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![langileak taularen AFTER trigger-ak](./img/DBKS11.png)
 
+---
+
 *Auditoretza-taularen lehen 7 erregistroak*
 
 **langileak_historikoa** taularen lehen 7 erregistroak ageri dira, eragiketa mota (**INSERT**, **UPDATE**, **DELETE**), erabiltzailea (**root@localhost**, **finantzak@localhost**) eta orduarekin.
 
 ![langileak_historikoa taularen lehen 7 erregistroak](./img/DBKS13.png)
+
+---
 
 ### Erabiltzaileen baimenen egiaztapena
 
@@ -108,11 +130,15 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![SHOW GRANTS baimenen egiaztapena](./img/DBKS14.png)
 
+---
+
 *Erabiltzaileen rolen esleipena*
 
 **mysql.roles_mapping** taularen kontsulta, erabiltzaile bakoitzari (**biltegia**, **finantzak**, **informatika**, **marketing**, **root**) zein rol esleitu zaion erakusteko.
 
 ![mysql.roles_mapping rol esleipenak](./img/DBKS16.png)
+
+---
 
 *talde_finantzak rolaren baimenak*
 
@@ -120,9 +146,13 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![talde_finantzak rolaren baimenak](./img/DBKS17.png)
 
+---
+
 *talde_oinarrizkoa rolaren baimenak*
 
 ![talde_oinarrizkoa rolaren baimenak eta esleipena](./img/DBKS18.png)
+
+---
 
 ### talde_oinarrizkoa sarbide-froga
 
@@ -130,11 +160,15 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![talde_oinarrizkoa rolaren sarbide-froga](./img/DBKS19.png)
 
+---
+
 *finantzak saioaren froga*
 
 **finantzak** saioan **v_langileak_osoa** ikuspegia kontsultatzeko eta **CALL sp_langilea_irakurri(NULL);** prozedura exekutatzeko froga egin dugu.
 
 ![finantzak saioaren froga](./img/DBKS20.png)
+
+---
 
 ### MariaDB zerbitzua berrabiaraztea eta egoera egiaztatzea
 
@@ -142,11 +176,15 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![MariaDB zerbitzuaren egoera egiaztatzea](./img/DBKS22.png)
 
+---
+
 ### 'urrunekoa'@'192.168.10.124' urruneko erabiltzailearen baimenak eta rola
 
 **'urrunekoa'@'192.168.10.124'** urruneko erabiltzailearen baimenak ageri dira, **talde_oinarrizkoa** rolarekin lotuta.
 
 ![urrunekoa erabiltzailearen baimenak eta rola](./img/DBKS23.png)
+
+---
 
 *Urruneko konexio-froga (192.168.10.124) eta rolaren egiaztapena*
 
@@ -154,11 +192,15 @@ Datu-basean sortutako lau biltegiratutako prozedurak (**sp_langilea_eguneratu**,
 
 ![192.168.10.124 urruneko konexio-froga](./img/DBKS24.png)
 
+---
+
 *Urruneko sarbidearen segurtasun-probak*
 
 Ondoren, urruneko sarbidearen segurtasun-probak egin ditugu.
 
 ![Urruneko sarbidearen segurtasun-probak](./img/DBKS25.png)
+
+---
 
 ### bind-address = 0.0.0.0 ezarri aurreko konexio-errorea 
 
@@ -166,11 +208,15 @@ Ondoren, urruneko sarbidearen segurtasun-probak egin ditugu.
 
 ![ERROR 2002 konexio-errorea bind-address 0.0.0.0 ezarri aurretik](./img/DBKS26.png)
 
+---
+
 *Aldaketaren osteko egiaztapena zerbitzarian*
 
 Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita dago, **3306** ataka **0.0.0.0:3306** helbidean entzuten ari da eta **ufw status** egoera **inactive** da.
 
 ![Aldaketaren osteko sare eta UFW egiaztapena](./img/DBKS27.png)
+
+---
 
 ### Datu-baseko errutinak 
 
@@ -178,11 +224,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![orbis_db datu-baseko funtzio eta prozeduren zerrenda](./img/DBKS28.png)
 
+---
+
 ### Eguneratuak
 
 **talde_finantzak** eta **talde_oinarrizkoa** rolen baimen eguneraketak egin ditugu, sortutako funtzioen **EXECUTE** baimenak barne.
 
 ![talde_finantzak eta talde_oinarrizkoa rolen baimen eguneratuak](./img/DBKS30.png)
+
+---
 
 ### informatika@localhost (talde_administratzaileak) saioaren sarbide eta prozedura-froga
 
@@ -190,11 +240,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![informatika saioaren froga eta sp_langilea_sortu exekuzioa](./img/DBKS31.png)
 
+---
+
 ### Test4 erregistro berrien egiaztapena 
 
 **SELECT * FROM langileak** kontsulta, **sp_langilea_sortu** bidez txertatutako *Test4* erregistro berriak taulan daudela egiaztatu dugu.
 
 ![SELECT * FROM langileak Test4 erregistro berrien egiaztapena](./img/DBKS32.png)
+
+---
 
 ### finantzak saioaren froga
 
@@ -202,11 +256,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![finantzak saioaren froga ikuspegi, baimen ukapen eta funtzioekin](./img/DBKS34.png)
 
+---
+
 *finantzak saioaren froga*
 
 **finantzak** erabiltzaileak **sp_langilea_eguneratu** exekutatu dezakeela (*Query OK*) eta **sp_langilea_ezabatu(999)** exekutatzean baimen-errorea (**ERROR 1370**) ematen diola ageri da.
 
 ![finantzak saioaren prozedura froga eta ERROR 1370](./img/DBKS35.png)
+
+---
 
 *marketing@localhost (talde_oinarrizkoa) saioaren froga*
 
@@ -214,11 +272,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![marketing saioa eta SHOW TABLES emaitza](./img/DBKS36.png)
 
+---
+
 ### marketing erabiltzailearen froga 
 
 **marketing** erabiltzailearen baimenen eta mugen froga: **v_langileak_oinarrizkoa** eta **fn_sailaren_langile_kopurua(1)** onartzen ditu, baina **langileak** eta **v_langileak_osoa** (**ERROR 1142**) zein **fn_urteko_soldata(1)** (**ERROR 1370**) blokeatuta ditu.
 
 ![marketing erabiltzailearen baimen eta muga froga](./img/DBKS37.png)
+
+---
 
 *biltegia@localhost (talde_oinarrizkoa) saioaren froga*
 
@@ -226,11 +288,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![biltegia erabiltzailearen baimen eta muga froga](./img/DBKS38.jpg)
 
+---
+
 *informatika@localhost saioaren froga*
 
 **informatika@localhost** (*talde_administratzaileak*) erabiltzaileak **CALL sp_langilea_ezabatu(10); exekutatzen du eta **SELECT * FROM langileak** bidez **10** IDa ezabatu dela egiaztatzen da.
 
 ![sp_langilea_ezabatu 10 exekuzioa eta langileak taularen egiaztapena](./img/DBKS39.png)
+
+---
 
 ### langileak_historikoa auditoretza-taularen trazabilitatea (9 eta 10 IDak)
 
@@ -238,11 +304,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![langileak_historikoa auditoretza-taularen trazabilitatea](./img/DBKS40.png)
 
+---
+
 *biltegia@localhost (talde_oinarrizkoa) saioa*
 
 **biltegia@localhost** (*talde_oinarrizkoa* rolarekin) erabiltzailearekin saioa hasi eta baimenak egiaztatu ditugu: **SHOW TABLES** bidez **v_langileak_oinarrizkoa** ikuspegia soilik ikusten duela egiaztatu dugu, eta ikuspegi hori kontsultatuta (**SELECT * FROM v_langileak_oinarrizkoa**) oinarrizko langileen zerrenda lortu dugu.
 
 ![biltegia saioa SHOW TABLES eta v_langileak_oinarrizkoa kontsulta](./img/DBKS41.png)
+
+---
 
 ### CALL sp_langilea_ezabatu exekuzioa
 
@@ -250,11 +320,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![CALL sp_langilea_ezabatu 5 eta langileak_historikoa auditoretza-taularen egiaztapena](./img/DBKS42.png)
 
+---
+
 ### finantzak@localhost (talde_finantzak) saioa
 
 **finantzak@localhost** (*talde_finantzak* rolarekin) erabiltzailearekin konektatu eta **fn_urteko_soldata(1)** (*28800.00*) eta **fn_soldata_kategoria(2400.00)** (**Ertaina**) funtzioak exekutatu ditugu, baimenak eta kalkuluak ondo dabiltzala egiaztatzeko.
 
 ![finantzak saioa fn_urteko_soldata eta fn_soldata_kategoria funtzioen egiaztapena](./img/DBKS43.png)
+
+---
 
 *informatika@localhost (talde_administratzaileak) saioa*
 
@@ -262,11 +336,15 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![informatika saioa SHOW TABLES eta SELECT FROM langileak](./img/DBKS44.png)
 
+---
+
 *marketing@localhost (talde_oinarrizkoa) saioa*
 
 **marketing@localhost** (*talde_oinarrizkoa* rolarekin) erabiltzailearekin konektatu eta **SELECT USER(), CURRENT_ROLE();** exekutatu dugu, erabiltzailea eta esleitutako rola ondo aktibatuta daudela egiaztatzeko.
 
 ![marketing saioa SELECT USER eta CURRENT_ROLE egiaztapena](./img/DBKS45.png)
+
+---
 
 ### langileak taulako AFTER trigger-en egiaztapena 
 
@@ -274,16 +352,22 @@ Aldaketaren osteko egiaztapena zerbitzarian: **bind-address = 0.0.0.0** ezarrita
 
 ![langileak taulako AFTER trigger-en egiaztapena information_schema.triggers bidez](./img/DBKS46.png)
 
+---
+
 ### arduino_db.lecturas bildumaren egiaztapena 
 **mongosh** bidez **arduino_db.lecturas** bilduman **64** dokumentu gordeta daudela (**countDocuments()**) eta sentsore bakoitzaren kopurua (**sonido: 14**, **agua: 3**, **movimiento: 47**) egiaztatu dugu **aggregate** kontsultarekin.
 
 ![mongosh bidez arduino_db datu-basera konektatzea eta dokumentu-kopurua](./img/AD1.png)
+
+---
 
 *Serie-irakurketa zuzena*
 
 Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez Arduinoaren serie-irteera zuzenean irakurtzeko egindako proba ageri da.
 
 ![Python pyserial bidez COM3 atakatik serie-irteera irakurtzeko proba](./img/AD4.png)
+
+---
 
 *Script-aren exekuzioa eta sentsoreen biltegiratzea*
 
@@ -298,11 +382,15 @@ Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez A
 
 ![mongosh bidez countDocuments eta aggregate kontsulten egiaztapena](./img/AD6.png)
 
+---
+
 *Azken 10 dokumentuen egiaztapena*
 
 **db.lecturas.find().sort({ fecha: -1 }).limit(10)** kontsultarekin bildumako azken dokumentuak (**fecha** **ISODate** formatuan, **sensor**, **valor**, **texto**) ondo gorde direla egiaztatu dugu.
 
 ![db.lecturas bildumako azken 10 dokumentuen egiaztapena](./img/AD7.png)
+
+---
 
 
 
