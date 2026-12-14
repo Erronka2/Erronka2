@@ -5,7 +5,7 @@ title: Dokumentazioa
 
 # Dokumentazioa
 
-## Erronka 1
+## Erronka 2
 
 **Egileak:** Oinatz Goikoetxea, Anne Mata, Adrian Lorenzo eta Sara Aldalur
 
