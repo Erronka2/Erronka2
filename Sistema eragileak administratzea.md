@@ -8,7 +8,7 @@ title: "Sistema eragileak administratzea"
 
 * **ORBIS_WINDOWS:** Domeinu-kontrolatzaile nagusia da. Bertan Active Directory eta DNS zerbitzuak daude instalatuta, eta hemendik kudeatzen dira erabiltzaileak, taldeak eta Antolakuntza-Unitateak (Biltegia, Finantzak, Marketing, Informatika eta Bekadunak).
 * **WS_KOPIAK:** Enpresako segurtasun-kopiak gordetzeko zerbitzaria da, eta horrez gain, DFS zerbitzua ere bertan dago konfiguratuta sailen karpetak antolatzeko.
-* **Windows_Sibro:** Bigarren enpresako Windows zerbitzaria da, eta ORBIS.lan domeinuarekin konfiantza-harremana ezartzeko erabiliko da.
+* **Windows_Sibro:** Bigarren enpresako Windows zerbitzaria da, eta ORBIS.lan domeinuarekin konfiantza-harremana ezartzeko erabili da.
 * **Orbis_Ubuntu:** Linux inguruneko zerbitzaria da; bertan sistemaren eguneratzeak eta segurtasun-analisiak automatizatzen dira cron bidez.
 
 ## 2. Domeinuen arteko Konfiantza-Harremana
