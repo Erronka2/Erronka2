@@ -94,7 +94,7 @@ Orbis_Ubuntu zerbitzaria urrunetik administratzeko, Webmin instalatu eta martxan
 
 Tresna hau martxan jarrita, zerbitzariaren egoera begiratu, erabiltzaileak kudeatu eta cron bidezko zeregin automatikoak zuzenean web-paneletik programatu dira, terminalean komandoak eskuz idazten ibili beharrik gabe.
 
-![Webmin bidezko urruneko administrazioa Orbis_Ubuntu zerbitzarian](./img/REMOTO2.png)
+![Webmin bidezko urruneko administrazioa Orbis_Ubuntu zerbitzarian](./img/SE22.png)
 
 ## 7. ADko objektuak kudeatzeko komandoak
 
