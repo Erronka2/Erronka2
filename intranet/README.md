@@ -66,7 +66,7 @@ Makinak sare desberdinetan daudenez, **UpdraftPlus** plugina erabili zen, nabiga
 
 ![Kopia WordPress berrian, Existing backups atalean](docs/img/06-wp-berria-existing-backups.png)
 
-4. *Restore* sakatu, osagai guztiak markatuta eta **Search and replace site location in the database (migrate)** aukera aktibatuta. Kopia `http://192.168.10.54:8080` helbidekoa zen eta helmuga `http://192.168.30.1` da.
+4. *Restore* sakatu, osagai guztiak markatuta eta **Search and replace site location in the database (migrate)** aukera aktibatuta. Kopia `http://192.168.10.54:8080` helbidekoa zen eta helmuga `https://192.168.30.1` da.
 
 ![Berrezarketa migrazio gisa](docs/img/07-wp-berrezarketa-migrazioa.png)
 
@@ -74,7 +74,7 @@ Makinak sare desberdinetan daudenez, **UpdraftPlus** plugina erabili zen, nabiga
 
 ![Berrezarketa ondo amaituta](docs/img/09-wp-berrezarketa-ondo.png)
 
-6. Azken pausoak: WordPress-eko erabiltzaile zaharrarekin saioa hasi, *Settings → Permalinks → Save Changes* sakatu, eta *Settings → General*-en bi helbideak `http://192.168.30.1` direla egiaztatu.
+6. Azken pausoak: WordPress-eko erabiltzaile zaharrarekin saioa hasi, *Settings → Permalinks → Save Changes* sakatu, eta *Settings → General*-en bi helbideak `https://192.168.30.1` direla egiaztatu.
 
 Emaitza, jatorrizko gunearen eta migratutakoaren arteko konparaketa:
 
@@ -84,7 +84,9 @@ Emaitza, jatorrizko gunearen eta migratutakoaren arteko konparaketa:
 
 Migratutako gunea `https://192.168.30.1` helbidean dabil eta jatorrizko edukia erakusten du (logotipoa, menuak eta *Kontingentzia-plana* orria).
 
-> **Osatu beharrekoa:** *Settings → General* atalaren pantaila-argazkia gehitu, *WordPress Address* eta *Site Address* helbide berrira (`192.168.30.1`) apuntatzen dutela erakusteko.
+*Settings → General* atalean, *WordPress Address* eta *Site Address* helbide berrira apuntatzen dute (`https://192.168.30.1`):
+
+![Ajustes generales: bi helbideak 192.168.30.1](docs/img/31-wp-berria-ajustes-orokorrak.png)
 
 ### 2.2 Migrazioan aurkitutako arazoak eta konponbideak
 
@@ -352,10 +354,19 @@ Subida bakoitzaren aurretik `git pull` egiten da, taldekideen aldaketekin gatazk
 ![Intranet fitxategiak GitHub-en](docs/img/19-github-fitxategiak.png)
 ![Git historia](docs/img/17-git-log.png)
 
-> **Osatu beharrekoa:**
-> - Taldekideak *Collaborators* gisa gehitu (*Settings → Collaborators*).
-> - Planifikazio-taula (*Projects*) eguneratu eta pantaila-argazkia gehitu; atazak egunero mugitu.
-> - Commit-ak egun desberdinetan banatu, jarduera ikusgai egoteko.
+### Taldekideak
+
+Biltegiak lau kide ditu, guztiak **Write** rolarekin (*Settings → Collaborators and teams*). Horrela taldekide guztiek biltegian zuzenean commit-ak egin ditzakete.
+
+![Biltegiaren sarbidea: lau kide, Write rola](docs/img/32-github-kolaboratzaileak.png)
+
+### Planifikazio-taula
+
+Taldeak *Planifikazioa* izeneko proiektu-taula bat erabiltzen du (*Projects*), `Todo`, `In Progress` eta `Done` zutabeekin. Ataza bakoitza biltegiaren *issue* bati lotuta dago (`Erronka2 #N`) eta hasiera eta amaiera datak ditu. Atazak aurrera joan ahala zutabe batetik bestera mugitzen dira.
+
+![Planifikazioa taula: Todo, In Progress eta Done zutabeak](docs/img/33-github-planifikazioa.png)
+
+> **Osatu beharrekoa:** commit-ak egun desberdinetan banatu, jarduera ikusgai egoteko, eta intranetari dagozkion atazak (kopiak, saioa, iruzkinak, GLPI, kudeaketa panela) `Done` zutabera mugitu.
 
 ---
 
@@ -363,7 +374,7 @@ Subida bakoitzaren aurretik `git pull` egiten da, taldekideen aldaketekin gatazk
 
 | Irizpidea | Non dago | Egoera |
 |---|---|---|
-| WordPress kopia eta berrezarketa | [2.1](#21-aukeratutako-metodoa-updraftplus) | Eginda, azken argazkia falta |
+| WordPress kopia eta berrezarketa | [2.1](#21-aukeratutako-metodoa-updraftplus) | Eginda |
 | Bigarren kopia-sistema | [2.3](#23-bigarren-kopia-sistema) | Osatu beharrekoa |
 | Arazoak eta konponbideak | [2.2](#22-migrazioan-aurkitutako-arazoak-eta-konponbideak) | Eginda |
 | Intranet-aren diseinua eta erabilera | [3.1](#31-erabilera-gida), [3.2](#32-diseinua) | Eginda |
