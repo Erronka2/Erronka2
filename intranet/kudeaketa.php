@@ -1,17 +1,5 @@
 <?php
 require __DIR__ . '/babestu.php';
-require __DIR__ . '/konexioa.php';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
-    $id = (int) $_POST['id'];
-    $stmt = $db->prepare('DELETE FROM iruzkinak WHERE id = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    header('Location: kudeaketa.php');
-    exit;
-}
-
-$emaitza = $db->query('SELECT id, egilea, testua, data FROM iruzkinak ORDER BY data DESC');
 ?>
 <!DOCTYPE html>
 <html lang="eu">
@@ -37,23 +25,15 @@ $emaitza = $db->query('SELECT id, egilea, testua, data FROM iruzkinak ORDER BY d
 </nav>
 <main>
 <h2>Iruzkinen kudeaketa</h2>
+<p id="mezua"></p>
 <table>
+<thead>
 <tr><th>Egilea</th><th>Iruzkina</th><th>Data</th><th></th></tr>
-<?php while ($ir = $emaitza->fetch_assoc()): ?>
-<tr>
-<td><?= htmlspecialchars($ir['egilea']) ?></td>
-<td><?= nl2br(htmlspecialchars($ir['testua'])) ?></td>
-<td><?= htmlspecialchars($ir['data']) ?></td>
-<td>
-<form method="post" onsubmit="return confirm('Ziur zaude iruzkin hau ezabatu nahi duzula?')">
-<input type="hidden" name="id" value="<?= (int) $ir['id'] ?>">
-<button type="submit" class="ezabatu">Ezabatu</button>
-</form>
-</td>
-</tr>
-<?php endwhile; ?>
+</thead>
+<tbody id="kudeaketa-gorputza"></tbody>
 </table>
 </main>
 <footer>Orbis &copy; 2026 - Barne intranet</footer>
+<script src="js/app.js"></script>
 </body>
 </html>
