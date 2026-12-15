@@ -80,7 +80,7 @@ Windows kontsolatik Python (**pyserial**, **COM3** ataka, **9600 baud**) bidez A
 
 # Zerbitzariaren biltegiratzea, RAID 5, NAS eta segurtasun-kopiak (Borg)
 
-## 1. Diskoak eta LVM bolumenak prestatzea
+## Diskoak eta LVM bolumenak prestatzea
 
 Hemen lehenik sistemako diskoen eta partizioen egoera begiratu dugu **lsblk** komandoarekin, eta gero bolumen-taldearen (**ubuntu-vg**) espazio erabilgarria egiaztatu dugu **sudo vgs** bidez.
 
@@ -95,7 +95,7 @@ Ondoren, **ubuntu-vg** bolumen-taldean 2 GB-eko lau bolumen logiko (**raid_d1**,
 
 ---
 
-## 2. RAID 5 sortzea, muntatzea eta iraunkortasuna
+## RAID 5 sortzea, muntatzea eta iraunkortasuna
 
 **mdadm** instalatuta dagoela egiaztatu dugu eta 3 gailurekin (**raid_d1**, **raid_d2** eta **raid_d3**) /dev/md0 RAID 5 bolumena sortu dugu. Gero */proc/mdstat* eta watch bidez sinkronizazioaren egoera jarraitu dugu.
 
@@ -124,7 +124,7 @@ Berrabiaraztean muntaketa eta RAID konfigurazioa automatikoki eta modu iraunkorr
 
 ---
 
-## 3. Akats-simulazioa eta RAID 5-aren berreskurapena
+## Akats-simulazioa eta RAID 5-aren berreskurapena
 
 RAIDaren akatsen aurreko erresilientzia probatzeko, *raid_d2* gailua akasdun (*--fail*) markatu dugu */dev/md0* bolumenean.
 
@@ -146,7 +146,7 @@ Gero, ordezko gailuarekin berreskuratze-prozesua (recovery) martxan zegoela egia
 
 ---
 
-## 4. NAS direktorioa eta Samba (`smbd`) zerbitzua
+## NAS direktorioa eta Samba (`smbd`) zerbitzua
 
 Hemen [NAS] partekatzearen konfigurazioa (testparm -s) egiaztatu dugu **/mnt/raid5/nas** bidearekin, 0660 eta 02770 maskarekin eta *@nasusers* taldearekin. Ondoren, **smbd** zerbitzua berrabiarazi eta aktibo dagoela egiaztatu dugu.
 
@@ -163,7 +163,7 @@ Zerbitzariaren IP helbideak begiratu ditugu *hostname -I* komandoarekin, eta *sm
 
 ---
 
-## 5. Segurtasun-kopiak Borg Backup eta Cron bidez
+## Segurtasun-kopiak Borg Backup eta Cron bidez
 
 *borgbackup* paketea instalatu dugu **apt** bidez eta *borg --version* komandoarekin **1.2.8** bertsioa instalatuta dagoela egiaztatu dugu.
 
@@ -205,7 +205,7 @@ Azkenik, biltegiko kopiak zerrendatu ditugu **borg list** komandoarekin eta */tm
 
 ---
 
-## 6. GLPI Agent instalatzea eta inbentarioa bidaltzea
+## GLPI Agent instalatzea eta inbentarioa bidaltzea
 
 Hemen **glpi-agent** (v1.21) instalatu dugu *glpi-agent-$VER-linux-installer.pl* scriptaren bidez *http://192.168.10.123:8081* zerbitzarira lotuta, zerbitzua aktibatu dugu eta berehala inbentarioa exekutatzeko (*--runnow*) eskatu dugu.
 
