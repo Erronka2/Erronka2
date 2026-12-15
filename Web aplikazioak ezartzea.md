@@ -69,7 +69,7 @@ Makinak sare desberdinetan daudenez, **UpdraftPlus** plugina erabili zen, nabiga
 
 3. WordPress berrian, instalazio garbi bat egin eta UpdraftPlus instalatu zen. *Upload backup files* aukerarekin bost fitxategiak igo ziren.
 
-![Kopia WordPress berrian, Existing backups atalean](docs/img/06-wp-berria-existing-backups.png)
+![Kopia WordPress berrian, Existing backups atalean](intranet/docs/img/06-wp-berria-existing-backups.png)
 
 4. *Restore* sakatu, osagai guztiak markatuta eta **Search and replace site location in the database (migrate)** aukera aktibatuta. Kopia `http://192.168.10.54:8080` helbidekoa zen eta helmuga `https://192.168.30.1` da.
 
