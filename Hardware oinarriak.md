@@ -11,7 +11,7 @@ title: "Hardware oinarriak"
 * [Sentsoreen irakurketak](#sentsoreen-irakurketak)
 * [Kodea](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
   
-## Erbitzaria eta biltegiratzea
+## Zerbitzaria eta biltegiratzea
 * [Diskoak eta LVM bolumenak prestatzea](#1-diskoak-eta-lvm-bolumenak-prestatzea)
 * [RAID 5 sortzea](#2-raid-5-sortzea-muntatzea-eta-iraunkortasuna)
 * [Akats-simulazioa eta RAID 5-aren berreskurapena](#3-akats-simulazioa-eta-raid-5-aren-berreskurapena)
