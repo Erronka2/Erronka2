@@ -3,268 +3,226 @@ layout: page
 title: "Web aplikazioak ezartzea"
 ---
 # Web aplikazioak ezartzea – Dokumentazioa
+# Orbis Intranet eta WordPress migrazioa
+
+Proiektu honek bi gauza biltzen ditu: **WordPress** gune bat beste makina birtual batera migratzea, eta **Orbis intranet** bat eraikitzea (saioa hasteko sistema, iruzkinak, kudeaketa panela eta GLPIrako sarbidea).
+
+> **Oharra:** `Osatu beharrekoa` markatuta dauden atalek ebidentzia edo proba falta dute oraindik. Entregatu aurretik bete itzazu.
 
 ## Aurkibidea
 
-1. [Makinak eta sareko ingurunea](#1-makinak-eta-sareko-ingurunea)
-2. [WordPressen segurtasun-kopiak eta migrazioa](#2-wordpressen-segurtasun-kopiak-eta-migrazioa)
+1. [Sistemaren ikuspegi orokorra](#1-sistemaren-ikuspegi-orokorra)
+2. [WordPress-en kopia eta migrazioa](#2-wordpress-en-kopia-eta-migrazioa)
 3. [Intraneta](#3-intraneta)
-4. [GitHub eta lanaren plangintza](#4-github-eta-lanaren-plangintza)
-5. [Ebaluazio-irizpideak non dauden](#5-ebaluazio-irizpideak-non-dauden)
+   1. [Erabilera gida](#31-erabilera-gida)
+   2. [Diseinua](#32-diseinua)
+   3. [Saioa hasteko sistema](#33-saioa-hasteko-sistema)
+   4. [GLPI sarbidea](#34-glpi-sarbidea)
+   5. [Kanpoko liburutegiak](#35-kanpoko-liburutegiak)
+   6. [Datu-basea](#36-datu-basea)
+   7. [Iruzkinak eta kudeaketa (API + fetch)](#37-iruzkinak-eta-kudeaketa-api--fetch)
+   8. [Datuen ibilbidearen diagrama](#38-datuen-ibilbidearen-diagrama)
+   9. [Modu egokiago bat](#39-modu-egokiago-bat)
+4. [GitHub](#4-github)
+5. [Ebidentzien taula](#5-ebidentzien-taula)
 
 ---
 
-## 1. Makinak eta sareko ingurunea
+## 1. Sistemaren ikuspegi orokorra
 
-Lan honetarako hiru makina birtual erabili ditugu:
+Hiru makina birtual erabiltzen dira, bi sare desberdinetan:
 
-| Makina | IP helbidea | Zerbitzuak | Zertarako erabili dugun |
-|---|---|---|---|
-| `cupsubuntu` | 192.168.10.54 | Apache (8080 portua), MySQL | Intraneta (`/var/www/html/intranet`) eta jatorrizko WordPressa |
-| `wordpress` | 192.168.30.1 | Apache (80 portua), PHP, MySQL | WordPressen migrazioa jasotzeko makina |
-| `jitsi` | 192.168.10.70 | Apache (8081 portua), Nginx (80/443), MariaDB | GLPI (8081 portua) eta Jitsi |
+| Makina | Sarea / IP | Zer dago bertan |
+|---|---|---|
+| `cupsubuntu` | 192.168.10.54 (8080 portua) | Intranet (`/var/www/html/intranet`) eta jatorrizko WordPress |
+| `jitsi` | 192.168.10.70 | GLPI (Apache, 8081 portua) eta Jitsi (Nginx, 80 eta 443) |
+| WordPress berria | 192.168.30.1 | Migratutako WordPress (Apache + PHP + MySQL) |
 
-Kontuan hartu behar da `cupsubuntu` (`192.168.10.x`) eta `wordpress` (`192.168.30.x`) sare desberdinetan daudela eta ez dutela konexio zuzenik beraien artean. Horregatik, segurtasun-kopiaren fitxategiak gure ordenagailura deskargatu eta handik igo behar izan ditugu nabigatzailearen bidez.
-
----
-
-## 2. WordPressen segurtasun-kopiak eta migrazioa
-
-Segurtasun-kopiak egiteko **bi sistema desberdin** prestatu eta probatu ditugu: alde batetik, **UpdraftPlus** plugina erabiliz kopia osoa egin eta bigarren zerbitzari batera migratzea; eta bestetik, **Linuxeko komando eta script automatizatuak** (`mysqldump`, `tar` eta `cron`) erabiliz kopiak sortzea.
-
-### 2.1 Lehen sistema: UpdraftPlus bidezko kopia eta migrazioa
-
-Helburua `cupsubuntu` makinan geneukan WordPressaren kopia oso bat egitea eta beste sarean dagoen `wordpress` makinan leheneratzea izan da, horrela larrialdi batean webgunea beste zerbitzari batean berreskuratu daitekeela frogatzeko.
+Hasierako WordPress eta WordPress berria **ez daude sare berean** (192.168.10.x eta 192.168.30.x). Hori dela eta, `scp` bidezko transferentzia ez zen aukera erraza, eta kopia nabigatzailearen bidez mugitzea erabaki zen.
 
 ```mermaid
 flowchart LR
-    A["Jatorrizko makina<br/>cupsubuntu 192.168.10.54:8080<br/>WordPress"] -->|"UpdraftPlus kopia<br/>(DB, pluginak, gaiak, igoerak, bestelakoak)"| B["Gure PCa<br/>(5 fitxategiak deskargatu)"]
-    B -->|"Upload backup files"| C["Helburuko makina<br/>wordpress 192.168.30.1<br/>WordPress + MySQL"]
+    PC[Erabiltzailearen PC] --> A
+    subgraph S10["192.168.10.0/24"]
+        A["cupsubuntu<br/>192.168.10.54:8080<br/>Intraneta + WordPress zaharra"]
+        B["jitsi<br/>192.168.10.70<br/>GLPI :8081 / Jitsi"]
+    end
+    subgraph S30["192.168.30.0/24"]
+        C["WordPress berria<br/>192.168.30.1"]
+    end
+    A -- "GLPI estekak" --> B
+    PC -- "kopia fitxategiak (nabigatzailea)" --> C
 ```
 
-#### Helburuko makina prestatzea
+---
 
-Lehenik eta behin, `wordpress` makinan Apache, PHP eta WordPress hutsetik instalatu ditugu:
+## 2. WordPress-en kopia eta migrazioa
+
+### 2.1 Aukeratutako metodoa: UpdraftPlus
+
+Makinak sare desberdinetan daudenez, **UpdraftPlus** plugina erabili zen, nabigatzailetik soilik.
+
+1. Jatorrizko WordPressean: *UpdraftPlus → Backup / Restore → Backup Now*, datu-basea eta fitxategi guztiak (plugins, themes, uploads, others) markatuta.
+2. Google Drive-ra igotzeak huts egin zuen fitxategi handiekin (3,7 MB-ko fitxategi txikia bakarrik iritsi zen), beraz kopia osoko bost fitxategiak PC-ra deskargatu ziren.
+
+![Kopia osoa jatorrizko WordPressean, bost osagaiekin](docs/img/05-wp-zaharra-kopia-osoa.png)
+
+3. WordPress berrian, instalazio garbi bat egin eta UpdraftPlus instalatu zen. *Upload backup files* aukerarekin bost fitxategiak igo ziren.
+
+![Kopia WordPress berrian, Existing backups atalean](docs/img/06-wp-berria-existing-backups.png)
+
+4. *Restore* sakatu, osagai guztiak markatuta eta **Search and replace site location in the database (migrate)** aukera aktibatuta. Kopia `http://192.168.10.54:8080` helbidekoa zen eta helmuga `https://192.168.30.1` da.
+
+![Berrezarketa migrazio gisa](docs/img/07-wp-berrezarketa-migrazioa.png)
+
+5. Amaieran `Restore successful!` mezua agertu zen.
+
+![Berrezarketa ondo amaituta](docs/img/09-wp-berrezarketa-ondo.png)
+
+6. Azken pausoak: WordPress-eko erabiltzaile zaharrarekin saioa hasi, *Settings → Permalinks → Save Changes* sakatu, eta *Settings → General*-en bi helbideak `https://192.168.30.1` direla egiaztatu.
+
+Emaitza, jatorrizko gunearen eta migratutakoaren arteko konparaketa:
+
+| Jatorrizkoa (`192.168.10.54:8080`) | Migratua (`192.168.30.1`) |
+|---|---|
+| ![WordPress zaharra](docs/img/29-wp-zaharra-192-168-10-54.png) | ![WordPress berria](docs/img/30-wp-berria-192-168-30-1.png) |
+
+Migratutako gunea `https://192.168.30.1` helbidean dabil eta jatorrizko edukia erakusten du (logotipoa, menuak eta *Kontingentzia-plana* orria).
+
+*Settings → General* atalean, *WordPress Address* eta *Site Address* helbide berrira apuntatzen dute (`https://192.168.30.1`):
+
+![Ajustes generales: bi helbideak 192.168.30.1](docs/img/31-wp-berria-ajustes-orokorrak.png)
+
+### 2.2 Migrazioan aurkitutako arazoak eta konponbideak
+
+| Arazoa | Kausa | Konponbidea |
+|---|---|---|
+| Apache-ren orri lehenetsia agertzen zen | WordPress ez zegoen instalatuta makina berrian | PHP eta modulu beharrezkoak instalatu, WordPress deskargatu eta `/var/www/html` karpetan kopiatu |
+| `Error establishing a database connection` | MySQL-eko `wordpress` erabiltzailea ez zegoen sortuta edo pasahitza ez zen zuzena | Erabiltzailea eta datu-basea `sudo mysql` bidez sortu, `GRANT ALL PRIVILEGES` emanda |
+| WordPress-ek FTP datuak eskatzen zituen pluginak instalatzean | Fitxategien jabea `root` zen, ez `www-data` | `chown -R www-data:www-data /var/www/html` eta baimenak doitu |
+| `Restore failed` (`languages` karpeta) | Karpeta hori lehendik zegoen eta UpdraftPlus-ek ezin zuen gainean mugitu | `wp-content/languages` eta `wp-content/upgrade/*` ezabatu eta berrezarketa errepikatu |
+| Lehen kopia osatugabea zen (bakarrik *Others*) | Drive-ra igoera osatu gabe geratu zen | Kopia berria egin eta bost fitxategiak eskuz deskargatu/igo |
+| Estekak 404 ematen zuen | `mod_rewrite` desaktibatuta | `a2enmod rewrite` eta `AllowOverride All`, ondoren Apache berrabiarazi |
+
+![Berrezarketaren errorea: languages karpeta](docs/img/08-wp-berrezarketa-errorea-languages.png)
+![Datu-basearen konexio errorea](docs/img/02-wp-datu-base-errorea.png)
+![FTP datuak eskatzen dituen leihoa](docs/img/03-wp-ftp-leihoa.png)
+
+### 2.3 Bigarren kopia-sistema
+
+> **Osatu beharrekoa:** kopia bat egiteko bigarren sistema bat azaldu eta probatu behar da. Proposamena: eskuzko metodoa, `mysqldump` + `tar`.
 
 ```bash
-sudo apt update
-sudo apt install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-mbstring php-xml php-zip php-intl
-cd /tmp
-wget https://wordpress.org/latest.tar.gz
-tar -xzf latest.tar.gz
-sudo rm /var/www/html/index.html
-sudo cp -r /tmp/wordpress/* /var/www/html/
-sudo chown -R www-data:www-data /var/www/html
-sudo systemctl restart apache2
-```
+# Kopia (makina zaharrean)
+mysqldump -u wordpress -p wordpress > ~/wp_db.sql
+sudo tar -czf ~/wp_files.tar.gz -C /var/www/html .
 
-Nabigatzailean `http://192.168.30.1` sartzean, hasieran Apacheren orri lehenetsia ateratzen zen, zerbitzaria martxan zegoela baina WordPress oraindik konfiguratu gabe zegoela ikusteko:
-
-![Apacheren orri lehenetsia](./img/01-wp-apache-por-defecto.png)
-
-Ondoren, MySQLn datu-basea eta erabiltzailea sortu ditugu (`sudo mysql` komandoarekin sartuta):
-
-```sql
-CREATE DATABASE IF NOT EXISTS wordpress;
-CREATE USER IF NOT EXISTS 'wordpress'@'localhost' IDENTIFIED BY '<PASAHITZA>';
-ALTER USER 'wordpress'@'localhost' IDENTIFIED BY '<PASAHITZA>';
-GRANT ALL PRIVILEGES ON wordpress.* TO 'wordpress'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-Erabiltzaile berriak ondo funtzionatzen zuela probatzeko komando hau bota dugu (datu-basea hutsik zegoenez ez zuen taularik erakusten, baina ez zuen errorerik ematen):
-
-```bash
-mysql -u wordpress -p wordpress -e "SHOW TABLES;"
-```
-
-![Konexio zuzena wordpress erabiltzailearekin](./img/04-wp-mysql-usuario-correcto.png)
-
-Gero, nabigatzailetik WordPressen instalazioa osatu dugu datu hauekin: `wordpress` datu-basea, `wordpress` erabiltzailea, jarritako `<PASAHITZA>`, `localhost` zerbitzaria eta `wp_` aurrizkia. Hemen sortzen den administratzaile-kontua behin-behinekoa da, gero kopia leheneratzean jatorrizko erabiltzaileek zapaltzen baitute.
-
-#### UpdraftPlus instalatu, kopia sortu eta transferitu
-
-Helburuko WordPressean **UpdraftPlus** plugina instalatu eta aktibatu dugu (*Plugins → Añadir nuevo*), jatorrizkoan jada jarrita geneukan bezala:
-
-![UpdraftPlus instalatuta](./img/06-wp-updraftplus-instalado.png)
-
-`cupsubuntu` makinako WordPressean *UpdraftPlus → Hacer copia ahora* aukerara joan gara, datu-basea eta fitxategi guztiak markatuta. Kopia osoak bost zati sortzen ditu: **Datu-basea, Pluginak, Gaiak (Temas), Igoerak (Subidas) eta Bestelakoak (Otros)**:
-
-![Kopia osoa bost osagaiekin](./img/07-wp-copia-completa.png)
-
-Hasieran kopia Google Drivera igotzen saiatu ginen, baina fitxategirik txikiena bakarrik igo zen (*Others*, 3,7 MB), beraz beste makinan kopia erdizka agertzen zen:
-
-![Drivetik jasotako kopia osatugabea](./img/08-wp-copia-incompleta-drive.png)
-
-Bi makinek sarerik partekatzen ez dutenez, eskuz egitea erabaki genuen:
-1. Jatorrizko WordPressean, *Copias existentes* ataletik bost fitxategiak gure ordenagailura deskargatu ditugu.
-2. Helburuko WordPressean, *Upload backup files* aukeran klik egin eta bost fitxategiak igo ditugu.
-
-#### Kopia leheneratzea (Restauratu)
-
-Bost fitxategiak igota zeudenean, *Restore* botoiari eman eta osagai guztiak markatu ditugu. UpdraftPlusek **migrazio** bat dela abisatzen du, jatorrizko helbidea (`http://192.168.10.54:8080`) eta berria desberdinak direlako. Horregatik, *Search and replace site location in the database (migrate)* laukia markatuta utzi dugu, datu-baseko esteka guztiak IP berrira egokitzeko:
-
-![Leheneratu aurreko migrazio-abisua](./img/09-wp-restauracion-aviso-migracion.png)
-
-Leheneratzea bukatutakoan, `http://192.168.30.1` helbidean jatorrizko webgune osoa kargatuta ikusi dugu.
-
-#### Leheneratu ondorengo pausoak
-
-* Kopia leheneratzean erabiltzaileak aldatu egiten direnez, **jatorrizko WordPressaren erabiltzaile eta pasahitzarekin** sartu gara berriro.
-* *Settings → Permalinks* atalera joan eta *Save Changes* sakatu dugu estekak freskatzeko.
-* *Settings → General* atalean egiaztatu dugu bi helbideetan `http://192.168.30.1` agertzen dela.
-* Estekek 404 errorea ematen badute, Apachen `mod_rewrite` aktibatu behar da:
-
-```bash
-sudo a2enmod rewrite
-sudo sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
-sudo systemctl restart apache2
-```
-
-* Bukatzeko, dena ondo dabilela ikusita, UpdraftPlusen *Delete old folders* sakatu dugu soberan geratzen diren `-old` karpetak garbitzeko.
-
-### 2.2 Bigarren sistema: Segurtasun-kopiak terminalean (`mysqldump`, `tar` eta `cron`)
-
-Pluginen menpe ez egoteko eta sistema-mailako babesa edukitzeko, bigarren segurtasun-kopia sistema bat prestatu dugu komando-lerrotik. Sistema honek alde batetik datu-basearen iraulketak (`mysqldump`) eta bestetik webguneko fitxategi guztien konpresioa (`tar -czf`) gordetzen ditu `/backups/wordpress` karpetan:
-
-```bash
-sudo mkdir -p /backups/wordpress
-sudo mysqldump --single-transaction wordpress > /backups/wordpress/wp_db_$(date +%F).sql
-sudo tar -czf /backups/wordpress/wp_files_$(date +%F).tar.gz -C /var/www/html .
-```
-
-![Eskuzko kopia mysqldump eta tar bidez](./img/28-wp-backup-manual.png)
-
-Ondoren, prozesu hori egunero automatikoki egiteko `/usr/local/bin/wp-backup.sh` script-a sortu dugu (7 egun baino zaharragoak diren kopiak automatikoki ezabatzen dituena lekua ez betetzeko):
-
-![wp-backup.sh script-a sortzen eta probatzen](./img/29-wp-backup-script.png)
-
-Azkenik, `crontab` bidez programatu dugu script hori egunero goizeko 02:00etan exekuta dadin:
-
-![Crontab programazioa](./img/30-wp-backup-cron.png)
-
-Kopia horrekin zerbitzaria berreskuratzeko, fitxategiak `/var/www/html` karpetan deskonprimitu (`tar -xzf`) eta SQL fitxategia datu-basean inportatzea (`mysql wordpress < wp_db_...sql`) nahikoa izango litzateke.
-
-### 2.3 Izan ditugun arazoak eta nola konpondu ditugun
-
-| Arazoa | Zergatik gertatu den | Nola konpondu dugun | Froga |
-|---|---|---|---|
-| `mysql ... < wp_db.sql`: *No such file or directory* | Fitxategia ez zegoen helburuko makinan sare desberdinetan daudelako | Kopia nabigatzailetik deskargatu eta igoz (§2.1) | – |
-| `ERROR 1045 Access denied for user 'wordpress'@'localhost'` | Erabiltzailea ez zegoen sortuta edo pasahitza gaizki zegoen | `CREATE USER`, `ALTER USER` eta `GRANT` exekutatuz (§2.1) | [pantaila-argazkia](./img/03-wp-mysql-acceso-denegado.png) |
-| *Error establishing a database connection* | Instalatzailean datu-baseko datuak gaizki jarri genituen | Instalazioa berriro eginez `wordpress` datuekin | [pantaila-argazkia](./img/02-wp-error-conexion-bd.png) |
-| WordPressek FTP datuak eskatzen zituen plugina jartzean | Karpeten jabea ez zen `www-data` | `chown -R www-data:www-data /var/www/html` eginez | [pantaila-argazkia](./img/05-wp-aviso-ftp.png) |
-| Driveko kopia erdizka igotzen zen (*Others* bakarrik) | Fitxategi handiek huts egiten zuten igotzean | Eskuz deskargatu eta igoz (§2.1) | [pantaila-argazkia](./img/08-wp-copia-incompleta-drive.png) |
-| *Restore failed*: ezin zen `wp-content/languages` mugitu | Aurreko saiakera batetik karpeta hori sortuta geratu zen | `languages` eta `upgrade` garbitu, baimenak eman eta berriro leheneratuz | [pantaila-argazkia](./img/10-wp-error-restauracion-languages.png), [baimenak](./img/11-wp-correccion-permisos.png) |
-| Saioa itxi egiten zen leheneratzea bukatzean | Datu-baseak jatorrizko erabiltzaileak berreskuratzen ditu | Jatorrizko WordPressaren kontuarekin sartuz | [pantaila-argazkia](./img/12-wp-sesion-expirada.png) |
-
-`languages` karpeta garbitzeko erabili genituen komandoak:
-
-```bash
-sudo rm -rf /var/www/html/wp-content/languages
-sudo rm -rf /var/www/html/wp-content/languages.bak
-sudo rm -rf /var/www/html/wp-content/upgrade/*
+# Berrezarketa (makina berrian)
+mysql -u wordpress -p wordpress < ~/wp_db.sql
+sudo tar -xzf ~/wp_files.tar.gz -C /var/www/html
 sudo chown -R www-data:www-data /var/www/html
 ```
+
+Ez da oraindik probatu. Probatu ondoren ebidentziak gehitu.
 
 ---
 
 ## 3. Intraneta
 
-Enpresako intraneta PHP eta MySQL erabiliz egin dugu, eta `cupsubuntu` makinan dago argitaratuta: `http://192.168.10.54:8080/intranet/` (`/var/www/html/intranet` karpetan).
+Intraneta `cupsubuntu` makinan dago, `http://192.168.10.54:8080/intranet/` helbidean (Apache 8080 portuan).
 
-### 3.1 Nola erabiltzen den
+![Apache 8080 portuan eta intraneta karpetan](docs/img/11-apache-8080.png)
 
-1. Nabigatzailean `http://192.168.10.54:8080/intranet/login.html` ireki eta erabiltzaile-izena eta pasahitza sartu.
-2. Saioa hastean **Hasiera** orrira sartzen gara, eta goiko menutik atal guztietara joan gaitezke.
-3. **Dokumentuak**: enpresaren barne-dokumentuak ikusteko. **Kontaktua**: IT zerbitzuarekin harremanetan jartzeko informazioa.
-4. **Iruzkinak**: orain arte idatzitako iruzkinak ikusten dira (egilea eta data jarrita), eta goiko formularioan iruzkin berria idatz daiteke (*Bidali* sakatuta).
-5. **Kudeaketa**: iruzkin guztien zerrenda taula batean, bakoitzaren ondoan **Ezabatu** botoia duela (klik egitean ea ziur gauden galdetzen du).
-6. **GLPI**: intzidentzien kudeatzailea beste fitxa batean irekitzen du.
-7. **Saioa itxi**: saioa amaitu eta loginera bueltatzen da.
+### 3.1 Erabilera gida
 
-Norbaitek saioa hasi gabe barneko orri bat zuzenean ireki nahi badu, sistemak `login.html` orrira bidaltzen du zuzenean.
+1. Ireki `http://192.168.10.54:8080/intranet/login.html` eta sartu erabiltzailea eta pasahitza.
+2. Saioa hasita, **Hasiera** orrira iristen zara. Goiko menuan hauek daude: *Hasiera, Dokumentuak, Kontaktua, Iruzkinak, Kudeaketa, GLPI, Saioa itxi*.
+3. **Iruzkinak**: idatzi mezu bat eta sakatu *Bidali*. Iruzkina orria birkargatu gabe agertzen da, zure izenarekin sinatuta.
+4. **Kudeaketa**: iruzkin guztien taula. *Ezabatu* sakatu, berrespena onartu, eta iruzkina desagertzen da.
+5. **GLPI**: beste fitxa batean irekitzen da.
+6. **Saioa itxi**: saioa amaitzen du. Saiorik gabe orri babestu bat irekitzen saiatzen bazara, saio-hasierara bidaltzen zaitu.
 
-### 3.2 Fitxategien antolaketa
+### 3.2 Diseinua
 
-| Fitxategia | Zertarako den |
-|---|---|
-| `login.html` | Saioa hasteko formularioa |
-| `login.php` | Erabiltzailea eta pasahitza egiaztatu eta saioa sortzen du |
-| `logout.php` | Saioa ixten du |
-| `babestu.php` | Saioa hasita dagoela egiaztatzen du; orri pribatu guztien hasieran dago |
-| `hasiera.php` | Hasierako orria txartelekin (dokumentuak, segurtasun-kopiak, kontaktua, GLPI) |
-| `dokumentuak.php`, `kontaktua.php` | Dokumentuen eta kontaktuaren atalak |
-| `iruzkinak.php` | Iruzkinak irakurri eta berriak idazteko orria |
-| `kudeaketa.php` | Iruzkinak ezabatzeko kudeaketa-panela |
-| `konexioa.php` | Datu-baserako konexioa (**ez dugu GitHubera igotzen**) |
-| `konexioa.example.php` | Konexioaren adibide-fitxategia, benetako pasahitzik gabe |
-| `style.css` | Intranet osoko diseinua kontrolatzen duen CSS fitxategia |
-| `.gitignore` | `konexioa.php` GitHubera ez igotzeko fitxategia |
+Orri guztiek `style.css` partekatzen dute, identitate bera izateko: goiko barra urdina (`header.topbar`), menu morea (`nav`, `activo` klasea uneko orrian), txartelak (`card`) eta oina. Koloreak: urdina, morea eta horia.
 
-### 3.3 Diseinu korporatiboa
+![Hasiera orria](docs/img/10-intranet-hasiera.png)
 
-Orri guztiek `style.css` fitxategi bera eta HTML egitura berbera erabiltzen dute: goiko barra (`header.topbar`) izenburuarekin eta erabiltzailearen agurrarekin, nabigazio-menua (`nav`, uneko orria `activo` klasearekin markatuta), erdiko edukia txarteletan (`card`) eta orri-oina (`footer`). Horrela, webgune osoak itxura berdina mantentzen du, login orria barne.
+### 3.3 Saioa hasteko sistema
 
-Kolore korporatiboak CSS aldagaietan definitu ditugu:
+- `login.php`-k erabiltzailea datu-basean bilatzen du **kontsulta prestatu** batekin (`prepare` + `?`), SQL injekzioa saihesteko.
+- Pasahitza `password_verify()` funtzioarekin egiaztatzen da. Ez da inoiz testu soilean gordetzen.
+- Saioan bi balio gordetzen dira: `erabiltzailea` (sarbidea kontrolatzeko) eta `izena` (ongi etorri mezurako eta iruzkinen egilea).
+- `babestu.php`-k saioa egiaztatzen du eta saiorik ez badago `login.html`-ra bidaltzen du. Orri babestu guztiek erabiltzen dute.
 
-| Aldagaia | Kolorea | Non erabiltzen den |
-|---|---|---|
-| `--azul` | `#0b1f5c` | Goiburuan eta izenburuetan |
-| `--morado` | `#3d0066` | Nabigazio-barran eta txartelen izenburuetan |
-| `--amarillo` | `#ffc933` | Aukeratutako estekan eta botoietan |
-| `--gris` | `#f3f4f8` | Atzeko planoan |
-| `--texto` | `#1d2433` | Testu orokorrean |
+![login.php-ko password_verify](docs/img/14-login-password-verify.png)
 
-![Hasierako orria intraneteko menuarekin](./img/15-intranet-hasiera-menu-glpi.png)
+Datu-baseko `erabiltzaileak` taulan pasahitzak **bcrypt** bidez daude gordeta (`$2y$12$...`, 60 karaktere):
 
-### 3.4 Saio-hasiera (Login) eta segurtasuna
+![Hash-a: bcrypt, 60 karaktere](docs/img/16-pasahitz-hash-bcrypt.png)
+![Datu-baseko taulak](docs/img/15-db-taulak.png)
 
-* `login.php` fitxategiak saioan bi datu gordetzen ditu: `erabiltzailea` (saioa egiaztatzeko) eta `izena` (*Ongi etorri* mezuan agertzeko).
-* `babestu.php` fitxategiak `$_SESSION['erabiltzailea']` badagoen begiratzen du, eta ez badago loginera bidaltzen du. Barneko orri guztiek `require __DIR__ . '/babestu.php';` daukate goian.
-* `logout.php` fitxategiak saioa ezabatzen du.
-* Datu-basetik edo saiotik ateratzen den testu guztia `htmlspecialchars()` bidez inprimatzen dugu, XSS erasoak saihesteko.
-
-**Pasahitzak zifratuta:** Pasahitzak ez daude testu lauan gordeta. `erabiltzaileak` taulan bcrypt bidez zifratutako *hash*-ak gorde ditugu, eta `login.php` fitxategiak `password_verify()` funtzioarekin eta kontsulta prestatu batekin (*prepared statement*) egiaztatzen ditu:
-
-```php
-$stmt = $db->prepare('SELECT pasahitza, izena FROM erabiltzaileak WHERE erabiltzailea = ?');
-// ...
-if ($stmt->fetch() && password_verify($pasahitza, $hash)) {
-```
-
-![login.php fitxategiak password_verify bidez egiaztatzen du pasahitza](./img/19-intranet-login-password-verify.png)
-
-Datu-basean begiratuta, pasahitz guztiak `$2y$12$`-rekin hasten dira (bcrypt, 12ko kostuarekin) eta 60 karaktere dituzte:
-
-![erabiltzaileak taulan gordetako bcrypt hash-a](./img/20-intranet-hash-bcrypt.png)
-
-**Beste saio-hasiera sistema batzuen azterketa:** Sistema hau aukeratu aurretik, beste autentifikazio-metodo batzuk ere aztertu genituen, hala nola Apacheren oinarrizko autentifikazioa (`.htaccess` eta `.htpasswd` fitxategien bidez). Metodo hori azkarra den arren, nabigatzailearen leiho lehenetsi bat erakusten du (diseinu korporatiboa hautsiz) eta ez du aukerarik ematen saioa botoi batekin ixteko edo erabiltzailearen izena (`izena`) datu-basetik hartzeko. Horregatik erabaki genuen PHPko saioak (`$_SESSION`) eta MySQL datu-basea erabiltzea.
-
-### 3.5 Kanpoko liburutegirik gabe
-
-Intranetak ez du kanpoko liburutegirik edo Interneteko baliabiderik erabiltzen. Hori egiaztatzeko, kanpoko URLak, CDNak edo `@import` bilatu ditugu fitxategi guztietan:
+Bigarren erabiltzailea (`Ikaslea1`) sortzeko aginduak (pasahitza ez da testu soilean gordetzen, hash-a bakarrik):
 
 ```bash
-cd /var/www/html/intranet
+php -r "echo password_hash('<PROBA-PASAHITZA>', PASSWORD_DEFAULT), PHP_EOL;"
+```
+```sql
+INSERT INTO erabiltzaileak (erabiltzailea, izena, pasahitza)
+VALUES ('Ikaslea1', 'Ikaslea', '<HASH-A-HEMEN>');
+```
+
+Proba: `Ikaslea1` erabiltzailearekin saioa hasi eta iruzkin bat idatzi da. Iruzkina `Ikaslea` izenarekin sinatuta agertzen da, beraz erabiltzaile guztiek iruzkindu dezakete eta egilea saiotik hartzen da. Horrez gain, saioa hasten duen erabiltzaile bakoitzak bere izena ikusten du goiko barran (*Ongi etorri, Ikaslea*).
+
+![Ikaslea erabiltzaileak iruzkin bat idatzi du](docs/img/27-ikaslea-iruzkina.png)
+
+### 3.4 GLPI sarbidea
+
+GLPI ez dago intranet-aren makinan, `jitsi` makinan baizik (`/var/www/html/glpi`). Apache 8081 portuan entzuten du, eta Nginx-ek (80 eta 443) Jitsi zerbitzatzen du.
+
+![jitsi makinaren portuak](docs/img/12-glpi-portuak.png)
+
+`/glpi/public/` helbideak 403 ematen zuen eta GLPIren saio-orria ez zen irekitzen. Helbide egokia **`http://192.168.10.70:8081/`** da, beraz hura erabili zen.
+
+![403 errorea /glpi/public/ helbidean](docs/img/13-glpi-403.png)
+
+GLPI esteka menu guztietan (*Hasiera, Dokumentuak, Kontaktua, Iruzkinak, Kudeaketa*) eta txartel batean sartu zen `hasiera.php`-n, `sed` bidez. Beste fitxa batean irekitzen da (`target="_blank"`).
+
+### 3.5 Kanpoko liburutegiak
+
+Intranet-aren fitxategietan (`.html`, `.php` eta `.css`) ez dago kanpoko baliabiderik (CDN, Bootstrap, Google Fonts...), grep batekin egiaztatu zen:
+
+```bash
 grep -rnE "https?://|//cdn|@import" --include=*.html --include=*.php --include=*.css .
-grep -rnE "https?://|//cdn" --include=*.js .
 ```
 
-![Kanpo-mendekotasunen bilaketa emaitzarik gabe](./img/13-intranet-sin-dependencias-externas.png)
+Iruzkinen kudeaketa **jQuery gabe** egin da. Liburutegi gisa, jQuery-ren (`$.ajax`) ordez **`fetch`** erabiltzen da, JavaScript hutsean. Hau da kendutako liburutegia eta ordezkoa:
 
-Era berean, jQuery edo AJAX liburutegirik erabiltzen ez dela egiaztatzeko bilaketa egin dugu:
+| | Aurretik (webApp praktika) | Orain |
+|---|---|---|
+| Liburutegia | jQuery (`$.ajax`) | Bat ere ez (`fetch` nabigatzaileak dakar) |
+| PHP-ra deia | `$.ajax` | `fetch('PHP/.../index.php', { method: 'POST', ... })` |
+| Datuen formatua | JSON `{msg, data}` | JSON `{msg, data}` (berdina) |
+
+Egiaztapena (`cupsubuntu`, intranet karpetan):
 
 ```bash
-grep -rniE "jquery|ajax|fetch\(|XMLHttpRequest|<script" --include=*.html --include=*.php --include=*.js /var/www/html/intranet
+grep -rniE "jquery|https?://|<script" --include=*.html --include=*.php --include=*.js .
 ```
 
-![jQuery eta AJAX bilaketaren emaitza](./img/27-intranet-sin-jquery-ajax.png)
+![grep-aren emaitza: kanpoko liburutegirik ez](docs/img/26-grep-liburutegiak.png)
 
-Ikusten den bezala, ez dago ez jQuery ez AJAX deirik: `login.php:19` lerroan agertzen den `fetch()` PHPren MySQLi objektuaren metodoa da (`$stmt->fetch()`), eta `login.html:22` lerroko `<script>` blokea JavaScript natibo txiki bat da (kanpoko liburutegirik gabe, URL parametroetan errorerik badago mezua erakusteko). Formulario guztiak `POST` bidez bidaltzen dira zuzenean orria kargatuz, eta letra-tipoak sistemako bertakoak dira (`Arial, Helvetica, sans-serif`). Horri esker, intranetak Internetik gabeko sare isolatu batean ere arazorik gabe funtzionatzen du.
+Emaitza:
 
-### 3.6 Datu-basea eta konexioa
+- `http://192.168.10.70:8081/` duten lerroak GLPIrako esteka arruntak dira (`<a href>`), ez dira liburutegiak.
+- `<script src="js/app.js">` gure fitxategi propioa da, bertakoa.
+- `app.js`-ko lerroa iruzkin bat da (`jQuery gabe`).
+- `login.html`-n barne-script txiki bat dago (`<script>` bloke bat, `src` gabe): URLak `errorea` parametroa badauka (saio-hasiera okerra), errore-mezua erakusten du. Ez du liburutegirik erabiltzen.
+- Ez dago CDN-rik, jQuery-rik, Bootstrap-ik ez Google Fonts-ik.
 
-Datu-baseak `intranet` du izena eta erabiltzaileak `intranet_user`. Bi taula dauzka: `erabiltzaileak` eta `iruzkinak`. Hau da iruzkinen taularen egitura:
+### 3.6 Datu-basea
+
+`intranet` datu-baseak bi taula ditu: `erabiltzaileak` eta `iruzkinak`.
 
 ```sql
 CREATE TABLE iruzkinak (
@@ -275,174 +233,160 @@ CREATE TABLE iruzkinak (
 );
 ```
 
-Erabiltzaileari taula horretan lan egiteko baimenak eman dizkiogu MySQLtik:
+Aplikazioak `intranet_user` erabiltzailea erabiltzen du, behar dituen baimenekin bakarrik:
 
 ```sql
-GRANT SELECT, INSERT, DELETE ON intranet.iruzkinak TO 'intranet_user'@'localhost';
-FLUSH PRIVILEGES;
+GRANT SELECT, INSERT ON intranet.iruzkinak TO 'intranet_user'@'localhost';
+GRANT DELETE ON intranet.iruzkinak TO 'intranet_user'@'localhost';
 ```
 
-Datu-baserako konexioa `konexioa.php` fitxategian zentralizatu dugu, eta behar duten orriek `require` bidez deitzen diote:
+Konexioa fitxategi batean dago (`PHP/konexioa.php`, PDO). Fitxategi hori `.gitignore`-n dago, eta GitHub-era `PHP/konexioa.example.php` igotzen da, pasahitz errealik gabe.
 
-```php
-<?php
-$db = new mysqli('localhost', 'intranet_user', '<PASAHITZA>', 'intranet');
-$db->set_charset('utf8mb4');
-```
+### 3.7 Iruzkinak eta kudeaketa (API + fetch)
 
-Fitxategi hau `.gitignore` barruan sartu dugu pasahitza GitHubera ez igotzeko, eta biltegian `konexioa.example.php` utzi dugu adibide moduan.
-
-### 3.7 Iruzkinak (`iruzkinak.php`)
-
-* **Iruzkinak datu-basetik hartzen dira:** `SELECT egilea, testua, data FROM iruzkinak ORDER BY data DESC` kontsultarekin berrienak goian erakusten dira, bakoitza bere txartelean.
-* **Egilea eta data ikusten dira:** txartel bakoitzak nork idatzi duen (`egilea`) eta noiz idatzi den erakusten du.
-* **Edozein erabiltzailek idatz dezake:** saioa hasita duen edonork idatz dezake iruzkina, eta formularioak bere izena (`$_SESSION['izena']`) gordetzen du kontsulta prestatu batekin:
-
-```php
-$stmt = $db->prepare('INSERT INTO iruzkinak (egilea, testua) VALUES (?, ?)');
-$stmt->bind_param('ss', $_SESSION['izena'], $_POST['testua']);
-$stmt->execute();
-```
-
-* **Segurtasuna:** kontsulta prestatuek SQL injekzioa eragozten dute eta `htmlspecialchars()` funtzioak HTML/JS kode maltzurra blokeatzen du.
-
-![Iruzkinen orria funtzionatzen](./img/23-intranet-iruzkinak-final.png)
-
-### 3.8 Kudeaketa-panela (`kudeaketa.php`)
-
-`kudeaketa.php` atalean iruzkin guztiak taula batean agertzen dira, eta bakoitzak **Ezabatu** botoia dauka:
-
-* Botoiak iruzkinaren `id`-a `POST` bidez bidaltzen du, eta nabigatzaileak berrespena eskatzen du ezabatu aurretik.
-* Zerbitzariak `DELETE FROM iruzkinak WHERE id = ?` kontsulta prestatua exekutatzen du.
-* Horretarako `intranet_user` erabiltzaileak `DELETE` baimena dauka (§3.6).
-* Eskakizunean zehazten den bezala, saioa hasita duen edozein erabiltzailek erabil dezake kudeaketa-panel hau.
-
-Iruzkina ezabatu aurretik:
-
-![Kudeaketa panela ezabatu aurretik](./img/24-intranet-kudeaketa-antes.png)
-
-Iruzkina ezabatu ondoren:
-
-![Kudeaketa panela ezabatu ondoren](./img/25-intranet-kudeaketa-despues.png)
-
-### 3.9 GLPIrako sarbidea
-
-GLPI `jitsi` makinan dago instalatuta (`/var/www/html/glpi`), eta Apachek **8081** portutik zerbitzatzen du (makina horretan Jitsiren Nginx zerbitzariak hartzen baititu 80 eta 443 portuak).
-
-![GLPI jitsi makinan instalatuta](./img/16-glpi-instalacion-en-jitsi.png)
-
-![Apache 8081 portuan entzuten](./img/17-glpi-apache-puerto-8081.png)
-
-Intraneteko menu nagusian **GLPI** esteka jarri dugu, baita hasierako orriko txartel batean ere. `http://192.168.10.70:8081/` helbidera doa eta fitxa berri batean irekitzen da (`target="_blank"`).
-
-Hasieran `/glpi/public/` bidea jarri genuen estekan, baina *403 Forbidden* errorea ematen zigun. Zuzenean 8081 portuaren errora apuntatuz konpondu genuen:
-
-![403 errorea /glpi/public/ bidearekin](./img/18-glpi-error-403.png)
-
-### 3.10 Datuen ibilbidea
-
-Nabigatzaileak `cupsubuntu` makinako Apacheri egiten dizkio eskaerak, PHPk kodea exekutatzen du eta MySQL datu-basearekin komunikatzen da. GLPI aparteko zerbitzaria denez, intranetak esteka bidez lotzen du zuzenean.
-
-```mermaid
-flowchart LR
-    N["Nabigatzailea"] -->|"HTTP 8080"| I["Intraneta<br/>cupsubuntu 192.168.10.54<br/>Apache + PHP"]
-    I -->|"mysqli (konexioa.php)"| DB[("MySQL<br/>intranet datu-basea")]
-    N -->|"GLPI esteka, HTTP 8081"| G["GLPI<br/>jitsi 192.168.10.70"]
-```
-
-Iruzkinen funtzionamendua (irakurri, gehitu eta ezabatu):
-
-```mermaid
-sequenceDiagram
-    actor U as Erabiltzailea
-    participant A as Apache (cupsubuntu:8080)
-    participant P as PHP (babestu.php eta orria)
-    participant D as MySQL (intranet)
-    U->>A: GET iruzkinak.php
-    A->>P: orria exekutatzen du
-    P->>P: babestu.php-k saioa egiaztatzen du
-    alt saiorik gabe
-        P-->>U: login.html orrira birbideratzen du
-    else saioarekin
-        P->>D: SELECT egilea, testua, data FROM iruzkinak
-        D-->>P: emaitzak
-        P-->>U: HTMLa iruzkinen txartelekin
-    end
-    U->>A: POST iruzkinak.php (testua)
-    P->>D: INSERT INTO iruzkinak (egilea, testua)
-    U->>A: POST kudeaketa.php (id)
-    P->>D: DELETE FROM iruzkinak WHERE id = ?
-```
-
-### 3.11 Intranetean izandako arazoak
-
-| Arazoa | Zergatik gertatu den | Nola konpondu dugun | Froga |
-|---|---|---|---|
-| 500 errorea `iruzkinak.php` irekitzean | `intranet_user` erabiltzaileak ez zuen `SELECT` baimenik taula berrian | `GRANT SELECT, INSERT ON intranet.iruzkinak ...` emanez (eta gero `DELETE`) | [pantaila-argazkia](./img/14-intranet-error-permisos-bd.png) |
-| *403 Forbidden* GLPI irekitzean | `/glpi/public/` helbidea jarri genuen | Zuzenean `http://192.168.10.70:8081/` jarriz (§3.9) | [pantaila-argazkia](./img/18-glpi-error-403.png) |
-| Datu-baseko pasahitza `login.php` barruan zegoen | Orri bakoitzean konexioa eskuz idatzita zegoen | `konexioa.php` fitxategira pasatuz eta `.gitignore`-n sartuz | – |
-
-Erroreak aurkitzeko Apacheren log-a begiratu genuen:
-
-```bash
-sudo tail -n 5 /var/log/apache2/error.log
-```
-## 4. GitHub eta lanaren plangintza
-
-Intraneteko kode guztia taldearen biltegira igo dugu (**https://github.com/Erronka2/Erronka2**), `intranet/` karpetaren barruan, taldekideen gainerako moduluekin ez nahasteko.
-
-Hau da `intranet/` karpetaren egitura:
+Iruzkinak hiru PHP endpoint txikik kudeatzen dituzte, eta `js/app.js` fitxategiak `fetch` bidez deitzen die. Orri berriek ez dute datu-baserik ukitzen: saioa egiaztatu eta edukiontziak uzten dituzte, JavaScript-ek betetzeko.
 
 ```
 intranet/
-├── .gitignore
-├── README.md                dokumentazio hau
-├── docs/img/                pantaila-argazkiak (30 irudi)
-├── login.html  login.php  logout.php  babestu.php
-├── hasiera.php  dokumentuak.php  kontaktua.php
-├── iruzkinak.php  kudeaketa.php
-├── konexioa.example.php
-└── style.css
+├── iruzkinak.php          # orria: formularioa + #iruzkin-zerrenda
+├── kudeaketa.php          # orria: taula (#kudeaketa-gorputza)
+├── js/app.js              # fetch: getAll, insert, deleteId
+└── PHP/
+    ├── konexioa.php       # PDO (GitHub-era ez da igotzen)
+    ├── konexioa.example.php
+    ├── getAll/index.php
+    ├── insert/index.php
+    └── deleteId/index.php
 ```
 
-* `.gitignore` fitxategiari esker `konexioa.php` ez da igotzen, beraz pasahitza babestuta dago. Horren ordez `konexioa.example.php` igo dugu.
-* Biltegia klonatu eta aldaketak zatika (commit desberdinetan) igo genituen:
+| Endpoint | Metodoa | Sarrera | Irteera |
+|---|---|---|---|
+| `PHP/getAll/index.php` | GET | — | `{"msg":"success","data":[{id,egilea,testua,data}]}` |
+| `PHP/insert/index.php` | POST | `param={"testua":"..."}` | `{"msg":"success","info":"..."}` |
+| `PHP/deleteId/index.php` | POST | `param={"id":3}` | `{"msg":"success","info":"..."}` |
 
-```bash
-git clone https://github.com/Erronka2/Erronka2.git
-cd Erronka2 && mkdir intranet
-# fitxategiak intranet/ karpetara kopiatu ondoren:
-git add intranet/.gitignore intranet/style.css intranet/login.html intranet/login.php intranet/logout.php intranet/babestu.php intranet/hasiera.php intranet/dokumentuak.php intranet/kontaktua.php intranet/konexioa.example.php
-git commit -m "Intraneteko oinarria: login, hasiera, dokumentuak eta kontaktua"
-git add intranet/iruzkinak.php
-git commit -m "Iruzkinen orria gehitu"
-git add intranet/kudeaketa.php
-git commit -m "Iruzkinak ezabatzeko kudeaketa panela gehitu"
-git pull
-git push
+Segurtasun neurriak:
+
+- Hiru endpointek **saioa egiaztatzen dute** (`401` saiorik gabe). `insert` eta `deleteId`-k POST bakarrik onartzen dute (`405` bestela).
+- **PDO eta kontsulta prestatuak** (`bindParam`): SQL injekziorik ez.
+- Iruzkinaren **egilea saiotik** hartzen da, ez bezeroak bidalitakotik: inork ezin du beste baten izenean idatzi.
+- Balidazioa: testua hutsik ez eta 2000 karaktere gehienez (`400`); ID baliogabea `400`, ez dagoen ID-a `404`.
+- `app.js`-k `textContent` erabiltzen du, ez `innerHTML`: iruzkin batean `<script>` idatziz gero, testu gisa agertzen da eta ez da exekutatzen (XSS-ren kontrako babesa).
+- `stripslashes` ez da erabiltzen: `JSON.stringify`-k sortutako atzerabarrak (adibidez komatxoetan) JSON-a apurtuko lituzke.
+
+**Probak**
+
+Sintaxia eta saiorik gabeko eskaera (`401`):
+
+![php -l eta 401](docs/img/20-api-sintaxia-401.png)
+
+`insert` egin ondoren, `getAll`-ek iruzkin berria itzultzen du (id 8):
+
+![getAll insert ondoren](docs/img/21-api-getall-insert.png)
+
+Kontsolatik `fetch` bidezko probak: `deleteId` ondo (`success`), eta bi errore: testu hutsa (`400`) eta ez dagoen ID-a (`404`):
+
+![fetch probak kontsolan](docs/img/22-api-fetch-proba-kontsola.png)
+
+Azken diseinua, birkargatu gabe:
+
+![Iruzkinak: iruzkin berria birkargatu gabe](docs/img/23-iruzkinak-fetch.png)
+![Kudeaketa panela](docs/img/24-kudeaketa-fetch.png)
+
+Edozein erabiltzaile saioduna iruzkinak ezaba ditzake *Kudeaketa* panelean. Probatzeko, `Ikaslea` erabiltzaileak bere iruzkina ezabatu du (*Ezabatu* + berrespena), eta taulan jada ez dago (geratzen direnak lehendik zeudenak dira):
+
+![Ikaslea erabiltzaileak iruzkina ezabatu du](docs/img/28-ikaslea-kudeaketa-ezabatuta.png)
+
+### 3.8 Datuen ibilbidearen diagrama
+
+```mermaid
+sequenceDiagram
+    participant N as Nabigatzailea (iruzkinak.php + js/app.js)
+    participant P as PHP endpointak (PHP/...)
+    participant D as MySQL (intranet.iruzkinak)
+
+    N->>P: fetch GET getAll
+    P->>P: saioa egiaztatu
+    P->>D: SELECT id, egilea, testua, data (PDO)
+    D-->>P: errenkadak
+    P-->>N: JSON {msg:"success", data:[...]}
+    N->>N: DOM eguneratu (textContent)
+
+    N->>P: fetch POST insert (param={"testua":"..."})
+    P->>P: saioa, metodoa eta testua balidatu
+    P->>D: INSERT (egilea saiotik)
+    P-->>N: JSON {msg:"success"}
+    N->>P: fetch GET getAll (zerrenda eguneratzeko)
+
+    N->>P: fetch POST deleteId (param={"id":N})
+    P->>D: DELETE WHERE id = :id
+    P-->>N: JSON {msg:"success"} edo 404
 ```
 
-* Beti `git pull` egiten dugu `git push` egin aurretik, taldekideen aldaketak jaisteko eta gatazkarik ez sortzeko.
-* GitHubera HTTPS bidez igotzeko **Personal Access Token** bat erabili dugu.
-* Lanaren banaketa eta jarraipena **GitHub Projects** taulan daramagu (*To do / In progress / Done*).
+### 3.9 Modu egokiago bat
 
-![GitHubeko biltegiko intranet karpeta](./img/21-github-carpeta-intranet.png)
+Gaur egun dagoena funtzionala eta segurua da, baina hobetu daiteke:
 
-![GitHub Projects plangintza taula](./img/26-github-projects.png)
+- **Ezabatzeko baimenak.** Gaur edozein erabiltzaile saioduna ezaba dezake edozein iruzkin (hala eskatzen da). Produkzioan, rol bat (`admin`) gehituko nuke `kudeaketa` eta `deleteId` mugatzeko, eta erabiltzaileek beren iruzkinak bakarrik ezabatzeko aukera.
+- **CSRF token.** Orain POST eskaerak ez daramate tokenik. Saioan token bat sortu eta eskaera bakoitzean egiaztatuko nuke.
+- **Pasahitza fitxategian.** Datu-basearen pasahitza `konexioa.php`-n dago (Git-etik kanpo). Hobe: ingurune-aldagaiak edo Apache-ren konfigurazioa.
+- **HTTPS.** Intraneta HTTP bidez dabil; HTTPS jarriz gero, saio-cookiea `Secure` eta `HttpOnly` markatu daiteke.
+- **Saio-hasierako saiakerak mugatu** (indar gordinaren aurka) eta `session_regenerate_id()` erabili saioa hasterakoan.
+- **Orrikatzea.** Iruzkin asko badaude, `getAll`-ek `LIMIT/OFFSET` onartu beharko luke.
 
 ---
 
-## 5. Ebaluazio-irizpideak non dauden
+## 4. GitHub
 
-| Ebaluazio-irizpidea | Atala |
+Taldearen biltegia: `https://github.com/Erronka2/Erronka2`. Intraneta `intranet/` karpetan dago.
+
+- `.gitignore`-k `konexioa.php` baztertzen du; `konexioa.example.php` igotzen da (pasahitz errealik gabe).
+- Commit mezuak euskaraz eta atal bakoitzeko:
+
+| Commit | Edukia |
 |---|---|
-| Segurtasun-kopiak definituta, eginda (bi sistema) eta bigarren sistema batean leheneratuta | [2. atala](#2-wordpressen-segurtasun-kopiak-eta-migrazioa) |
-| Intraneta nola erabili azaltzen da | [3.1 atala](#31-nola-erabiltzen-den) |
-| Diseinu korporatiboa web-orri guztietan | [3.3 atala](#33-diseinu-korporatiboa) |
-| Saio-hasiera (erabiltzailea eta pasahitza zifratuta) eta saioak | [3.4 atala](#34-saio-hasiera-login-eta-segurtasuna) |
-| Kanpo-liburutegien mendekotasuna kenduta | [3.5 atala](#35-kanpoko-liburutegirik-gabe) |
-| Datu-baseko iruzkinak egilearekin eta edozein erabiltzailek idazteko aukerarekin | [3.7 atala](#37-iruzkinak-iruzkinakphp) |
-| Iruzkinak ezabatzeko *kudeaketa* panela | [3.8 atala](#38-kudeaketa-panela-kudeaketaphp) |
-| GLPIrako sarbidea | [3.9 atala](#39-glpirako-sarbidea) |
-| Datuen ibilbidearen diagrama | [3.10 atala](#310-datuen-ibilbidea) |
-| Plangintza eta GitHub biltegia aktibo | [4. atala](#4-github-eta-lanaren-plangintza) |
+| Intraneteko oinarria: login, hasiera, dokumentuak eta kontaktua | Oinarria |
+| Iruzkinen orria gehitu | `iruzkinak.php` |
+| Iruzkinak ezabatzeko kudeaketa panela gehitu | `kudeaketa.php` |
+| PHP API (getAll, insert, deleteId) eta fetch bidezko app.js gehitu | API eta JS |
+| Iruzkinen orria fetch erabiliz berridatzi | Orria `fetch`-era pasatu |
+| Kudeaketa panela fetch erabiliz berridatzi | Panela `fetch`-era pasatu |
+
+Subida bakoitzaren aurretik `git pull` egiten da, taldekideen aldaketekin gatazkarik ez izateko. `git push --force` ez da inoiz erabiltzen.
+
+![git push](docs/img/25-git-push-fetch.png)
+![Intranet karpeta GitHub-en](docs/img/18-github-intranet-karpeta.png)
+![Intranet fitxategiak GitHub-en](docs/img/19-github-fitxategiak.png)
+![Git historia](docs/img/17-git-log.png)
+
+### Taldekideak
+
+Biltegiak lau kide ditu, guztiak **Write** rolarekin (*Settings → Collaborators and teams*). Horrela taldekide guztiek biltegian zuzenean commit-ak egin ditzakete.
+
+![Biltegiaren sarbidea: lau kide, Write rola](docs/img/32-github-kolaboratzaileak.png)
+
+### Planifikazio-taula
+
+Taldeak *Planifikazioa* izeneko proiektu-taula bat erabiltzen du (*Projects*), `Todo`, `In Progress` eta `Done` zutabeekin. Ataza bakoitza biltegiaren *issue* bati lotuta dago (`Erronka2 #N`) eta hasiera eta amaiera datak ditu. Atazak aurrera joan ahala zutabe batetik bestera mugitzen dira.
+
+![Planifikazioa taula: Todo, In Progress eta Done zutabeak](docs/img/33-github-planifikazioa.png)
+
+> **Osatu beharrekoa:** commit-ak egun desberdinetan banatu, jarduera ikusgai egoteko, eta intranetari dagozkion atazak (kopiak, saioa, iruzkinak, GLPI, kudeaketa panela) `Done` zutabera mugitu.
+
+---
+
+## 5. Ebidentzien taula
+
+| Irizpidea | Non dago | Egoera |
+|---|---|---|
+| WordPress kopia eta berrezarketa | [2.1](#21-aukeratutako-metodoa-updraftplus) | Eginda |
+| Bigarren kopia-sistema | [2.3](#23-bigarren-kopia-sistema) | Osatu beharrekoa |
+| Arazoak eta konponbideak | [2.2](#22-migrazioan-aurkitutako-arazoak-eta-konponbideak) | Eginda |
+| Intranet-aren diseinua eta erabilera | [3.1](#31-erabilera-gida), [3.2](#32-diseinua) | Eginda |
+| Saioa eta pasahitz zifratuak (bcrypt) | [3.3](#33-saioa-hasteko-sistema) | Eginda |
+| GLPI sarbidea | [3.4](#34-glpi-sarbidea) | Eginda |
+| Kanpoko liburutegia kendu (`fetch`) | [3.5](#35-kanpoko-liburutegiak) | Eginda |
+| Iruzkinak: ikusi, idatzi, ezabatu | [3.7](#37-iruzkinak-eta-kudeaketa-api--fetch) | Eginda |
+| Datuen ibilbidearen diagrama | [3.8](#38-datuen-ibilbidearen-diagrama) | Eginda |
+| Modu egokiago bat | [3.9](#39-modu-egokiago-bat) | Eginda |
+| GitHub eta planifikazioa | [4](#4-github) | Taldekideak eta taula falta |
