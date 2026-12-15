@@ -7,7 +7,7 @@ title: "Hardware oinarriak"
 ### AURKIBIDEA
 
 ### Arduinoa
-* [Muntaia fisikoa](#muntaia-fisikoa-arduino-mega-protoboard-a-eta-sentsoreak)
+* [Muntaia fisikoa](#muntaia-fisikoa)
 * [Sentsoreen irakurketak](#sentsoreen-irakurketak)
 * [Kodea](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
   
