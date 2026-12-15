@@ -54,7 +54,6 @@ Domeinuko Windows ordenagailuak birus eta mehatxuetatik babestuta mantentzeko, W
 
 ![Windows Defender analisiaren eguna konfiguratzeko GPO politika](./img/SE18.png)
 ![Windows Defender analisiaren ordua konfiguratzeko GPO politika](./img/SE19.png)
-![Bezero-ekipoan GPO politika aplikatu dela egiaztatzea](./img/SE21.png)
 
 ## 5. Linux Sistemaren Automatizazioa 
 
