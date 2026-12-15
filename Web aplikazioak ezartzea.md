@@ -65,7 +65,7 @@ Makinak sare desberdinetan daudenez, **UpdraftPlus** plugina erabili zen, nabiga
 1. Jatorrizko WordPressean: *UpdraftPlus → Backup / Restore → Backup Now*, datu-basea eta fitxategi guztiak (plugins, themes, uploads, others) markatuta.
 2. Google Drive-ra igotzeak huts egin zuen fitxategi handiekin (3,7 MB-ko fitxategi txikia bakarrik iritsi zen), beraz kopia osoko bost fitxategiak PC-ra deskargatu ziren.
 
-![Kopia osoa jatorrizko WordPressean, bost osagaiekin](docs/img/05-wp-zaharra-kopia-osoa.png)
+![Kopia osoa jatorrizko WordPressean, bost osagaiekin](intranet/docs/img/05-wp-zaharra-kopia-osoa.png)
 
 3. WordPress berrian, instalazio garbi bat egin eta UpdraftPlus instalatu zen. *Upload backup files* aukerarekin bost fitxategiak igo ziren.
 
@@ -73,11 +73,11 @@ Makinak sare desberdinetan daudenez, **UpdraftPlus** plugina erabili zen, nabiga
 
 4. *Restore* sakatu, osagai guztiak markatuta eta **Search and replace site location in the database (migrate)** aukera aktibatuta. Kopia `http://192.168.10.54:8080` helbidekoa zen eta helmuga `https://192.168.30.1` da.
 
-![Berrezarketa migrazio gisa](docs/img/07-wp-berrezarketa-migrazioa.png)
+![Berrezarketa migrazio gisa](intranet/docs/img/07-wp-berrezarketa-migrazioa.png)
 
 5. Amaieran `Restore successful!` mezua agertu zen.
 
-![Berrezarketa ondo amaituta](docs/img/09-wp-berrezarketa-ondo.png)
+![Berrezarketa ondo amaituta](intranet/docs/img/09-wp-berrezarketa-ondo.png)
 
 6. Azken pausoak: WordPress-eko erabiltzaile zaharrarekin saioa hasi, *Settings → Permalinks → Save Changes* sakatu, eta *Settings → General*-en bi helbideak `https://192.168.30.1` direla egiaztatu.
 
@@ -85,13 +85,13 @@ Emaitza, jatorrizko gunearen eta migratutakoaren arteko konparaketa:
 
 | Jatorrizkoa (`192.168.10.54:8080`) | Migratua (`192.168.30.1`) |
 |---|---|
-| ![WordPress zaharra](docs/img/29-wp-zaharra-192-168-10-54.png) | ![WordPress berria](docs/img/30-wp-berria-192-168-30-1.png) |
+| ![WordPress zaharra](intranet/docs/img/29-wp-zaharra-192-168-10-54.png) | ![WordPress berria](intranet/docs/img/30-wp-berria-192-168-30-1.png) |
 
 Migratutako gunea `https://192.168.30.1` helbidean dabil eta jatorrizko edukia erakusten du (logotipoa, menuak eta *Kontingentzia-plana* orria).
 
 *Settings → General* atalean, *WordPress Address* eta *Site Address* helbide berrira apuntatzen dute (`https://192.168.30.1`):
 
-![Ajustes generales: bi helbideak 192.168.30.1](docs/img/31-wp-berria-ajustes-orokorrak.png)
+![Ajustes generales: bi helbideak 192.168.30.1](intranet/docs/img/31-wp-berria-ajustes-orokorrak.png)
 
 ### 2.2 Migrazioan aurkitutako arazoak eta konponbideak
 
@@ -104,9 +104,9 @@ Migratutako gunea `https://192.168.30.1` helbidean dabil eta jatorrizko edukia e
 | Lehen kopia osatugabea zen (bakarrik *Others*) | Drive-ra igoera osatu gabe geratu zen | Kopia berria egin eta bost fitxategiak eskuz deskargatu/igo |
 | Estekak 404 ematen zuen | `mod_rewrite` desaktibatuta | `a2enmod rewrite` eta `AllowOverride All`, ondoren Apache berrabiarazi |
 
-![Berrezarketaren errorea: languages karpeta](docs/img/08-wp-berrezarketa-errorea-languages.png)
-![Datu-basearen konexio errorea](docs/img/02-wp-datu-base-errorea.png)
-![FTP datuak eskatzen dituen leihoa](docs/img/03-wp-ftp-leihoa.png)
+![Berrezarketaren errorea: languages karpeta](intranet/docs/img/08-wp-berrezarketa-errorea-languages.png)
+![Datu-basearen konexio errorea](intranet/docs/img/02-wp-datu-base-errorea.png)
+![FTP datuak eskatzen dituen leihoa](intranet/docs/img/03-wp-ftp-leihoa.png)
 
 ### 2.3 Bigarren kopia-sistema
 
@@ -131,7 +131,7 @@ Ez da oraindik probatu. Probatu ondoren ebidentziak gehitu.
 
 Intraneta `cupsubuntu` makinan dago, `http://192.168.10.54:8080/intranet/` helbidean (Apache 8080 portuan).
 
-![Apache 8080 portuan eta intraneta karpetan](docs/img/11-apache-8080.png)
+![Apache 8080 portuan eta intraneta karpetan](intranet/docs/img/11-apache-8080.png)
 
 ### 3.1 Erabilera gida
 
@@ -146,7 +146,7 @@ Intraneta `cupsubuntu` makinan dago, `http://192.168.10.54:8080/intranet/` helbi
 
 Orri guztiek `style.css` partekatzen dute, identitate bera izateko: goiko barra urdina (`header.topbar`), menu morea (`nav`, `activo` klasea uneko orrian), txartelak (`card`) eta oina. Koloreak: urdina, morea eta horia.
 
-![Hasiera orria](docs/img/10-intranet-hasiera.png)
+![Hasiera orria](intranet/docs/img/10-intranet-hasiera.png)
 
 ### 3.3 Saioa hasteko sistema
 
@@ -155,12 +155,12 @@ Orri guztiek `style.css` partekatzen dute, identitate bera izateko: goiko barra 
 - Saioan bi balio gordetzen dira: `erabiltzailea` (sarbidea kontrolatzeko) eta `izena` (ongi etorri mezurako eta iruzkinen egilea).
 - `babestu.php`-k saioa egiaztatzen du eta saiorik ez badago `login.html`-ra bidaltzen du. Orri babestu guztiek erabiltzen dute.
 
-![login.php-ko password_verify](docs/img/14-login-password-verify.png)
+![login.php-ko password_verify](intranet/docs/img/14-login-password-verify.png)
 
 Datu-baseko `erabiltzaileak` taulan pasahitzak **bcrypt** bidez daude gordeta (`$2y$12$...`, 60 karaktere):
 
-![Hash-a: bcrypt, 60 karaktere](docs/img/16-pasahitz-hash-bcrypt.png)
-![Datu-baseko taulak](docs/img/15-db-taulak.png)
+![Hash-a: bcrypt, 60 karaktere](intranet/docs/img/16-pasahitz-hash-bcrypt.png)
+![Datu-baseko taulak](intranet/docs/img/15-db-taulak.png)
 
 Bigarren erabiltzailea (`Ikaslea1`) sortzeko aginduak (pasahitza ez da testu soilean gordetzen, hash-a bakarrik):
 
@@ -174,17 +174,17 @@ VALUES ('Ikaslea1', 'Ikaslea', '<HASH-A-HEMEN>');
 
 Proba: `Ikaslea1` erabiltzailearekin saioa hasi eta iruzkin bat idatzi da. Iruzkina `Ikaslea` izenarekin sinatuta agertzen da, beraz erabiltzaile guztiek iruzkindu dezakete eta egilea saiotik hartzen da. Horrez gain, saioa hasten duen erabiltzaile bakoitzak bere izena ikusten du goiko barran (*Ongi etorri, Ikaslea*).
 
-![Ikaslea erabiltzaileak iruzkin bat idatzi du](docs/img/27-ikaslea-iruzkina.png)
+![Ikaslea erabiltzaileak iruzkin bat idatzi du](intranet/docs/img/27-ikaslea-iruzkina.png)
 
 ### 3.4 GLPI sarbidea
 
 GLPI ez dago intranet-aren makinan, `jitsi` makinan baizik (`/var/www/html/glpi`). Apache 8081 portuan entzuten du, eta Nginx-ek (80 eta 443) Jitsi zerbitzatzen du.
 
-![jitsi makinaren portuak](docs/img/12-glpi-portuak.png)
+![jitsi makinaren portuak](intranet/docs/img/12-glpi-portuak.png)
 
 `/glpi/public/` helbideak 403 ematen zuen eta GLPIren saio-orria ez zen irekitzen. Helbide egokia **`http://192.168.10.70:8081/`** da, beraz hura erabili zen.
 
-![403 errorea /glpi/public/ helbidean](docs/img/13-glpi-403.png)
+![403 errorea /glpi/public/ helbidean](intranet/docs/img/13-glpi-403.png)
 
 GLPI esteka menu guztietan (*Hasiera, Dokumentuak, Kontaktua, Iruzkinak, Kudeaketa*) eta txartel batean sartu zen `hasiera.php`-n, `sed` bidez. Beste fitxa batean irekitzen da (`target="_blank"`).
 
@@ -210,7 +210,7 @@ Egiaztapena (`cupsubuntu`, intranet karpetan):
 grep -rniE "jquery|https?://|<script" --include=*.html --include=*.php --include=*.js .
 ```
 
-![grep-aren emaitza: kanpoko liburutegirik ez](docs/img/26-grep-liburutegiak.png)
+![grep-aren emaitza: kanpoko liburutegirik ez](intranet/docs/img/26-grep-liburutegiak.png)
 
 Emaitza:
 
@@ -278,24 +278,24 @@ Segurtasun neurriak:
 
 Sintaxia eta saiorik gabeko eskaera (`401`):
 
-![php -l eta 401](docs/img/20-api-sintaxia-401.png)
+![php -l eta 401](intranet/docs/img/20-api-sintaxia-401.png)
 
 `insert` egin ondoren, `getAll`-ek iruzkin berria itzultzen du (id 8):
 
-![getAll insert ondoren](docs/img/21-api-getall-insert.png)
+![getAll insert ondoren](intranet/docs/img/21-api-getall-insert.png)
 
 Kontsolatik `fetch` bidezko probak: `deleteId` ondo (`success`), eta bi errore: testu hutsa (`400`) eta ez dagoen ID-a (`404`):
 
-![fetch probak kontsolan](docs/img/22-api-fetch-proba-kontsola.png)
+![fetch probak kontsolan](intranet/docs/img/22-api-fetch-proba-kontsola.png)
 
 Azken diseinua, birkargatu gabe:
 
-![Iruzkinak: iruzkin berria birkargatu gabe](docs/img/23-iruzkinak-fetch.png)
-![Kudeaketa panela](docs/img/24-kudeaketa-fetch.png)
+![Iruzkinak: iruzkin berria birkargatu gabe](intranet/docs/img/23-iruzkinak-fetch.png)
+![Kudeaketa panela](intranet/docs/img/24-kudeaketa-fetch.png)
 
 Edozein erabiltzaile saioduna iruzkinak ezaba ditzake *Kudeaketa* panelean. Probatzeko, `Ikaslea` erabiltzaileak bere iruzkina ezabatu du (*Ezabatu* + berrespena), eta taulan jada ez dago (geratzen direnak lehendik zeudenak dira):
 
-![Ikaslea erabiltzaileak iruzkina ezabatu du](docs/img/28-ikaslea-kudeaketa-ezabatuta.png)
+![Ikaslea erabiltzaileak iruzkina ezabatu du](intranet/docs/img/28-ikaslea-kudeaketa-ezabatuta.png)
 
 ### 3.8 Datuen ibilbidearen diagrama
 
@@ -354,22 +354,22 @@ Taldearen biltegia: `https://github.com/Erronka2/Erronka2`. Intraneta `intranet/
 
 Subida bakoitzaren aurretik `git pull` egiten da, taldekideen aldaketekin gatazkarik ez izateko. `git push --force` ez da inoiz erabiltzen.
 
-![git push](docs/img/25-git-push-fetch.png)
-![Intranet karpeta GitHub-en](docs/img/18-github-intranet-karpeta.png)
-![Intranet fitxategiak GitHub-en](docs/img/19-github-fitxategiak.png)
-![Git historia](docs/img/17-git-log.png)
+![git push](intranet/docs/img/25-git-push-fetch.png)
+![Intranet karpeta GitHub-en](intranet/docs/img/18-github-intranet-karpeta.png)
+![Intranet fitxategiak GitHub-en](intranet/docs/img/19-github-fitxategiak.png)
+![Git historia](intranet/docs/img/17-git-log.png)
 
 ### Taldekideak
 
 Biltegiak lau kide ditu, guztiak **Write** rolarekin (*Settings → Collaborators and teams*). Horrela taldekide guztiek biltegian zuzenean commit-ak egin ditzakete.
 
-![Biltegiaren sarbidea: lau kide, Write rola](docs/img/32-github-kolaboratzaileak.png)
+![Biltegiaren sarbidea: lau kide, Write rola](intranet/docs/img/32-github-kolaboratzaileak.png)
 
 ### Planifikazio-taula
 
 Taldeak *Planifikazioa* izeneko proiektu-taula bat erabiltzen du (*Projects*), `Todo`, `In Progress` eta `Done` zutabeekin. Ataza bakoitza biltegiaren *issue* bati lotuta dago (`Erronka2 #N`) eta hasiera eta amaiera datak ditu. Atazak aurrera joan ahala zutabe batetik bestera mugitzen dira.
 
-![Planifikazioa taula: Todo, In Progress eta Done zutabeak](docs/img/33-github-planifikazioa.png)
+![Planifikazioa taula: Todo, In Progress eta Done zutabeak](intranet/docs/img/33-github-planifikazioa.png)
 
 > **Osatu beharrekoa:** commit-ak egun desberdinetan banatu, jarduera ikusgai egoteko, eta intranetari dagozkion atazak (kopiak, saioa, iruzkinak, GLPI, kudeaketa panela) `Done` zutabera mugitu.
 
