@@ -9,7 +9,7 @@ title: "Hardware oinarriak"
 ### Arduinoa
 * [Muntaia fisikoa](#muntaia-fisikoa)
 * [Sentsoreen irakurketak](#sentsoreen-irakurketak)
-* [Kodea](#arduino_sketchino-hasiera-pinak-atalaseak-eta-irakurketa-funtzioak)
+* [Kodea](#Arduino_IDEko-kodea)
   
 ## Zerbitzaria eta biltegiratzea
 * [Diskoak eta LVM bolumenak prestatzea](#1-diskoak-eta-lvm-bolumenak-prestatzea)
