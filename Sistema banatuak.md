@@ -48,7 +48,7 @@ Aldaketaren aurretik VLAN 1 (default) bakarrik zegoen, 20 portuak etiketatu gabe
 
 **SAR1.** Gailuaren informazioa.
 
-![SAR1 - Gailuaren informazioa](irudiak/SB1.jpg)
+![SAR1 - Gailuaren informazioa](img/SB1.jpg)
 
 **SAR2.** Hasierako egoera: VLAN 1 bakarrik, 1/0/1–1/0/20 portuak etiketatu gabe.
 
