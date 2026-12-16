@@ -1,6 +1,6 @@
 # Erronkaren segurtasun-dokumentazioa
 
-**Egilea:** Oinatz · **Data:** 2026/12/14 – 2026/12/15
+
 
 Dokumentu honek erronkako sarearen segurtasun-konfigurazioa biltzen du: bi pfSense-ren arteko IPsec tunela, DMZa zaintzen duen Suricata IDSa eta T-Pot honeypota.
 
