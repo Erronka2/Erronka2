@@ -18,7 +18,6 @@
 
 ## 1. zatia. VLAN 50 eta 60 D-Link DGS-1510-20 switchean
 
-### Helburua eta emaitza
 
 Switchean VLAN 50 (192.168.50.0/24) eta VLAN 60 (192.168.60.0/24) sortu dira, bakoitza bere IP interfazearekin, eta 20 portuak VLAN 1, 50 eta 60 artean banatu dira. Konfigurazioa switcharen web interfazetik egin da.
 
@@ -39,7 +38,6 @@ Azken konfigurazioa:
 
 Ez da trunk porturik konfiguratu. VLAN bakoitzaren .254 IPa sare horretako gailuen atebidea da.
 
-> Switcharen web interfazea gaztelaniaz dago; horregatik, menuen eta botoien izenak gaztelaniaz utzi dira.
 
 ### 1. urratsa. Sarbidea eta hasierako egoera
 
@@ -151,7 +149,7 @@ vlan50 eta vlan60 interfazeen esteka egoera down izango da, harik eta portu akti
 
 ## 2. zatia. Proxmox clusterra eta Ceph ISARD bidez
 
-Fisikoki muntatzeko arazoak izan ditugunez, ISARD bidez prestatzea erabaki dugu.
+Fisikoki muntatzeko arazoak izan ditugunez, ISARD bidez prestatzea erabaki dugu azkeneko momentuan.
 
 ### Sareak
 
@@ -175,14 +173,6 @@ Guztia egiteko hiru sare erabiliko ditugu:
 ### Ceph
 
 Ondoren, Ceph atalera joan eta konfiguratzen hasiko gara. **Configuration** fitxako balioak hauek dira (SAR17):
-
-| Eremua | Balioa |
-|---|---|
-| Public Network IP/CIDR | 192.168.30.201/24 |
-| Cluster Network IP/CIDR | Same as Public Network |
-| Number of replicas | 3 |
-| Minimum replicas | 2 |
-| Monitor node | pve1 |
 
 **SAR17.** Ceph-en hasierako konfigurazioa.
 
