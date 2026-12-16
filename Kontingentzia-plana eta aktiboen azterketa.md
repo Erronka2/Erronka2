@@ -39,15 +39,14 @@ RTO eta RPO balioak proposamenak dira; taldeak berretsi behar ditu.
 
 | # | Arriskua | Probabilitatea | Eragina | Neurria |
 | --- | --- | --- | --- | --- |
-| R1 | pfSense-ren `admin` pasahitza lehenetsia da (pfSense-ren abisua bi ekipoen pantaila-argazkietan ageri da) | Altua | Kritikoa | Berehala aldatu bi ekipoetan |
-| R2 | Honeypota eta WordPress DMZ berean daude. Honeypota konprometituz gero, zuzenean eraso diezaioke 192.168.30.1i, eta Suricatak ez du ikusten: trafiko hori ez da suebakitik pasatzen | Ertaina | Altua | Honeypota bere sare isolatura eraman |
-| R3 | WordPress-en kopiak makina berean daude (`/root`), eta ez dute `/var/www/html` osoa barne hartzen | Ertaina | Altua | Kopia osoa egin eta makinatik kanpo gorde |
-| R4 | pfSense .81 erortzea edo haren konfigurazioa hondatzea | Ertaina | Kritikoa | `config.xml` kanpoan gorde eta makina birtualaren kopia izan |
-| R5 | Iragazketa desaktibatuta geratzea (`pfctl -d`): ez araurik, ez NATik, ez tunelik | Ertaina | Altua | Ez erabili; erabiliz gero, `pfctl -e` exekutatu |
-| R6 | DMZko zerbitzari bat konprometitzea | Ertaina | Altua | Suricataren alertak egunero begiratu, sistemak eguneratu |
-| R7 | Switcharen konfigurazioa galtzea, gorde gabe berrabiarazteagatik | Baxua | Altua | **Guardar → Guardar configuración** aldaketa bakoitzaren ondoren |
-| R8 | WordPress-en TLS ziurtagiria iraungitzea (2027/12/15) | Ziurra, data horretan | Baxua | Hilabete lehenago berritu |
-| R9 | Offloading-aldaketa aplikatu gabe egotea .81ean | Ertaina | Baxua | Berrabiaraztea programatu, tunelaren etena abisatuta |
+| R1 | Honeypota eta WordPress DMZ berean daude. Honeypota konprometituz gero, zuzenean eraso diezaioke 192.168.30.1i, eta Suricatak ez du ikusten: trafiko hori ez da suebakitik pasatzen | Ertaina | Altua | Honeypota bere sare isolatura eraman |
+| R2 | WordPress-en kopiak makina berean daude (`/root`), eta ez dute `/var/www/html` osoa barne hartzen | Ertaina | Altua | Kopia osoa egin eta makinatik kanpo gorde |
+| R3 | pfSense .81 erortzea edo haren konfigurazioa hondatzea | Ertaina | Kritikoa | `config.xml` kanpoan gorde eta makina birtualaren kopia izan |
+| R4 | Iragazketa desaktibatuta geratzea (`pfctl -d`): ez araurik, ez NATik, ez tunelik | Ertaina | Altua | Ez erabili; erabiliz gero, `pfctl -e` exekutatu |
+| R5 | DMZko zerbitzari bat konprometitzea | Ertaina | Altua | Suricataren alertak egunero begiratu, sistemak eguneratu |
+| R6 | Switcharen konfigurazioa galtzea, gorde gabe berrabiarazteagatik | Baxua | Altua | **Guardar → Guardar configuración** aldaketa bakoitzaren ondoren |
+| R7 | WordPress-en TLS ziurtagiria iraungitzea (2027/12/15) | Ziurra, data horretan | Baxua | Hilabete lehenago berritu |
+| R8 | Offloading-aldaketa aplikatu gabe egotea .81ean | Ertaina | Baxua | Berrabiaraztea programatu, tunelaren etena abisatuta |
 
 ## 3. Ardurak eta aktibazioa
 
