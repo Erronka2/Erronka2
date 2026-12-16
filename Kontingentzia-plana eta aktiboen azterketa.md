@@ -50,13 +50,13 @@ RTO eta RPO balioak proposamenak dira; taldeak berretsi behar ditu.
 
 ## 3. Ardurak eta aktibazioa
 
-| Rola | Egitekoa | Izena | Telefonoa / posta |
+| Rola | Egitekoa | Izena |
 | --- | --- | --- | --- |
-| Planaren arduraduna | Plana aktibatu eta itxi, lehentasunak erabaki | *bete* | *bete* |
-| Sareko teknikaria | pfSense, IPsec, switcha | *bete* | *bete* |
-| Sistemetako teknikaria | WordPress, DCa, T-Pot, babeskopiak | *bete* | *bete* |
-| Komunikazioa | Erabiltzaileei eta zuzendaritzari abisatu | *bete* | *bete* |
-| Ordezkoa | Arduraduna ez dagoenean haren lekua hartu | *bete* | *bete* |
+| Planaren arduraduna | Plana aktibatu eta itxi, lehentasunak erabaki | *Oinatz* |
+| Sareko teknikaria | pfSense, IPsec, switcha | *Oinatz* | 
+| Sistemetako teknikaria | WordPress, DCa, T-Pot, babeskopiak | *Adrian* | 
+| Komunikazioa | Erabiltzaileei eta zuzendaritzari abisatu | *Sara* |
+| Ordezkoa | Arduraduna ez dagoenean haren lekua hartu | *Anne* |
 
 | Maila | Noiz | Nork aktibatzen du | Erantzuna |
 | --- | --- | --- | --- |
