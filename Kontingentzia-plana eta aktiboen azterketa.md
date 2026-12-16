@@ -13,7 +13,6 @@ Plan honek zehazten du zer egin erronkako sareko elementu batek huts egiten duen
 6. [Berreskuratze-ordena](#6-berreskuratze-ordena)
 7. [Itzulera normaltasunera](#7-itzulera-normaltasunera)
 8. [Probak eta mantentze-lanak](#8-probak-eta-mantentze-lanak)
-9. [Intzidenteen erregistroa](#9-intzidenteen-erregistroa)
 
 ## 1. Irismena eta aktiboak
 
@@ -232,28 +231,13 @@ Intzidentea segurtasunekoa bada, jarri Suricata WordPress baino lehen.
 
 ## 8. Probak eta mantentze-lanak
 
-| Proba | Maiztasuna | Gainditzeko irizpidea | Azken data | Emaitza |
-| --- | --- | --- | --- | --- |
-| WordPress-en kopia proba-makina batean leheneratu | Hiru hilean behin | Webgunea 4 h baino lehen martxan | *egiteke* | |
-| pfSense-ren `config.xml` proba-makina batean kargatu | Hiru hilean behin | Arauak eta tunela agertzen dira | *egiteke* | |
-| Tunela eten eta berreskuratu | Hiru hilean behin | 2 h baino lehen | *egiteke* | |
-| Suricataren proba-alerta | Astero | Alerta agertzen da | 2026/12/15 | Gaindituta |
-| Intzidente-simulazioa mahai gainean | Urtean behin | Denek dakite zer egin | *egiteke* | |
+| Proba | Maiztasuna | Gainditzeko irizpidea |
+| --- | --- | --- |
+| WordPress-en kopia proba-makina batean leheneratu | Hiru hilean behin | Webgunea 4 h baino lehen martxan |
+| pfSense-ren `config.xml` proba-makina batean kargatu | Hiru hilean behin | Arauak eta tunela agertzen dira | 
+| Tunela eten eta berreskuratu | Hiru hilean behin | 2 h baino lehen | 
+| Suricataren proba-alerta | Astero | Alerta agertzen da | 
+| Intzidente-simulazioa mahai gainean | Urtean behin |
 
 Berrikusi plana urtean behin, eta sarean aldaketa bat edo intzidente bat dagoen bakoitzean.
 
-**Berehala egiteko:**
-
-- [ ] `admin` pasahitza aldatu bi pfSense-etan (R1)
-- [ ] Bi `config.xml` fitxategiak deskargatu eta zifratuta gorde (R4)
-- [ ] WordPress-en kopia osoa egin eta zerbitzaritik atera (R3)
-- [ ] Switcharen konfigurazioa deskargatu (R7)
-- [ ] Kontaktuen taula bete
-- [ ] Honeypota WordPress-etik bereizteko sarea erabaki (R2)
-- [ ] .81 berrabiarazi offloading-aldaketa aplikatzeko (R9)
-
-## 9. Intzidenteen erregistroa
-
-| Data eta ordua | Aktiboa | Maila | Zer gertatu zen | Zer egin zen | Berreskuratze-denbora | Arduraduna |
-| --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | |
