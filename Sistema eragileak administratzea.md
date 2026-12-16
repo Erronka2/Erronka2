@@ -8,7 +8,7 @@ title: "Sistema eragileak administratzea"
 
 * **ORBIS_WINDOWS:** Domeinu-kontrolatzaile nagusia da. Bertan Active Directory eta DNS zerbitzuak daude instalatuta, eta hemendik kudeatzen dira erabiltzaileak, taldeak eta Antolakuntza-Unitateak (Biltegia, Finantzak, Marketing, Informatika eta Bekadunak).
 * **WS_KOPIAK:** Enpresako segurtasun-kopiak gordetzeko zerbitzaria da, eta horrez gain, DFS zerbitzua ere bertan dago konfiguratuta sailen karpetak antolatzeko.
-* **Windows_Sibro:** Bigarren enpresako Windows zerbitzaria da, eta ORBIS.lan domeinuarekin konfiantza-harremana ezartzeko erabili da.
+* **WINDOWS_SIBRO:** Bigarren enpresako Windows zerbitzaria da, eta ORBIS.lan domeinuarekin konfiantza-harremana ezartzeko erabili da.
 * **Orbis_Ubuntu:** Linux inguruneko zerbitzaria da; bertan sistemaren eguneratzeak eta segurtasun-analisiak automatizatzen dira cron bidez.
 
 ## 2. Domeinuen arteko Konfiantza-Harremana
@@ -42,7 +42,7 @@ Sistema seguru mantentzeko eta datuak ez galtzeko, mantentze-lan garrantzitsuena
 
 ### 4.1. Biltegiratze partekatuaren segurtasun-kopia
 
-Enpresako dokumentu eta fitxategi garrantzitsuak ez galtzeko, partekatutako Datuak karpetaren segurtasun-kopia automatikoak konfiguratu dira. Horretarako, **Windows Server Backup** tresna erabili da.
+Enpresako dokumentu eta fitxategi garrantzitsuak ez galtzeko, partekatutako Datuak karpetaren segurtasun-kopia automatikoak konfiguratu dira. Horretarako, Windows Server Backup tresna erabili da.
 
 Babeskopia hauek egunero 11:00etan automatikoki exekutatzeko programatu dira, eta kopia guztiak WS_KOPIAK zerbitzarian gordetzen dira. Modu honetan, Datuak karpetan gordetzen den informazioa beti babestuta dago eta, edozein akats gertatuz gero, fitxategiak azkar eta segurtasunez berreskuratu daitezke administratzaileak egunero eskuz kopiak egin beharrik gabe.
 
