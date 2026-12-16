@@ -41,18 +41,18 @@ Site-to-site IPsec tunel bat erabiltzen da, tunel moduan eta NATik gabe: LANak s
 .81a Ekipo1etik administratzen da, bere LANeko ekipo batetik (`https://192.168.10.254`), haren weba ez baitago WANean irekita.
 
 1. **VPN › IPsec › Tunnels**: 1. fasea (IKEv2, 192.168.71.82ra WANetik) ez da aldatzen.
-2. Editatu 2. fasea: «192.168.10.0 etik 192.168.40.0 ra» deskribapena, Tunnel IPv4 modua (SEG1).
+2. Editatu 2. fasea: «192.168.10.0 etik 192.168.40.0 ra» deskribapena, Tunnel IPv4 modua.
 3. Sare lokala **LAN subnet**, NAT/BINAT **None**, urruneko sarea **Network 192.168.40.0/24**.
 4. Proposamena: ESP, AES-128 eta AES-128-GCM, SHA-256, PFS 14. Keep Alive markatuta.
-5. *Save* eta *Apply Changes* (SEG2).
+5. *Save* eta *Apply Changes*.
 
 ![SEG1](img/SEG1.png)
 
-*SEG1. .81aren 2. fasea: LAN subnet, NAT/BINAT None, urruneko sarea 192.168.40.0/24.*
+*.81aren 2. fasea: LAN subnet, NAT/BINAT None, urruneko sarea 192.168.40.0/24.*
 
 ![SEG2](img/SEG2.png)
 
-*SEG2. Aldaketak .81ean aplikatuta: 2. fase bakarra, LAN ↔ 192.168.40.0/24.*
+*Aldaketak .81ean aplikatuta: 2. fase bakarra, LAN ↔ 192.168.40.0/24.*
 
 ### 1.3. IPsec konfigurazioa .82an
 
@@ -60,8 +60,8 @@ Site-to-site IPsec tunel bat erabiltzen da, tunel moduan eta NATik gabe: LANak s
 
 1. **VPN › IPsec › Tunnels**: 1. fasea (IKEv2, 192.168.71.81era) ez da aldatzen.
 2. 192.168.20.0/24 eta 192.168.30.0/24 sareetarako (.81aren OPT1 eta OPT2) 2. fase zaharrak ezabatzen dira; lehendik ere desaktibatuta zeuden.
-3. Geratzen den 2. fasea, editatu: «lan82 192.168.40.0 a lan81 192.168.10.0» deskribapena, sare lokala **LAN subnet**, NAT/BINAT **None**, urruneko sarea **192.168.10.0/24** (SEG3).
-4. *Save* eta *Apply Changes* (SEG4).
+3. Geratzen den 2. fasea, editatu: «lan82 192.168.40.0 a lan81 192.168.10.0» deskribapena, sare lokala **LAN subnet**, NAT/BINAT **None**, urruneko sarea **192.168.10.0/24**.
+4. *Save* eta *Apply Changes*.
 
 ![SEG3](img/SEG3.jpg)
 
@@ -87,19 +87,19 @@ Jatorria urruneko LANera mugatuta, tuneletik iritsiko litzatekeen beste edozein 
 
 ![SEG5](irudiak/SEG5.jpg)
 
-*SEG5. .81aren IPsec araua: jatorria 192.168.40.0/24.*
+*.81aren IPsec araua: jatorria 192.168.40.0/24.*
 
 ![SEG6](img/SEG6.jpg)
 
-*SEG6. .82aren IPsec araua: jatorria 192.168.10.0/24, logarekin.*
+*.82aren IPsec araua: jatorria 192.168.10.0/24, logarekin.*
 
 ![SEG7](img/SEG7.jpg)
 
-*SEG7. .82aren IPsec araua aplikatuta.*
+*.82aren IPsec araua aplikatuta.*
 
 ### 1.5. Egiaztapena
 
-Tunela berrabiarazi ondoren (**Status › IPsec › Disconnect P1** eta **Connect P1 and P2s**), 1. fasea *Established* egoeran geratzen da, eta 2. fasea *Installed* egoeran, 192.168.40.0/24 eta 192.168.10.0/24 artean, AES-GCM 128rekin (SEG8).
+Tunela berrabiarazi ondoren (**Status › IPsec › Disconnect P1** eta **Connect P1 and P2s**), 1. fasea *Established* egoeran geratzen da, eta 2. fasea *Installed* egoeran, 192.168.40.0/24 eta 192.168.10.0/24 artean, AES-GCM 128rekin.
 
 | Jatorria | Helmuga | Emaitza (2026/12/14, 13:20) |
 | --- | --- | --- |
@@ -112,15 +112,15 @@ Ekipoen arteko pingetan 126ko TTLa agertzeak baieztatzen du paketeak bi pfSense-
 
 ![SEG8](img/SEG8.jpg)
 
-*SEG8. Status › IPsec .82an: 1. fasea Established, 2. fasea 192.168.40.0/24 ↔ 192.168.10.0/24.*
+*Status › IPsec .82an: 1. fasea Established, 2. fasea 192.168.40.0/24 ↔ 192.168.10.0/24.*
 
 ![SEG9](img/SEG9.jpg)
 
-*SEG9. Pinga WindowsServer ekipotik 192.168.10.254 eta 192.168.10.1 helbideetara.*
+*Pinga WindowsServer ekipotik 192.168.10.254 eta 192.168.10.1 helbideetara.*
 
 ![SEG10](img/SEG10.jpg)
 
-*SEG10. Pinga Ekipo1etik 192.168.40.254 eta 192.168.40.3 helbideetara.*
+*Ping-a 192.168.10.52 ekipotik 192.168.40.254 beste pfsense eta 192.168.40.3 beste windows zerbitzariaren helbideetara.*
 
 ---
 
@@ -166,11 +166,11 @@ Suricatak 192.168.30.0/24 sarean, hau da, DMZan, bakarrik entzuten du. DMZko bi 
 
 ![SEG11](img/SEG11.jpg)
 
-*SEG11. suricata paketea Available Packages atalean.*
+*suricata paketea Available Packages atalean.*
 
 ![SEG12](img/SEG12.jpg)
 
-*SEG12. pfSense-pkg-suricata paketearen instalazioa amaituta.*
+*pfSense-pkg-suricata paketearen instalazioa amaituta.*
 
 #### 2. Global Settings
 
@@ -182,11 +182,11 @@ Suricatak 192.168.30.0/24 sarean, hau da, DMZan, bakarrik entzuten du. DMZko bi 
 
 ![SEG13](img/SEG13.jpg)
 
-*SEG13. ETOpen aktibatuta Global Settings atalean.*
+*ETOpen aktibatuta Global Settings atalean.*
 
 ![SEG14](img/SEG14.jpg)
 
-*SEG14. 12 orduko eguneratze-tartea.*
+*12 orduko eguneratze-tartea.*
 
 #### 3. Arauak deskargatzea
 
@@ -232,7 +232,7 @@ Suricatak ohartarazten du checksum offloading, TSO eta LRO desaktibatuta egon be
 
 ![SEG18](img/SEG18.jpg)
 
-*SEG18. OPT2n aktibatutako ET kategoriak.*
+*OPT2n aktibatutako ET kategoriak.*
 
 #### 7. DMZrako sarbidearen arau propioak
 
@@ -251,11 +251,11 @@ Gordetzean, Suricata OPT2n abiarazten da (egoera berdez **Services › Suricata 
 
 ![SEG19](img/SEG19.jpg)
 
-*SEG19. Arau propioak custom.rules atalean gordeta.*
+*Arau propioak custom.rules atalean gordeta.*
 
 ![SEG20](irudiak/SEG20.jpg)
 
-*SEG20. Suricata martxan OPT2n (dmz).*
+*Suricata martxan OPT2n (dmz).*
 
 ### 2.6. Probak eta alertak
 
@@ -263,15 +263,15 @@ Ekipo1etik (192.168.10.52, LAN) DMZko ekipo batera sartu zen, eta Suricatak espe
 
 ![SEG21](img/SEG21.jpg)
 
-*SEG21. DMZko ekipoak OPT2ren ARP taulan.*
+*DMZko ekipoak OPT2ren ARP taulan.*
 
 ![SEG22](irudiak/SEG22.jpg)
 
-*SEG22. HTTPS sarbidea 192.168.30.1era LANetik.*
+*HTTPS sarbidea 192.168.30.1era LANetik.*
 
 ![SEG23](img/SEG23.jpg)
 
-*SEG23. Pinga 192.168.30.1era, 4 erantzun 4tik.*
+*Pinga 192.168.30.1era, 4 erantzun 4tik.*
 
 | Proba (2026/12/15) | Jatorria → helmuga | Alerta | SID |
 | --- | --- | --- | --- |
@@ -341,8 +341,8 @@ ssh-keygen -f ~/.ssh/known_hosts -R "[192.168.30.55]:64295"
 
 ![SEG25](img/SEG25.png)
 
-*SEG25. T-Pot Attack Map, konektatuta.*
+*T-Pot Attack Map, konektatuta.*
 
 ![SEG26](img/SEG26.png)
 
-*SEG26. Kibanako T-Pot panela: 10 eraso erregistratuta Cowrien azken 24 orduetan.*
+*Kibanako T-Pot panela: 10 eraso erregistratuta Cowrien azken 24 orduetan.*
