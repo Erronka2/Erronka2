@@ -46,11 +46,11 @@ Site-to-site IPsec tunel bat erabiltzen da, tunel moduan eta NATik gabe: LANak s
 4. Proposamena: ESP, AES-128 eta AES-128-GCM, SHA-256, PFS 14. Keep Alive markatuta.
 5. *Save* eta *Apply Changes* (SEG2).
 
-![SEG1](irudiak/SEG1.png)
+![SEG1](img/SEG1.png)
 
 *SEG1. .81aren 2. fasea: LAN subnet, NAT/BINAT None, urruneko sarea 192.168.40.0/24.*
 
-![SEG2](irudiak/SEG2.png)
+![SEG2](img/SEG2.png)
 
 *SEG2. Aldaketak .81ean aplikatuta: 2. fase bakarra, LAN ↔ 192.168.40.0/24.*
 
@@ -63,11 +63,11 @@ Site-to-site IPsec tunel bat erabiltzen da, tunel moduan eta NATik gabe: LANak s
 3. Geratzen den 2. fasea, editatu: «lan82 192.168.40.0 a lan81 192.168.10.0» deskribapena, sare lokala **LAN subnet**, NAT/BINAT **None**, urruneko sarea **192.168.10.0/24** (SEG3).
 4. *Save* eta *Apply Changes* (SEG4).
 
-![SEG3](irudiak/SEG3.jpg)
+![SEG3](img/SEG3.jpg)
 
 *SEG3. .82aren 2. fasea: LAN subnet, NAT/BINAT None, urruneko sarea 192.168.10.0/24.*
 
-![SEG4](irudiak/SEG4.jpg)
+![SEG4](img/SEG4.jpg)
 
 *SEG4. 2. fase bakarra .82an: 192.168.40.0/24 ↔ 192.168.10.0/24.*
 
@@ -89,11 +89,11 @@ Jatorria urruneko LANera mugatuta, tuneletik iritsiko litzatekeen beste edozein 
 
 *SEG5. .81aren IPsec araua: jatorria 192.168.40.0/24.*
 
-![SEG6](irudiak/SEG6.jpg)
+![SEG6](img/SEG6.jpg)
 
 *SEG6. .82aren IPsec araua: jatorria 192.168.10.0/24, logarekin.*
 
-![SEG7](irudiak/SEG7.jpg)
+![SEG7](img/SEG7.jpg)
 
 *SEG7. .82aren IPsec araua aplikatuta.*
 
@@ -110,15 +110,15 @@ Tunela berrabiarazi ondoren (**Status › IPsec › Disconnect P1** eta **Connec
 
 Ekipoen arteko pingetan 126ko TTLa agertzeak baieztatzen du paketeak bi pfSense-ak zeharkatzen dituela (128 − 2 jauzi).
 
-![SEG8](irudiak/SEG8.jpg)
+![SEG8](img/SEG8.jpg)
 
 *SEG8. Status › IPsec .82an: 1. fasea Established, 2. fasea 192.168.40.0/24 ↔ 192.168.10.0/24.*
 
-![SEG9](irudiak/SEG9.jpg)
+![SEG9](img/SEG9.jpg)
 
 *SEG9. Pinga WindowsServer ekipotik 192.168.10.254 eta 192.168.10.1 helbideetara.*
 
-![SEG10](irudiak/SEG10.jpg)
+![SEG10](img/SEG10.jpg)
 
 *SEG10. Pinga Ekipo1etik 192.168.40.254 eta 192.168.40.3 helbideetara.*
 
@@ -164,11 +164,11 @@ Suricatak 192.168.30.0/24 sarean, hau da, DMZan, bakarrik entzuten du. DMZko bi 
 
 **System › Package Manager › Available Packages** atalean, bilatu «suricata» eta sakatu **Install › Confirm**. pfSense-k Interneterako irteera du, eta, beraz, biltegiak arazorik gabe erantzun zuen.
 
-![SEG11](irudiak/SEG11.jpg)
+![SEG11](img/SEG11.jpg)
 
 *SEG11. suricata paketea Available Packages atalean.*
 
-![SEG12](irudiak/SEG12.jpg)
+![SEG12](img/SEG12.jpg)
 
 *SEG12. pfSense-pkg-suricata paketearen instalazioa amaituta.*
 
@@ -180,11 +180,11 @@ Suricatak 192.168.30.0/24 sarean, hau da, DMZan, bakarrik entzuten du. DMZko bi 
 - Update Interval: 12 HOURS, sinadurak egunean egon daitezen.
 - Log to System Log: aktibatuta; horrela, Suricataren mezuak sistemaren logean ere agertzen dira.
 
-![SEG13](irudiak/SEG13.jpg)
+![SEG13](img/SEG13.jpg)
 
 *SEG13. ETOpen aktibatuta Global Settings atalean.*
 
-![SEG14](irudiak/SEG14.jpg)
+![SEG14](img/SEG14.jpg)
 
 *SEG14. 12 orduko eguneratze-tartea.*
 
@@ -200,7 +200,7 @@ Suricatak 192.168.30.0/24 sarean, hau da, DMZan, bakarrik entzuten du. DMZko bi 
 
 Suricatak ohartarazten du checksum offloading, TSO eta LRO desaktibatuta egon behar direla. **System › Advanced › Networking** atalean «Disable hardware checksum offload» markatu zen (TSO eta LRO lehendik zeuden desaktibatuta). Aplikatzeko, pfSense-k berrabiaraztea eskatzen du; berrabiaraztea bertan behera utzi zen IPsec tunela ez eteteko, eta egiteke dago.
 
-![SEG16](irudiak/SEG16.jpg)
+![SEG16](img/SEG16.jpg)
 
 *SEG16. Hardware-offloadinga desaktibatuta.*
 
@@ -218,7 +218,7 @@ Suricatak ohartarazten du checksum offloading, TSO eta LRO desaktibatuta egon be
 | Block Offenders | Desaktibatuta | IDS modua: blokeatu gabe abisatzen du |
 | Home Net / External Net | default | pfSense-ren sare lokalak |
 
-![SEG17](irudiak/SEG17.jpg)
+![SEG17](img/SEG17.jpg)
 
 *SEG17. OPT2 interfazea, dmz deskribapenarekin eta alertak sistemaren logera bidalita.*
 
@@ -230,7 +230,7 @@ Suricatak ohartarazten du checksum offloading, TSO eta LRO desaktibatuta egon be
 - emerging-icmp, emerging-malware, emerging-scan, emerging-shellcode
 - emerging-sql, emerging-telnet, emerging-web_server, emerging-web_specific_apps, emerging-worm
 
-![SEG18](irudiak/SEG18.jpg)
+![SEG18](img/SEG18.jpg)
 
 *SEG18. OPT2n aktibatutako ET kategoriak.*
 
@@ -249,7 +249,7 @@ alert icmp any any -> 192.168.30.0/24 any (msg:"dmz ping entrante"; itype:8; sid
 
 Gordetzean, Suricata OPT2n abiarazten da (egoera berdez **Services › Suricata › Interfaces** atalean).
 
-![SEG19](irudiak/SEG19.jpg)
+![SEG19](img/SEG19.jpg)
 
 *SEG19. Arau propioak custom.rules atalean gordeta.*
 
@@ -261,7 +261,7 @@ Gordetzean, Suricata OPT2n abiarazten da (egoera berdez **Services › Suricata 
 
 Ekipo1etik (192.168.10.52, LAN) DMZko ekipo batera sartu zen, eta Suricatak espero ziren alertak sortu zituen.
 
-![SEG21](irudiak/SEG21.jpg)
+![SEG21](img/SEG21.jpg)
 
 *SEG21. DMZko ekipoak OPT2ren ARP taulan.*
 
@@ -269,7 +269,7 @@ Ekipo1etik (192.168.10.52, LAN) DMZko ekipo batera sartu zen, eta Suricatak espe
 
 *SEG22. HTTPS sarbidea 192.168.30.1era LANetik.*
 
-![SEG23](irudiak/SEG23.jpg)
+![SEG23](img/SEG23.jpg)
 
 *SEG23. Pinga 192.168.30.1era, 4 erantzun 4tik.*
 
@@ -278,7 +278,7 @@ Ekipo1etik (192.168.10.52, LAN) DMZko ekipo batera sartu zen, eta Suricatak espe
 | `https://192.168.30.1` irekitzea Edge-n (22:48) | 192.168.10.52 → 192.168.30.1:443 eta :80 | dmz conexion tcp entrante (3) | 1:1000001 |
 | `ping 192.168.30.1`, 4/4 erantzun, TTL 63 (22:49) | 192.168.10.52 → 192.168.30.1 | dmz ping entrante (4) | 1:1000002 |
 
-![SEG24](irudiak/SEG24.jpg)
+![SEG24](img/SEG24.jpg)
 
 *SEG24. Services › Suricata › Alerts atalean sortutako alertak.*
 
@@ -339,10 +339,10 @@ SSHk *REMOTE HOST IDENTIFICATION HAS CHANGED* abisua ematen badu, ezabatu gordet
 ssh-keygen -f ~/.ssh/known_hosts -R "[192.168.30.55]:64295"
 ```
 
-![SEG25](irudiak/SEG25.png)
+![SEG25](img/SEG25.png)
 
 *SEG25. T-Pot Attack Map, konektatuta.*
 
-![SEG26](irudiak/SEG26.png)
+![SEG26](img/SEG26.png)
 
 *SEG26. Kibanako T-Pot panela: 10 eraso erregistratuta Cowrien azken 24 orduetan.*
