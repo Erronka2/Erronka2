@@ -48,21 +48,13 @@ RTO eta RPO balioak proposamenak dira; taldeak berretsi behar ditu.
 | R7 | WordPress-en TLS ziurtagiria iraungitzea (2027/12/15) | Ziurra, data horretan | Baxua | Hilabete lehenago berritu |
 | R8 | Offloading-aldaketa aplikatu gabe egotea .81ean | Ertaina | Baxua | Berrabiaraztea programatu, tunelaren etena abisatuta |
 
-## 3. Ardurak eta aktibazioa
+## 3. aktibazioa
 
-| Rola | Egitekoa | Izena |
-| --- | --- | --- | --- |
-| Planaren arduraduna | Plana aktibatu eta itxi, lehentasunak erabaki | *Oinatz* |
-| Sareko teknikaria | pfSense, IPsec, switcha | *Oinatz* | 
-| Sistemetako teknikaria | WordPress, DCa, T-Pot, babeskopiak | *Adrian* | 
-| Komunikazioa | Erabiltzaileei eta zuzendaritzari abisatu | *Sara* |
-| Ordezkoa | Arduraduna ez dagoenean haren lekua hartu | *Anne* |
-
-| Maila | Noiz | Nork aktibatzen du | Erantzuna |
-| --- | --- | --- | --- |
-| 1. Arina | Suricata edo honeypota erorita | Edozein teknikarik | Lan-orduetan konpondu eta erregistratu |
-| 2. Larria | Tunela, WordPress, .82 edo switcha erorita | Teknikariak, arduradunari abisatuta | Berehala hasi dagokion prozedura |
-| 3. Kritikoa | .81 edo DCa erorita, edo edozein ekipo konprometituta | Planaren arduradunak | Talde osoa; gainerako lanak gelditu |
+| Maila | Noiz| Erantzuna |
+| --- | --- | --- |
+| 1. Arina | Suricata edo honeypota erorita | Lan-orduetan konpondu eta erregistratu |
+| 2. Larria | Tunela, WordPress, .82 edo switcha erorita | Berehala hasi dagokion prozedura |
+| 3. Kritikoa | .81 edo DCa erorita, edo edozein ekipo konprometituta | Talde osoa; gainerako lanak gelditu |
 
 RTOaren erdia igarota konponbiderik ez badago, igo maila bat.
 
